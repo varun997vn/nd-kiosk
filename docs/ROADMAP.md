@@ -1,6 +1,6 @@
 # In the Path of Love kiosk: overhaul roadmap
 
-## Status (2026-11-19)
+## Status (2026-11-20)
 
 | Task | State |
 |---|---|
@@ -19,11 +19,16 @@
 | 3.2 Moodboards | Owner chose Sanctum Lamplight |
 | 3.3 Theme | Implemented; specimen at `?spike=theme`; untested on the real display in daylight |
 | 4.1 Map spike | Runs in a headless browser (`?spike=map`); kiosk hardware and touch not yet tested |
-| 4.4-4.6 Map scene | In progress |
+| 4.4-4.6 Map scene | Done and reviewed: all twelve review changes in; `scripts/map-spike-check.mjs` passes 114 checks headless. Open: touch, frame rate and glare on kiosk hardware; geocoded coordinates (4.3) |
 | 5.0 Storyboards | Done (`docs/storyboards/`) |
-| 5.1 Shell and scene templates | In progress |
+| 5.1 Shell and scene templates | Done |
+| 5.2-5.8 Chapters | Built: 38 spine beats, 15 branch pages; audit passes on every screen |
+| 5.9 UX review | First round done (`docs/reviews/ux-*`); every P1 and all but two P2s fixed. Deferred: moving Home/Map/Contrast (measure reach on the panel), wider gaps between QR codes (test with phones) |
 | 7.1 Kiosk launcher | Server tested; start and auto-start scripts syntax-checked only (`kiosk/`) |
-| 4.2 Geodata | Done: 34 boundary tests pass; `.cache/geo/india-check.png` awaits owner sign-off |
+| 4.2 Geodata | Done: boundary tests pass; `.cache/geo/india-check.png` awaits owner sign-off |
+| 4.3 Geocoding | Not started: needs owner approval to send the printed addresses to a geocoder |
+| 6.1-6.3 Audio, video, generated art | Not started: needs files (audio, footage) or an API key from the owner |
+| 7.2-7.3 PWA, soak, release | Not started |
 
 Corrections to the plan found on the way: the Completed Works table has 50 rows, not 54; the Survey of India district file has 37 Tamil Nadu districts (Mayiladuthurai not yet separate); the book's "Contact Us" page lists four offices.
 
