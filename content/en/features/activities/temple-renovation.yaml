@@ -1,0 +1,33 @@
+# pp. 49-53. The Completed Works table (pp. 50-53) is in content/data/renovations.json.
+id: temple-renovation
+kind: activity
+chapter: activities
+parent: heritage-art-and-culture
+order: 4
+title: Renovation and Maintenance of Ancient Temples
+standfirst: Ancient temples are renovated and restored, their vahanams and tanks conserved, and their daily worship supported.
+sections:
+  - heading: Renovation and Maintenance of Ancient Temples
+    items:
+      - Renovation & Restoration of ancient temples
+      - Conservation of ancient monuments & buildings
+      - Thirukulathor Thirukoil Thuruppani Thittam
+      - Support extended for temple renovations/samprokshanams
+      - Supporting Nithya Aradhana kainkaryam
+      - Restoration of Temple Vahanams
+      - Installation of new Vahanams
+      - Conservation of Temple tanks
+      - Uzhavara pani
+    page: 49
+  - heading: Completed Works
+    body:
+      - A table of completed works, by temple, project and date, from 06 July 1998 to 21 February 2024.
+    page: 50
+media:
+  - temple-gopuram-silhouette
+pages: [49, 50, 51, 52, 53]
+flags:
+  - field: sections.0.heading
+    note: p. 49 has no visible heading; the heading is taken from the contents list on p. 37.
+  - field: sections.0.items.2
+    note: Printed "Thuruppani"; possibly a misprint of "Thiruppani". Kept as printed.

@@ -1,0 +1,23 @@
+id: gokulam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 8
+title: Gokulam
+subtitle: The ashram goshala
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Diagonally opposite the Nama Peetam is the goshala 'Gokulam', which houses about 80 cows and calves.
+facts:
+  - label: Where
+    value: Diagonally opposite the Nama Peetam
+    page: 10
+stats:
+  - value: 80
+    label: cows and calves
+    approx: true
+    page: 10
+media:
+  - gokulam-goshala-cows
+pages: [10]

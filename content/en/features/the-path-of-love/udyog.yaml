@@ -1,0 +1,22 @@
+# p. 83, top half. All text on this page is inside the page image.
+id: udyog
+kind: outreach
+chapter: the-path-of-love
+parent: utsavs-and-satsangs
+order: 4
+title: Udyog
+subtitle: Career guidance workshop
+standfirst: "'Udyog', meaning effort in the right direction, is a career guidance program for students."
+body:
+  - It is aimed at enabling students to identify the areas where their skills lie, and pursue a career that will help them put their best foot forward.
+  - Udyog inspires students towards 'working to become, not to acquire' by giving them a platform to interact with stalwarts from various fields.
+facts:
+  - label: Meaning
+    value: Effort in the right direction
+    page: 83
+  - label: Motto
+    value: Stand on your own thoughts
+    page: 83
+media:
+  - udyog-speakers
+pages: [83]

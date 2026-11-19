@@ -1,0 +1,134 @@
+[
+  {
+    "id": "sri-sandeepani-gurukulam-madhurapuri",
+    "name": "Sri Sandeepani Gurukulam",
+    "place": { "locality": "Madhurapuri" },
+    "founded": "1995-06-12",
+    "foundedNote": "Inaugurated on the 101st Jayanti Mahotsav of Kanchi Sri Chandrasekharendra Saraswathi Swami, who dedicated his life to propagation of Vedic Dharma",
+    "students": 28,
+    "studentsApprox": true,
+    "adhyapaks": 4,
+    "vedas": ["Yajur Veda", "Sama Veda"],
+    "notes": [
+      "Established by Sri Swamiji with the blessings of Madhuri Sakhi sametha Sri Premika Varadan",
+      "Named after Bhagavan Sri Krishna's Guru, Sandeepani",
+      "Students learn under the able guidance of the Principal and 4 adhyapaks (teachers)",
+      "Itihasas and Puranas are also taught here",
+      "Students are also trained in regular school curriculum",
+      "Well-equipped library named 'Vani Pustaka Kosham'",
+      "The boarding and medical needs of the students are taken care of by the Trust",
+      "Sri Sandeepani Gurukula Trust strives to preserve our Vaidhika Dharma by imparting Vedic knowledge to students, supporting Vedic scholars and conducting Veda parayanam/conferences"
+    ],
+    "media": ["sandeepani-gurukulam-students", "sandeepani-gurukulam-library"],
+    "page": 40
+  },
+  {
+    "id": "dravida-veda-agama-patasala-thirunangur",
+    "name": "Smt. Jayanthi Janakiraman Ninaivu Dravida Veda Agama Patasala",
+    "place": { "locality": "Thirunangur" },
+    "founded": "2001-10-26",
+    "foundedNote": "Later named after Late Smt. Jayanthi Janakiraman, an ardent devotee of Sri Swamiji",
+    "students": 38,
+    "adhyapaks": 5,
+    "vedas": ["Vaishnava Agama Shastra", "Divya Prabandhams", "Vedas"],
+    "notes": [
+      "Heading continues: Sri Periya Vachan Pillai Thirumaligai, Thirunangur",
+      "This patasala near Sirgazhi now functions in a new complex called Swami Sri Periyavachan Pillai Thirumaligai",
+      "This holy kshetra hosts the famous 11 Garuda Seva and has been sanctified by the incarnation of Thirumangai Azhwar",
+      "Trains its students to become Vaishnava priests adept in Vaishnava Agama Shastra, Divya Prabandhams and Vedas",
+      "The course tenure is 6 years",
+      "They are also trained in regular school curriculum",
+      "There is an exclusive library with unique books on Vaishnava Sampradaya",
+      "With this patasala as the centre, under Sri Swamiji's guidance, support is extended for the renovation and maintenance of all the surrounding Divya Desam temples"
+    ],
+    "media": ["thirunangur-patasala-group", "thirunangur-patasala-building"],
+    "page": 41,
+    "flags": [
+      { "field": "notes.0", "note": "Heading prints \"Sri Periya Vachan Pillai Thirumaligai\"; the body prints \"Swami Sri Periyavachan Pillai Thirumaligai\"." },
+      { "field": "notes.1", "note": "p. 41 prints \"Sirgazhi\"; the Completed Works table prints both \"Sirgazhi\" and \"Sirkazhi\" (p. 50)." }
+    ]
+  },
+  {
+    "id": "sri-premika-vedashramam-srirangam",
+    "name": "Sri Premika Vedashramam",
+    "place": { "locality": "Srirangam" },
+    "founded": "2006-04-17",
+    "foundedNote": "Established in a bid to fulfill Sri Swamiji's long-cherished wish to offer Veda parayanam to Sri Ranganatha Swami",
+    "students": 16,
+    "adhyapaks": 3,
+    "vedas": ["Yajur Veda", "Rig Veda"],
+    "notes": [
+      "Near the Thaayaar Sannidhi of the famous Sri Ranganatha Temple"
+    ],
+    "media": ["srirangam-vedashramam-group"],
+    "page": 42
+  },
+  {
+    "id": "sri-premika-vedashramam-vedaranyam",
+    "name": "Sri Premika Vedashramam",
+    "place": { "locality": "Vedaranyam", "district": "Nagapattinam", "state": "Tamil Nadu" },
+    "founded": "2013-05-12",
+    "adhyapaks": 2,
+    "vedas": ["Yajur Veda"],
+    "notes": [
+      "Vedaranyam is a holy Shiva Kshetra, with Sri Vedaranyeshwara as the presiding deity",
+      "Vedaranyam literally means 'Forest of Vedas'",
+      "Under the guidance of Sri Swamiji, Sri Sandeepani Gurukulam Srirangam Trust has been running a Yajur Veda Patasala since 12th May 2013",
+      "Two adhyapaks stay in the Patasala and do parayanam"
+    ],
+    "media": ["vedaranyam-vedashramam-building"],
+    "page": 43
+  },
+  {
+    "id": "shuddha-premika-vidya-kendra-senganoor",
+    "name": "Shuddha Premika Vidya Kendra",
+    "place": { "locality": "Senganoor" },
+    "students": 6,
+    "adhyapaks": 2,
+    "vedas": ["Yajur Veda"],
+    "notes": [
+      "A Yajur Vedapatasala functions here",
+      "Paranur Mahatma Sri Sri Krishna Premi Maharaj has bestowed several divine works in the form of stotras, kirtans, kavyas, granthas and lectures, to establish the path of Hari Nama Kirtan in Kali Yuga",
+      "Shuddha Premika Vidya Kendra imparts knowledge of these Divine Works to students in a gurukulam system of school"
+    ],
+    "media": ["shuddha-premika-vidya-kendra-shrine"],
+    "page": 44
+  },
+  {
+    "id": "sri-premika-vedashramam-hyderabad",
+    "name": "Sri Premika Vedashramam",
+    "place": { "locality": "Hyderabad", "state": "Telengana" },
+    "founded": "2005-11-08",
+    "students": 40,
+    "adhyapaks": 3,
+    "vedas": ["Krishna Yajur Veda"],
+    "notes": [
+      "Under the management of Sri Sandeepani Gurukula Seva Trust (A.P.)",
+      "Runs a Krishna Yajur Veda Patasala in Hyderabad",
+      "40 vidyarthis pursue their Vedic studies under the guidance of 3 efficient adhyapaks"
+    ],
+    "media": ["hyderabad-vedashramam-group"],
+    "page": 45,
+    "flags": [
+      { "field": "place.state", "note": "The heading prints \"Telengana\"; the body prints \"Hyderabad, Andhra Pradesh\" and the trust is \"(A.P.)\". The heading's value is kept, with its printed spelling." },
+      { "field": "founded", "note": "\"under the management of Sri Sandeepani Gurukula Seva Trust (A.P.) established on 8th November 2005\": the date may belong to the trust rather than the Vedashramam." }
+    ]
+  },
+  {
+    "id": "sri-sandeepani-gurukulam-gurugram",
+    "name": "Sri Sandeepani Gurukulam",
+    "place": { "locality": "Gurugram", "state": "Haryana" },
+    "founded": "2016-11-08",
+    "students": 6,
+    "adhyapaks": 2,
+    "vedas": ["Sama Veda"],
+    "notes": [
+      "Under the guidance of Sri Swamiji, Sri Sandeepani Gurukulam Trust has been running a Sama Veda Patasala at Premika Vidya Kendra, Gurugram since 8th November 2016"
+    ],
+    "media": ["gurugram-gurukulam-building"],
+    "page": 46,
+    "flags": [
+      { "field": "notes.0", "note": "p. 46 prints \"Sri Sandeepani Gurukulam Trust\"; p. 40 prints \"Sri Sandeepani Gurukula Trust\"." }
+    ]
+  }
+]

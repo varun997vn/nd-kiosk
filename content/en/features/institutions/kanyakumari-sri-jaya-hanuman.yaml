@@ -1,0 +1,61 @@
+id: kanyakumari-sri-jaya-hanuman
+kind: institution
+chapter: institutions
+order: 2
+title: Kanyakumari Sri Jaya Hanuman
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: A 24 feet tall Hanumanji, symbolizing the 24,000 slokas of Valmiki Ramayana, stands majestically adjacent to Sri Kalyana Srinivasa Perumal Temple.
+body:
+  - Kanyakumari Sri Jaya Hanuman stands majestically adjacent to Sri Kalyana Srinivasa Perumal Temple. Hanumanji is 24 feet tall, symbolizing 24,000 slokas of Valmiki Ramayana.
+  - Since the day of consecration, 26th February 2009 - Mahashivaratri Day, numerous devotees throng to have His darshan and experience positive changes in their lives.
+sections:
+  - heading: Offerings for fulfillment of prayers
+    items:
+      - Vadamaalai (garland of vadas)
+      - Vennai kaappu (butter)
+      - Betel leaf garland
+    page: 15
+  - heading: Seven weeks of darshan
+    body:
+      - It is considered special to have darshan of this Hanumanji on any specific day of the week for 7 consecutive weeks and offer a garland of betel leaves upon conclusion of the 7 weeks.
+    page: 15
+facts:
+  - label: Where
+    value: Adjacent to Sri Kalyana Srinivasa Perumal Temple
+    page: 15
+  - label: Day of consecration
+    value: 26th February 2009 - Mahashivaratri Day
+    page: 15
+timings:
+  - label: Darshan, daily
+    hours: 6:30-10:30am; 4:30-8pm
+    page: 16
+festivals:
+  - { name: Pratishta day, detail: Mahashivaratri, page: 16 }
+  - { name: Lakshadeepam, detail: Tamil New Year, page: 16 }
+  - { name: Hanuman Jayanti, page: 16 }
+  - { name: Monthly Moolam Star, page: 16 }
+  - { name: Amavasya, page: 16 }
+events:
+  - date: 2009-02-26
+    title: Consecration, on Mahashivaratri Day
+    page: 15
+stats:
+  - value: 24
+    label: feet tall
+    page: 15
+  - value: 24000
+    label: slokas of Valmiki Ramayana, symbolized by Hanumanji's height
+    page: 15
+  - value: 7
+    label: consecutive weeks of darshan on a specific day of the week
+    page: 15
+media:
+  - jaya-hanuman-full-figure
+  - jaya-hanuman-feet-worship
+pages: [15, 16]
+flags:
+  - field: events.2009-02-26
+    note: The book prints the consecration as "26th February 2009 - Mahashivaratri Day". Mahashivaratri in 2009 is generally listed as 23 February; the printed date is kept, owner to confirm.

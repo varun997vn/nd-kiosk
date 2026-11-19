@@ -1,0 +1,25 @@
+# p. 84, top half. All text on this page is inside the page image.
+id: motivational-workshops
+kind: outreach
+chapter: the-path-of-love
+parent: utsavs-and-satsangs
+order: 6
+title: Motivational Workshops
+subtitle: Invigorate | Inculcate | Inspire
+standfirst: Motivational workshops for school students are conducted by professional trainers from GOD India.
+body:
+  - Motivational workshops on Youth Leadership, Responsibility, Mind Training, Girls Empowerment, Time Management, Team Building etc., are conducted by professional trainers from GOD India for school students.
+sections:
+  - heading: Workshop themes
+    items:
+      - Youth Leadership
+      - Responsibility
+      - Mind Training
+      - Girls Empowerment
+      - Time Management
+      - Team Building
+    page: 84
+media:
+  - motivational-workshop-classroom
+  - motivational-workshop-veranda
+pages: [84]

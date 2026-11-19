@@ -1,0 +1,28 @@
+# Introduction the book does not have. The book never says in a sentence what the
+# organisation is; it only uses the name (p. 91 emblem, p. 89 trust) and the short form
+# "GOD" (pp. 66, 67, 81, 84). source.md adds nothing on this. The standfirst is therefore
+# an editorial inference and the record is needsReview.
+id: global-organisation-for-divinity
+kind: outreach
+chapter: the-master-and-the-name
+order: 2
+title: Global Organisation for Divinity
+subtitle: GOD
+standfirst: The satsangs, workshops and service described in this book are carried out under the name Global Organisation for Divinity, or GOD.
+body:
+  - GOD satsangs take Mahamantra to every door by receiving Nama bhiksha.
+  - Numerous volunteers and associates participate in "GOD clean-up day" across India, and professional trainers from GOD India conduct motivational workshops for school students.
+  - The Global Organisation for Divinity India Trust is one of the registered trusts named in this book.
+facts:
+  - label: Words on the emblem
+    value: No self-interest. No name. No fame. Only God.
+    page: 91
+media:
+  - god-emblem
+pages: [66, 81, 84, 89, 91]
+needsReview: true
+flags:
+  - field: standfirst
+    note: Editorial inference, not a printed sentence. The book uses the name and "GOD" but never states what the organisation is or how it relates to the trusts on p. 89. Owner to approve or reword.
+  - field: facts.Words on the emblem
+    note: Read from the small emblem at the top right of p. 91 (enlarged to check). Printed in capitals around the border as NO SELF-INTEREST / NO NAME / NO FAME / ONLY GOD; sentence case and full stops are the kiosk's.

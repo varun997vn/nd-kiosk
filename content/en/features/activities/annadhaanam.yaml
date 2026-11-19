@@ -1,0 +1,24 @@
+# pp. 68 (title and the three koodams) and 69 (six photographs, no text)
+id: annadhaanam
+kind: activity
+chapter: activities
+order: 12
+title: Anna Dhaanam
+standfirst: Food is served at three koodams, at Madhurapuri Ashram, Govindapuram and Senganur Village.
+sections:
+  - heading: Anna Dhaanam
+    items:
+      - Sri Sridhara Ayyaval Annadhaanakoodam, Madhurapuri Ashram
+      - Sri Premika Jagannatha Prasada Koodam, Chaitanya Kuteeram, Govindapuram
+      - Sri Parvathi Ammal Prasada Koodam, Ambi Illam, Senganur Village
+    page: 68
+media:
+  - annadhaanam-serving
+  - annadhaanam-elders-meal
+  - annadhaanam-water-pandal
+  - annadhaanam-street-serving
+  - annadhaanam-queue
+pages: [68, 69]
+flags:
+  - field: standfirst
+    note: p. 68 prints only the title and the three names; that food is served there is implied by "Anna Dhaanam" and the photographs, not stated in a sentence.

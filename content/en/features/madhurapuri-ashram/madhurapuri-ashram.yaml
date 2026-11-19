@@ -1,0 +1,63 @@
+id: madhurapuri-ashram
+kind: institution
+chapter: madhurapuri-ashram
+order: 1
+title: Madhurapuri Ashram
+subtitle: An Abode of Bliss...
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: In the serene Maharanyam village on the outskirts of Chennai, an ashram whose essence is Bhagavata Dharma, Bhagavan Sri Krishna and Nama Kirtan.
+body:
+  - Madhurapuri Ashram is located in the picturesque, serene Maharanyam village, in the outskirts of Chennai, a few kilometers from Sriperumpudur, the birth place of the great Vaishnava Acharya, Sri Ramanujacharya.
+  - Madhurapuri has a significant and close relation with the two avatars of Bhagavan - Sri Rama and Sri Krishna.
+  - The essence of Madhurapuri Ashram is Bhagavata Dharma, Bhagavan Sri Krishna and Nama Kirtan.
+sections:
+  - heading: Sri Rama in Maharanyam
+    body:
+      - Legend has it that Sri Rama spent three days in this village as He journeyed southward in search of Sita Devi.
+    page: 9
+  - heading: The land called 'Dwaravati'
+    body:
+      - The neighbouring Manimangalam village has a very ancient Rajagopalaswami Temple in which stone inscriptions can be found referring to this region as 'Dwaravati' which means 'Dwaraka'.
+      - The citizens of Dwaraka, from Sri Krishna's time, were settled in this village by Sage Agastya.
+    page: 9
+  - heading: Rishis beneath the ashram
+    body:
+      - Mahatmas say, even today, they have vision of Rishis doing tapas underneath the ashram.
+    page: 9
+  - heading: Inside the Ashram
+    items:
+      - Madhuvanam, the beautiful kutir that is the abode of Sri Swamiji
+      - Kunja Bhavanam, which accommodates the Ashramites and Veda patasala students
+      - Sant Ekanatha Swami Dining Hall, a massive hall where annadaanam is performed for all devotees who visit the ashram
+      - Sri Sandeepani Gurukulam Veda patasala, an important part of the ashram premises
+    page: 9
+facts:
+  - label: Location
+    value: Maharanyam village, in the outskirts of Chennai, a few kilometers from Sriperumpudur
+    page: 9
+  - label: Sriperumpudur
+    value: The birth place of the great Vaishnava Acharya, Sri Ramanujacharya
+    page: 9
+  - label: Essence of the ashram
+    value: Bhagavata Dharma, Bhagavan Sri Krishna and Nama Kirtan
+    page: 9
+  - label: Neighbouring village
+    value: Manimangalam, with a very ancient Rajagopalaswami Temple
+    page: 9
+  - label: Name of the region in the stone inscriptions
+    value: "'Dwaravati' which means 'Dwaraka'"
+    page: 9
+  - label: Sri Rama's stay in the village, by legend
+    value: Three days
+    page: 9
+  - label: Deities
+    value: Madhuri Sakhi Sametha Sri Premika Varadan
+    page: 8
+media:
+  - madhurapuri-ashram-nama-peetam-view
+  - premika-varadan-deities
+  # p. 5 carries no caption: Sri Swamiji offering flowers before deities on a jhoola in a carved wooden mantap.
+  - sri-swamiji-pooja-jhoola
+pages: [5, 7, 8, 9]

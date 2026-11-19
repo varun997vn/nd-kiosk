@@ -72,6 +72,8 @@ function unique(kind: string, ids: string[]) {
 }
 
 const emptyConnect = {
+  offices: [],
+  flags: [],
   publications: [],
   trustsIntro: 'pending',
   trusts: [],
@@ -129,6 +131,8 @@ for (const locale of locales) {
     if (r.needsReview) review.push(`needsReview  ${locale}/${r.id} (source: ${r.source})`);
     for (const f of r.flags) review.push(`flag         ${locale}/${r.id}.${f.field}: ${f.note}`);
   }
+
+  for (const f of connectData.flags) review.push(`flag         ${locale}/connect.${f.field}: ${f.note}`);
 
   const built = content.safeParse({
     locale,

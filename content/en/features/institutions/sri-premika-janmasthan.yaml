@@ -1,0 +1,23 @@
+id: sri-premika-janmasthan
+kind: institution
+chapter: institutions
+order: 7
+title: Sri Premika Janmasthan
+subtitle: Senganoor
+# The book prints only "the holy town of Senganoor": no district or state.
+place:
+  locality: Senganoor
+standfirst: The holy town of Senganoor is the place where Paranur Mahatma Sri Sri Krishna Premi Maharaj incarnated.
+body:
+  - The holy town of Senganoor is the place where Paranur Mahatma Sri Sri Krishna Premi Maharaj incarnated.
+  - The Divine moorthis of the Divine Couple have been consecrated here.
+facts:
+  - label: Senganoor
+    value: The place where Paranur Mahatma Sri Sri Krishna Premi Maharaj incarnated
+    page: 25
+  - label: Consecrated here
+    value: The Divine moorthis of the Divine Couple
+    page: 25
+media:
+  - premika-janmasthan-shrine
+pages: [25]

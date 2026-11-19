@@ -1,0 +1,30 @@
+id: bhagavata-dharma
+kind: outreach
+chapter: the-path-of-love
+order: 2
+title: Bhagavata Dharma
+subtitle: The Path of Love
+standfirst: Discourses, utsavs, satsangs that take the Mahamantra to every door, and Mahamantra prayers around the globe.
+sections:
+  - heading: Spiritual discourses
+    body:
+      - Spiritual discourses are conducted by Sri Swamiji and his disciples in different parts of the world.
+    page: 81
+  - heading: Utsavs
+    body:
+      - Utsavs are celebrated all round the year at Madhurapuri Ashram, and all our temples and Namadwaars.
+    page: 81
+  - heading: GOD satsangs
+    body:
+      - GOD satsangs take Mahamantra to every door by receiving Nama bhiksha.
+    page: 81
+  - heading: Mahamantra prayers
+    body:
+      - Mahamantra prayers are done at old age homes, homes for the destitute and in hospitals around the globe.
+    page: 81
+media:
+  - sri-swamiji-discourse-night-gathering
+pages: [81]
+flags:
+  - field: sections.Utsavs
+    note: The book prints "Utsavs are celbrated all round the year"; the spelling is corrected to "celebrated" in the kiosk copy.

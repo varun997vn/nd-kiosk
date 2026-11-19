@@ -1,0 +1,38 @@
+# pp. 55 (divider shared with flora-and-fauna) and 56
+id: animal-welfare
+kind: activity
+chapter: activities
+order: 6
+title: Animal Welfare
+subtitle: Cow protection (Go Samrakshana)
+standfirst: Three Goshalas are dedicated for Cow protection (Go Samrakshana) in rural parts of Tamil Nadu.
+body:
+  - Regular animal welfare camps are conducted in Senganoor Village and Maharanyam Village.
+  - Hundreds of cows have been rescued and supported.
+sections:
+  - heading: Goshalas
+    items:
+      - Sri Gokulam Goshala, Madhurapuri Ashram houses 82 cows and calves.
+      - Mahatma Sri Sri Krishnapremi Swamigal Pasumadam, Senganoor houses 57 cows and calves.
+      - Goshala at Thirunangur
+    page: 56
+  - heading: Camps
+    body:
+      - Regular animal welfare camps are conducted in Senganoor Village and Maharanyam Village.
+    items:
+      - Senganoor Village
+      - Maharanyam Village
+    page: 56
+stats:
+  - value: 3
+    label: Goshalas in rural parts of Tamil Nadu
+    page: 56
+  - value: 82
+    label: cows and calves at Sri Gokulam Goshala, Madhurapuri Ashram
+    page: 56
+  - value: 57
+    label: cows and calves at Mahatma Sri Sri Krishnapremi Swamigal Pasumadam, Senganoor
+    page: 56
+media:
+  - goshala-herd
+pages: [55, 56]

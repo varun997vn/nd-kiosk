@@ -1,0 +1,30 @@
+# p. 86, top half. All text on this page is inside the page image.
+id: gopa-kuteeram
+kind: outreach
+chapter: the-path-of-love
+parent: utsavs-and-satsangs
+order: 10
+title: Gopa Kuteeram
+subtitle: Learn Krishna; Learn Yourself
+standfirst: Weekend Heritage Classes are conducted for children in our centres round the globe.
+body:
+  - The syllabus encompasses wisdom from Puranas, Sanskrit, slokas, kirtans, value education, Indian heritage, skill-based exercises, personality development, environmental sensitivity, and more.
+  - These programs also conduct retreat camps in different parts of the world, instilling friendship and universal brotherhood in young minds.
+sections:
+  - heading: Syllabus
+    items:
+      - Wisdom from Puranas
+      - Sanskrit
+      - Slokas
+      - Kirtans
+      - Value education
+      - Indian heritage
+      - Skill-based exercises
+      - Personality development
+      - Environmental sensitivity
+    page: 86
+media:
+  - gopa-kuteeram-class
+  - gopa-kuteeram-class-storytelling
+  - gopa-kuteeram-emblem
+pages: [86]

@@ -1,0 +1,23 @@
+# p. 86, bottom half. All text on this page is inside the page image.
+id: mass-prayers
+kind: outreach
+chapter: the-path-of-love
+parent: utsavs-and-satsangs
+order: 11
+title: Mass Prayers
+subtitle: For students giving board exams
+standfirst: Around 1.5 lakh students benefit from the mass prayers held before the board exams.
+body:
+  - These sessions are a combination of motivational lectures and mantra meditation, emphasizing the importance of hard work and prayer that are required to achieve success.
+stats:
+  - value: 150000
+    label: students benefit from the mass prayers held before the board exams
+    approx: true
+    page: 86
+media:
+  - mass-prayer-student-gathering
+  - mass-prayer-speakers
+pages: [86]
+flags:
+  - field: stats
+    note: Printed as "Around 1.5 lakh students"; stored as 150000 with approx true. The book gives no year or period for the figure.

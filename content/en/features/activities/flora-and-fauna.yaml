@@ -1,0 +1,45 @@
+# pp. 55 (divider shared with animal-welfare), 57 and 58
+id: flora-and-fauna
+kind: activity
+chapter: activities
+order: 7
+title: Conservation of Flora and Fauna
+standfirst: Saplings are planted in rural communities, temple Nandavanams are maintained, and solar power and rain water harvesting are put in place.
+body:
+  - To ensure environmental sustainability and promote agroforestry and social forestry, we actively plant saplings in rural communities.
+  - We take care of maintenance of Nandavanams in ancient temples.
+sections:
+  - heading: Agro & Social Forestry
+    body:
+      - We actively plant saplings in rural communities, especially in these places.
+    items:
+      - Senganoor village
+      - Nangur village
+      - Govindapuram village
+      - Madhurapuri Ashram
+      - Maharanyam-Malaipattu villages
+    page: 57
+  - heading: Solar Power Projects
+    items:
+      - Senganoor
+      - Thirunangur
+      - Govindapuram
+      - Madhurapuri Ashram
+      - Srirangam
+      - Hyderabad Vedapatasalas
+    page: 58
+  - heading: Rain Water harvesting
+    items:
+      - Sivan Koil, Perumal Koil and Goshala at Senganoor
+      - Divyadesams at Thirunangur
+      - Sri Pandava Dootha Perumal Koil at Kanchipuram
+    page: 58
+media:
+  - jasmine-creeper
+  - ladybird-on-leaf
+pages: [55, 57, 58]
+flags:
+  - field: sections.0.items.1
+    note: p. 57 prints "Nangur village"; pp. 56 and 58 print "Thirunangur". Kept as printed.
+  - field: sections.1.items.5
+    note: p. 58 prints "Hyderabad Vedapatasalas" (plural); p. 45 describes one patasala in Hyderabad.

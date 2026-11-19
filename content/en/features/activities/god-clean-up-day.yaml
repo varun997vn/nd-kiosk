@@ -1,0 +1,29 @@
+# p. 67
+id: god-clean-up-day
+kind: activity
+chapter: activities
+parent: sanitation-and-water
+order: 11
+title: GOD Clean Up Day
+standfirst: GOD Clean Up Day is conducted on the 1st Sunday of every November, to commemorate Sri Sri Swamiji's Birthday.
+body:
+  - Awareness towards a clean and green environment, with spic and span cleaning of the area chosen, is done by the volunteers.
+  - At more than 30 locations with around 1000 selfless volunteers.
+timings:
+  - label: GOD Clean Up Day
+    hours: 1st Sunday of every November
+    page: 67
+stats:
+  - value: 30
+    label: locations (more than)
+    page: 67
+  - value: 1000
+    label: selfless volunteers
+    approx: true
+    page: 67
+media:
+  - clean-up-day-rally
+  - clean-up-day-beach
+  - clean-up-day-sweeping
+  - clean-up-day-street-sweepers
+pages: [67]

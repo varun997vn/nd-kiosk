@@ -1,0 +1,15 @@
+id: kunja-bhavanam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 4
+title: Kunja Bhavanam
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Kunja Bhavanam accommodates the Ashramites and Veda patasala students.
+facts:
+  - label: Who stays here
+    value: The Ashramites and Veda patasala students
+    page: 9
+pages: [9]

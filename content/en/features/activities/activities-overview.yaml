@@ -1,0 +1,19 @@
+# pp. 33 (divider) and 35 (photo grid with the tagline). Both pages carry no body text.
+id: activities-overview
+kind: activity
+chapter: activities
+order: 1
+title: Activities
+standfirst: Humanity & divinity are inseparable.
+media:
+  - activities-divider-pillar
+  - activities-grid-kalasam
+  - activities-grid-school-visit
+  - activities-grid-goshala
+  - activities-grid-elephant
+  - activities-grid-serving-food
+  - activities-grid-wheelchair
+  - activities-grid-sapling
+  - activities-grid-children
+  - activities-grid-offerings
+pages: [33, 35]

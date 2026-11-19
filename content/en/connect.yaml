@@ -1,0 +1,153 @@
+# Join in: pp. 87-92 of the book. Schema: `connect` in content/schema/index.ts.
+# This schema has no `flags` field, so printed oddities are noted in comments here
+# and listed in the curator's report.
+
+publications:
+  - id: madhuramurali
+    title: Madhuramurali
+    standfirst: A monthly journal named 'Madhuramurali' is being published from July 1995 onwards.
+    body:
+      - This has spiritual articles written by Sri Swamiji, anubhavas of devotees and activities of the organization.
+      - The English version of this journal is available for free on subscription.
+    facts:
+      - label: Published
+        value: Monthly, from July 1995 onwards
+        page: 87
+      - label: English version
+        value: Available for free on subscription
+        page: 87
+    media:
+      - madhuramurali-tamil-cover
+      - madhuramurali-english-cover
+    page: 87
+
+  - id: madhuram-stores
+    title: Madhuram Stores
+    standfirst: Madhuram - The Divine Shop has a collection of Sri Swamiji's publications, audio/video recordings, kirtans and other articles of spiritual use.
+    body:
+      - The shop is situated at Jafferkhanpet, Chennai.
+      - These collections can also be purchased in other centres of the organization, or online at www.madhuramstores.com
+    facts:
+      - label: Shop
+        value: Jafferkhanpet, Chennai
+        page: 88
+      - label: Online
+        value: www.madhuramstores.com
+        page: 88
+    media:
+      - madhuram-stores-interior
+      - madhuram-stores-signboard
+    page: 88
+
+trustsIntro: Your magnanimous contributions may please be sent to our registered trusts
+
+# p. 89, in printed order. Tags are the blue notes printed beside or below each name:
+# "(80G exempted)", "(FCRA approved)", "(80G exempted and FCRA approved)".
+trusts:
+  - { name: Sri Sandeepani Gurukula Trust, tags: [80G, FCRA], page: 89 }
+  - { name: Jaya Hanuman Seva Trust, tags: [FCRA], page: 89 }
+  - { name: Guruji Sri Muralidhara Swamigal Mission, tags: [80G], page: 89 }
+  # No note is printed on this line. The "(80G exempted)" two lines down sits centred
+  # under the next name and is read as belonging to that one only.
+  - { name: Chaitanya Mahaprabhu Nama Bhiksha Kendra, tags: [], page: 89 }
+  # "Jankairaman" is as printed; probably "Janakiraman". Owner to confirm.
+  - { name: Smt Jayanti Jankairaman Ninaivu Dravida Veda Agama Patasala, tags: [80G], page: 89 }
+  - { name: Global Organisation for Divinity India Trust, tags: [FCRA], page: 89 }
+  - { name: Veda Vyasa Purana Patasala Trust, tags: [80G], page: 89 }
+  - { name: Mukhya Prana Seva Trust, tags: [80G], page: 89 }
+  - { name: Sri Sandeepani Gurukulam Srirangam Trust, tags: [80G], page: 89 }
+  - { name: "Sri Sandeepani Gurukula Seva Trust, AP", tags: [80G], page: 89 }
+  - { name: Joy of Sharing, tags: [], page: 89 }
+  - { name: Senganoor Kshetra Upasana Samiti, tags: [], page: 89 }
+  - { name: Divine Will, tags: [], page: 89 }
+
+# p. 91. Captions as printed; URLs are the decoded QR payloads (content/README.md).
+links:
+  - id: website
+    label: Website
+    caption: To know about our activities / to contribute towards our noble initiatives
+    url: https://namadwaar.org/
+    page: 91
+  - id: youtube
+    label: YouTube
+    caption: To watch videos of Sri Swamiji's lectures and kirtans
+    url: https://www.youtube.com/@namadwaargod
+    page: 91
+  - id: magazine-english
+    label: English e-magazine
+    caption: To subscribe to our English e-magazine
+    url: https://namadwaar.org/madhuramurali/
+    page: 91
+  - id: magazine-tamil
+    label: Tamil magazine
+    caption: To subscribe to our Tamil magazine
+    url: https://www.gurujisrimuralidharaswamigalmission.org/subscribe.php
+    page: 91
+  - id: facebook
+    label: Facebook
+    caption: To follow us on Facebook
+    url: https://www.facebook.com/globalorganisationfordivinity/
+    page: 91
+  - id: instagram
+    label: Instagram
+    caption: To follow us on Instagram
+    url: https://www.instagram.com/namadwaar/
+    page: 91
+  - id: store
+    label: Publications
+    caption: To buy our Publications
+    url: https://madhuramstores.com/
+    page: 91
+
+# p. 92 (back cover). The page prints no organisation name beside the address; the name
+# is taken from the emblem on p. 91. Page 90 prints the same office as "Central
+# Administrative Office" with the road spelt "Nethaji Nagar Main Road" and only the first
+# phone number, plus three further offices that this schema has no place for.
+contact:
+  organisation: Global Organisation for Divinity
+  address:
+    - Plot No 11, Door No 4/11, Netaji Nagar Main Road
+    - Jafferkhanpet, Chennai - 600083, India
+  phones:
+    - "+91-44-24895875"
+    - "+91-7305985875"
+  email: contact@namadwaar.org
+  page: 92
+
+# p. 90 ("Contact Us"), read from the page image; the page has no text layer.
+offices:
+  - name: Central Administrative Office
+    address:
+      - Plot no 11, door no 4/11, Nethaji Nagar Main Road
+      - Jafferkhanpet Chennai – 600083.
+    phones: ["+91-44-24895875"]
+    page: 90
+  - name: Kanyakumari Sri Jaya Hanuman Temple, Sri Kalyana Srinivasa Perumal Temple, Sri Sandeepani Gurukula Trust
+    address:
+      - Madhurapuri Ashram,
+      - Maharanyam Village, Malaipattu B.O. – 601301
+    phones: ["+91-9282556074"]
+    page: 90
+  - name: Sri Sandeepani Gurukula Seva Trust
+    address:
+      - 1-1-31/399A, Lane 26, Phase-1 Saket Nagar,
+      - Kapra, Hyderabad- 500062
+    phones: ["+91-9440875114"]
+    page: 90
+  - name: Veda Vyasa Purana Patasala Trust
+    address:
+      - NRI Layout, Kalkare Village,
+      - Ramamurthy Nagar, Horamavu Post,
+      - Bengaluru 560043
+    phones: ["+91-9845022033", "+91-9241217209"]
+    page: 90
+
+flags:
+  - field: trusts.Smt Jayanti Jankairaman Ninaivu Dravida Veda Agama Patasala
+    note: Printed "Jankairaman" on p. 89; p. 41 spells the patasala "Janakiraman".
+  - field: trusts.Chaitanya Mahaprabhu Nama Bhiksha Kendra
+    note: A standalone "(80G exempted)" line on p. 89 sits under the Jankairaman patasala and is assigned to it; confirm it does not belong to this trust.
+  - field: contact.address
+    note: p. 92 prints "Netaji Nagar Main Road"; p. 90 prints "Nethaji Nagar Main Road" for the same office.
+  - field: contact.organisation
+    note: p. 92 prints no organisation name; taken from the emblem on p. 91.

@@ -1,0 +1,85 @@
+id: chaitanya-kuteeram
+kind: institution
+chapter: institutions
+order: 3
+title: Chaitanya Kuteeram
+subtitle: Govindapuram
+place:
+  locality: Govindapuram
+  state: Tamil Nadu
+standfirst: Named after Sri Chaitanya Mahaprabhu and established by Sri Swamiji in Govindapuram, where Akhanda Mahamantra happens from 6 am to 6 pm every day.
+body:
+  - Govindapuram is a beautiful town between the cities of Kumbakonam and Mayiladuthurai, on the banks of the holy Kaveri river. The jiva samadhi of Sri Bhagavannama Bodhendra Saraswati Swamigal, who established the Nama Siddhanta, is located here.
+  - "'Chaitanya Kuteeram', named after Sri Chaitanya Mahaprabhu, was established in this town by Sri Swamiji. Paranur Mahatma Sri Sri Krishna Premi Maharaj inaugurated Chaitanya Kuteeram on 26th September 2007."
+  - Daily pooja is done as per Bhagavata Dharma. Annadhaanam is performed here.
+sections:
+  - heading: Sri Premika Jagannatha Prasada Koodam
+    body:
+      - Inaugurated by Paranur Mahatma Sri Krishna Premi Swamigal on 24 September 2018. Daily Annadhaanam is done here.
+    page: 20
+  - heading: Sri Premika Jagannatha Ratha Yatra
+    body:
+      - Sri Premika Jagannatha Ratha Yatra attended by thousands of devotees every year.
+    page: 20
+facts:
+  - label: Presiding Deities
+    value: Sri Jagannath, Sri Subhadra, Sri Balarama; Sri Chaitanya Mahaprabhu, Sri Nityananda Prabhu
+    page: 19
+  - label: Govindapuram
+    value: A beautiful town between the cities of Kumbakonam and Mayiladuthurai, on the banks of the holy Kaveri river
+    page: 19
+  - label: Located in Govindapuram
+    value: The jiva samadhi of Sri Bhagavannama Bodhendra Saraswati Swamigal, who established the Nama Siddhanta
+    page: 19
+  - label: Named after
+    value: Sri Chaitanya Mahaprabhu
+    page: 19
+  - label: Established by
+    value: Sri Swamiji
+    page: 19
+  - label: Inaugurated by
+    value: Paranur Mahatma Sri Sri Krishna Premi Maharaj
+    page: 19
+  - label: A tribute to
+    value: Sri Bhagavannama Bodhendra Saraswathi Swamigal and Sri Chaitanya Mahaprabhu
+    page: 19
+  - label: Daily routine
+    value: Daily pooja as per Bhagavata Dharma; Annadhaanam is performed here
+    page: 19
+  - label: Ratha Yatra
+    value: Attended by thousands of devotees every year
+    page: 20
+timings:
+  - label: Akhanda Mahamantra
+    hours: 6 am to 6 pm, every day
+    page: 19
+  - label: Darshan
+    hours: 6am-12noon, 4pm-8pm
+    page: 20
+festivals:
+  - name: Pratishta Day
+    detail: Purattasi Poornima - Jagadguri Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana
+    page: 20
+  - { name: Sri Chaitanya Mahaprabhu Jayanti, page: 20 }
+  - { name: Purushothama Month, page: 20 }
+  - { name: Sri Premika Jagannatha Ratha Yatra, page: 20 }
+events:
+  - date: 2007-09-26
+    title: Chaitanya Kuteeram inaugurated by Paranur Mahatma Sri Sri Krishna Premi Maharaj
+    page: 19
+  - date: 2018-09-24
+    title: Sri Premika Jagannatha Prasada Koodam inaugurated by Paranur Mahatma Sri Krishna Premi Swamigal
+    page: 20
+media:
+  - chaitanya-kuteeram-satsang
+  - premika-jagannatha-ratha-yatra-crowd
+pages: [19, 20]
+flags:
+  - field: festivals.Pratishta Day
+    note: p. 20 prints "Jagadguri Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana"; "Jagadguri" looks like a misprint of "Jagadguru". Kept as printed.
+  - field: facts.A tribute to
+    note: p. 19 spells the name both "Bodhendra Saraswati Swamigal" and "Bodhendra Saraswathi Swamigal" in the same paragraph. Each kept as printed.
+  - field: sections.Sri Premika Jagannatha Prasada Koodam
+    note: p. 20 prints "Paranur Mahatma Sri Krishna Premi Swamigal", while pp. 19, 21, 22, 24 and 25 print "Sri Sri Krishna Premi Maharaj". Kept as printed.
+  - field: facts.Presiding Deities
+    note: The deity is printed "Sri Jagannath" on p. 19 and "Sri Premika Jagannatha" on p. 20. Each kept as printed.

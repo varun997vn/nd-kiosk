@@ -1,0 +1,82 @@
+id: sri-sundara-anjaneya-swami-temple
+kind: institution
+chapter: institutions
+order: 8
+title: Sri Sundara Anjaneya Swami Temple
+subtitle: Serenity Greets at Bengaluru
+place:
+  locality: NRI Layout, Kalkere Village, Bengaluru
+  state: Karnataka
+standfirst: An exquisite temple at NRI Layout, Kalkere Village, Bengaluru, with a gold-plated kalasam on an Oriya style vimaanam.
+body:
+  - An exquisite temple for Sri Sundara Anjaneya Swami has been built at NRI Layout, Kalkere Village, Bengaluru. The Kumbhabhishekham was performed on 25th April 2008 by Sri Swamiji.
+  - The beautiful gold-plated kalasam mounted on top of the Oriya style vimaanam meets our eye instantly as we enter. The Lord stands here as an embodiment of inexplicable beauty, willing to pour His grace upon all those who have His darshan.
+  - Devotees are specifically relieved of navagraha doshams and troubles from evil forces. Hanumanji bestows spiritual progress and answers worldly prayers.
+# p. 28 is headed "Seetha Rama Hall" and describes the patasala and the hall in one
+# paragraph, both in the temple premises, so they are sections rather than child features.
+sections:
+  - heading: Veda Vyasa Purana Patasala
+    body:
+      - Veda Vyasa Purana Patasala, in the premises of Sri Sundara Anjaneya Swami temple at Bengaluru, was founded to impart knowledge of our Itihasas, Puranas and Sanskrit language to its students.
+    page: 28
+  - heading: Seetha Rama Hall
+    body:
+      - Seetha Rama Hall, a multipurpose auditorium with state of the art AV facilities, was inaugurated on 24th September 2014.
+      - The hall also provides accommodation and classroom space for students.
+      - The hall is also rented out for weddings, family functions, conferences, seminars, traditional performing arts events, etc.
+    page: 28
+facts:
+  - label: Presiding deity
+    value: Sri Sundara Anjaneya Swami
+    page: 27
+  - label: Where
+    value: NRI Layout, Kalkere Village, Bengaluru
+    page: 27
+  - label: Kumbhabhishekham performed by
+    value: Sri Swamiji, on 25th April 2008
+    page: 27
+  - label: Vimaanam
+    value: Oriya style, with a beautiful gold-plated kalasam mounted on top
+    page: 27
+  - label: Devotees are relieved of
+    value: Navagraha doshams and troubles from evil forces
+    page: 27
+  - label: First kumbhabhishekam of the temple
+    value: Done in 2023
+    page: 27
+  - label: Veda Vyasa Purana Patasala teaches
+    value: Our Itihasas, Puranas and Sanskrit language
+    page: 28
+  - label: Seetha Rama Hall
+    value: A multipurpose auditorium with state of the art AV facilities
+    page: 28
+timings:
+  - label: Darshan, daily
+    hours: 7am-12noon, 5-9pm
+    page: 27
+festivals:
+  - { name: Monthly Moolam Star, page: 27 }
+  - { name: Mahashivaratri, page: 27 }
+  - { name: Rama Navami, page: 27 }
+  - { name: Dussehra, page: 27 }
+  - { name: Hanuman Jayanti, page: 27 }
+  - { name: Pratishta Day, page: 27 }
+events:
+  - date: 2008-04-25
+    title: Kumbhabhishekham performed by Sri Swamiji
+    page: 27
+  - date: 2014-09-24
+    title: Seetha Rama Hall inaugurated
+    page: 28
+  - date: "2023"
+    title: The first kumbhabhishekam of the temple was done
+    page: 27
+media:
+  - sundara-anjaneya-temple-vimaanam
+  - sundara-anjaneya-swami-deity
+  - seetha-rama-hall-interior
+  - seetha-rama-hall-stage
+pages: [26, 27, 28]
+flags:
+  - field: events.2023
+    note: p. 27 says "The Kumbhabhishekham was performed on 25th April 2008 by Sri Swamiji" and, in the same paragraph, "The first kumbhabhishekam of the temple was done in 2023". The two statements read as inconsistent (and the word is spelt two ways). Both kept as printed; owner to confirm what the 2023 event was.

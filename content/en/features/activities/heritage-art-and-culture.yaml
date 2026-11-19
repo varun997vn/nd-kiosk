@@ -1,0 +1,19 @@
+# p. 37: section opener. The four lines on the page are the section's contents list.
+id: heritage-art-and-culture
+kind: activity
+chapter: activities
+order: 2
+title: Protection of National Heritage, Art and Culture
+standfirst: Veda patasalas, traditional value-based education, the renovation and maintenance of ancient temples, and the Deiva Tamizh Isai Vizha.
+sections:
+  - heading: Protection of National Heritage, Art and Culture
+    items:
+      - Veda Patasalas
+      - Traditional Value-Based Education
+      - Renovation and Maintenance of Ancient Temples
+      - Deiva Tamizh Isai Vizha
+    page: 37
+pages: [37]
+flags:
+  - field: sections.0.items.1
+    note: p. 37 lists "Traditional Value-Based Education" but no page in pp. 33-71 is headed with it; nothing has been written for it.

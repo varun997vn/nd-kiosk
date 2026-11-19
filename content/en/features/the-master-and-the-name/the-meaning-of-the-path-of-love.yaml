@@ -1,0 +1,21 @@
+# Introduction the book does not have. The book gives "The Path of Love" as the subtitle
+# of Bhagavata Dharma (p. 81) and as its own title (p. 1) but never explains the phrase.
+# The last body sentence is editorial; hence needsReview. Nothing is taken from source.md.
+id: the-meaning-of-the-path-of-love
+kind: outreach
+chapter: the-master-and-the-name
+order: 4
+title: The Path of Love
+subtitle: Bhagavata Dharma
+standfirst: The book gives Bhagavata Dharma a second name, The Path of Love.
+body:
+  - The essence of Madhurapuri Ashram is Bhagavata Dharma, Bhagavan Sri Krishna and Nama Kirtan.
+  - Under the heading Bhagavata Dharma, The Path of Love, the book gathers spiritual discourses, utsavs celebrated all round the year, GOD satsangs that take Mahamantra to every door, and Mahamantra prayers at old age homes, homes for the destitute and in hospitals around the globe.
+  - This kiosk follows that path through the institutions, the activities and the Namadwaars the book describes.
+media:
+  - in-the-path-of-love-cover
+pages: [1, 9, 81]
+needsReview: true
+flags:
+  - field: body
+    note: The last sentence ("This kiosk follows that path ...") is editorial framing, not from the book. The book never defines "the path of love" beyond pairing it with Bhagavata Dharma on p. 81; no explanation of the phrase has been added.

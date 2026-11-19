@@ -1,0 +1,16 @@
+id: sri-sandeepani-gurukulam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 6
+title: Sri Sandeepani Gurukulam
+subtitle: Veda patasala
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Sri Sandeepani Gurukulam Veda patasala is an important part of the ashram premises.
+facts:
+  - label: What it is
+    value: Veda patasala, an important part of the ashram premises
+    page: 9
+pages: [9]

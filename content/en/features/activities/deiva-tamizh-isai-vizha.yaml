@@ -1,0 +1,37 @@
+# p. 54
+id: deiva-tamizh-isai-vizha
+kind: activity
+chapter: activities
+parent: heritage-art-and-culture
+order: 5
+title: Deiva Tamizh Isai Vizha
+place:
+  locality: Chennai
+standfirst: Since 2007, stalwarts of classical music have rendered Tamil compositions during the December Music Festival Season in Chennai.
+body:
+  - Since 2007, Chaitanya Mahaprabhu Namabhiksha Kendra has conducted the 'Deiva Tamizh Isai Vizha' during the December Music Festival Season in Chennai.
+  - Stalwarts in the field of classical music render Tamil compositions of legendary composers, Nalayira Divya Prabandams, Thiruvarutpa, Thiruvasagam, etc. under different themes.
+facts:
+  - label: Conducted by
+    value: Chaitanya Mahaprabhu Namabhiksha Kendra
+    page: 54
+  - label: When
+    value: During the December Music Festival Season in Chennai
+    page: 54
+sections:
+  - heading: What is rendered
+    items:
+      - Tamil compositions of legendary composers
+      - Nalayira Divya Prabandams
+      - Thiruvarutpa
+      - Thiruvasagam
+    page: 54
+events:
+  - date: "2007"
+    title: Deiva Tamizh Isai Vizha conducted since this year
+    page: 54
+media:
+  - isai-vizha-concert
+  - isai-vizha-vocalist-left
+  - isai-vizha-vocalist-right
+pages: [54]

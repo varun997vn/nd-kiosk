@@ -1,0 +1,20 @@
+id: nama-peetam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 7
+title: Nama Peetam
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: The 'Nama Peetam', consecrated above crores of Nama written by devotees, greets every visitor at the entrance to the Ashram.
+facts:
+  - label: Consecrated above
+    value: Crores of Nama written by devotees
+    page: 10
+  - label: Where
+    value: At the entrance to the Ashram
+    page: 10
+media:
+  - nama-peetam
+pages: [10]

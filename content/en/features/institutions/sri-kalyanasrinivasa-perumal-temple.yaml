@@ -1,0 +1,74 @@
+id: sri-kalyanasrinivasa-perumal-temple
+kind: institution
+chapter: institutions
+order: 1
+title: Sri Kalyanasrinivasa Perumal Temple
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Adjacent to Madhurapuri Ashram, the temple consecrated by Sri Swamiji on 17th February 2002, where Perumal Himself turned towards the North-East.
+body:
+  - Situated adjacent to Madhurapuri Ashram, this temple was consecrated on 17th February 2002 by Sri Swamiji.
+  - Immediately after the consecration, Perumal, who was initially installed facing East, Himself turned towards the North-East (eesaanya) as if to assert His Divine Will to fulfill the prayers of devotees.
+  - The great saint Sri Ammalu Ammal has sung in praise of Perumal here, that He is the form of the four vedas, and bestows the four purusharthas, and has been here in all four yugas.
+sections:
+  - heading: Other Shrines in the Temple
+    items:
+      - Sri Nartana Ganapati
+      - Sri Pandurangan
+      - Sri Hanuman
+      - Sri Varaha Swami
+      - Sri Vishnu Durga
+      - Sri Garudazhwar
+    page: 14
+  - heading: Annadhaanam
+    body:
+      - Daily annadhaanam is performed at the temple under Sri Sridhar Ayyaval Annadaana Scheme, to those in need.
+    page: 14
+facts:
+  - label: Consecrated by
+    value: Sri Swamiji
+    page: 13
+  - label: Perumal faces
+    value: North-East (eesaanya); initially installed facing East
+    page: 13
+  - label: Sung in praise by
+    value: The great saint Sri Ammalu Ammal
+    page: 13
+  - label: Utsava Moorthi
+    value: Sri Kalyana Srinivasa Perumal
+    page: 14
+  - label: Theertham
+    value: Narayana Saras / Madhura Teertham
+    page: 14
+  - label: Annadhaanam
+    value: Daily, under Sri Sridhar Ayyaval Annadaana Scheme, to those in need
+    page: 14
+timings:
+  - label: Darshan
+    hours: 6:30-11:30am; 4:30-7:30pm
+    page: 14
+festivals:
+  - { name: Pratishta day, detail: Vasanta Panchami, page: 14 }
+  - { name: Vaikunta Ekadasi, page: 14 }
+  - { name: Vishu, detail: Tamil New Year, page: 14 }
+  - { name: Saturdays in the month of Purattasi, page: 14 }
+  - { name: Vaishnava Ekadasis, page: 14 }
+  - { name: Monthly Sravanam star, page: 14 }
+  - { name: Poornima, page: 14 }
+  - { name: Amavasya, page: 14 }
+  - { name: First day of every Tamil month, page: 14 }
+events:
+  - date: 2002-02-17
+    title: Temple consecrated by Sri Swamiji
+    page: 13
+media:
+  - kalyanasrinivasa-perumal-temple-mandapam
+  - kalyanasrinivasa-perumal-deity
+  - kalyanasrinivasa-perumal-utsava-moorthi
+pages: [13, 14]
+flags:
+  - field: title
+    note: The temple is titled "Sri Kalyanasrinivasa Perumal Temple" on p. 13, but the deity and temple are printed "Sri Kalyana Srinivasa Perumal" on pp. 14 and 15. Each is kept as printed on its page.
+  - field: facts.Theertham
+    note: The heading on p. 14 is spelt "Theertham" while the value beneath it reads "Madhura Teertham". Both kept as printed.

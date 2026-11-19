@@ -1,0 +1,15 @@
+id: sant-ekanatha-swami-dining-hall
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 5
+title: Sant Ekanatha Swami Dining Hall
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Sant Ekanatha Swami Dining Hall is a massive hall where annadaanam is performed for all devotees who visit the ashram.
+facts:
+  - label: What happens here
+    value: Annadaanam is performed for all devotees who visit the ashram
+    page: 9
+pages: [9]

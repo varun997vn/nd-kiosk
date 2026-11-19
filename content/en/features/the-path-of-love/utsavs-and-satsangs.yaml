@@ -1,0 +1,14 @@
+# p. 82 is a title page: the heading "UTSAVS AND SATSANGS" over one photograph, no other text.
+# The standfirst is the matching sentence from p. 81. Pages 83-86 follow as child features.
+id: utsavs-and-satsangs
+kind: outreach
+chapter: the-path-of-love
+order: 3
+title: Utsavs and Satsangs
+standfirst: Utsavs are celebrated all round the year at Madhurapuri Ashram, and all our temples and Namadwaars.
+media:
+  - utsav-procession
+pages: [81, 82]
+flags:
+  - field: title
+    note: Page 82 prints only this heading and a photograph. The four pages that follow it (83-86) are in a different design and present programmes for students and children (Udyog, Samskruti, workshops, retreat camps, Puranava, Madhurageetham Festival, Gopa Kuteeram, mass prayers), not utsavs. They are filed as children of this feature because of their position in the book; the owner should confirm where they belong.

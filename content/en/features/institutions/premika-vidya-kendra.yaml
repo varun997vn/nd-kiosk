@@ -1,0 +1,40 @@
+id: premika-vidya-kendra
+kind: institution
+chapter: institutions
+order: 6
+title: Premika Vidya Kendra
+subtitle: Gurugram, Haryana
+place:
+  locality: Gurugram
+  state: Haryana
+standfirst: Established in 2008 in Gurugram near New Delhi, a dedication to the divine works of Mahatma Sri Sri Krishna Premi Maharaj, with a contemporary museum of the holy texts.
+body:
+  - Premika Vidya Kendra, established in 2008 in Gurugram near New Delhi, is a dedication to the divine works of Mahatma Sri Sri Krishna Premi Maharaj.
+  - The Kendra houses a beautiful contemporary museum that showcases the holy texts.
+  - The presiding deity here is Sri Grantha Bhagavan. Sri Ranganatha, Sri Srinivasa Perumal and Sri Varadaraja Perumal have also been consecrated here.
+facts:
+  - label: Where
+    value: Gurugram near New Delhi
+    page: 24
+  - label: A dedication to
+    value: The divine works of Mahatma Sri Sri Krishna Premi Maharaj
+    page: 24
+  - label: Museum
+    value: A beautiful contemporary museum that showcases the holy texts
+    page: 24
+  - label: Presiding deity
+    value: Sri Grantha Bhagavan
+    page: 24
+  - label: Also consecrated here
+    value: Sri Ranganatha, Sri Srinivasa Perumal and Sri Varadaraja Perumal
+    page: 24
+events:
+  - date: "2008"
+    title: Premika Vidya Kendra established
+    page: 24
+media:
+  - premika-vidya-kendra-museum-gallery
+  - premika-vidya-kendra-shrine
+  - premika-vidya-kendra-museum-alcove
+  - premika-vidya-kendra-museum-panels
+pages: [23, 24]

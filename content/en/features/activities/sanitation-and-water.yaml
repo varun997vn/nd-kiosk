@@ -1,0 +1,40 @@
+# p. 66. GOD Clean Up Day (p. 67) is its own feature, god-clean-up-day.
+id: sanitation-and-water
+kind: activity
+chapter: activities
+order: 10
+title: Sanitation and Drinking Water
+standfirst: Toilet blocks in rural schools, cleanliness drives, drinking water facilities and restored water bodies serve rural communities.
+sections:
+  - heading: Sanitation
+    body:
+      - Construction of toilet blocks in rural schools.
+    page: 66
+  - heading: Contribution to Swacch Bhaarat
+    items:
+      - Numerous volunteers and associates participate in "GOD clean-up day" across India.
+      - As a cleanliness drive in rural belts, dustbins have been installed in rural communities.
+      - Installation of Waste Collection Vehicles, bioseptic tanks, organic fertilizer
+      - Solid Waste Management Awareness Camps
+    page: 66
+  - heading: Drinking Water
+    body:
+      - Drinking water facilities have been implemented in
+    items:
+      - Senganoor Village, near Thirupanandal.
+      - Maharanyam Village near Sriperumpudur.
+    page: 66
+  - heading: Rain Water Harvesting and Restoration of Water Bodies
+    items:
+      - Sri Narayana Saras, Madhurapuri Ashram
+      - Sri Vrija Pushkarani, Thirunangur
+      - Sri Homa Kulam, Senganur
+    page: 66
+pages: [66]
+flags:
+  - field: sections.1.items.2
+    note: The printed line ends at "organic fertilizer" with no full stop and reads as if cut short. Kept as printed.
+  - field: sections.2.items.1
+    note: p. 66 prints "Sriperumpudur"; p. 62 prints "Sriperumbudur". Kept as printed.
+  - field: sections.3.items.2
+    note: p. 66 prints both "Senganoor" and "Senganur" for the same village. Kept as printed.

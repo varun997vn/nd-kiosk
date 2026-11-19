@@ -1,0 +1,43 @@
+# pp. 70 (title page) and 71. The page is set in capitals; lists are given in sentence case.
+id: model-villages
+kind: activity
+chapter: activities
+order: 13
+title: Curating Model Villages
+standfirst: Sri Swamiji, in the year 2022, expressed his desire to establish model villages.
+sections:
+  - heading: Senganoor
+    items:
+      - Banking facilities
+      - Educational coaching centres
+      - Medical centres
+      - Well-planned waste management facilities
+      - Animal welfare shelter
+      - Food for life
+      - Drinking water facilities
+      - Fitness gym and sports activities
+      - Value-based education
+      - Community centres
+    page: 71
+  - heading: Kalattipet
+    items:
+      - Health education
+      - Fitness gym
+      - Value-based education
+      - Spreading awareness of government schemes
+      - Environmental awareness
+      - Installation of CCTV cameras in schools
+      - Sports and cultural activities
+      - Alcohol and substance usage prevention
+      - Aadhaar camps
+    page: 71
+events:
+  - date: "2022"
+    title: Sri Swamiji expressed his desire to establish model villages
+    page: 71
+media:
+  - model-villages-landscape
+pages: [70, 71]
+flags:
+  - field: sections
+    note: p. 71 prints two columns of text above the names SENGANOOR (left) and KALATTIPET (right); each column is read as that village's list. The page does not say so in words.

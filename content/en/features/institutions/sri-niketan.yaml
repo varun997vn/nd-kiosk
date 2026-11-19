@@ -1,0 +1,59 @@
+id: sri-niketan
+kind: institution
+chapter: institutions
+order: 9
+title: Sri Niketan
+subtitle: Vrindavan (U.P.)
+# Printed as "VRINDAVAN (U.P.)"; the state name is expanded for the map.
+place:
+  locality: Vrindavan
+  state: Uttar Pradesh
+standfirst: In the holy town of Vrindavan, Prema Madhuri sametha Sri Vrindavana Vihari, consecrated in the year 2013, bestows His Divine Grace.
+body:
+  - A breathtakingly beautiful Prema Madhuri sametha Sri Vrindavana Vihari consecrated in the year 2013, bestows His Divine Grace in the holy town of Vrindavan.
+  - Thakurji adorns a small make-shift shrine at our temple site, near the famous Kathyayani Mandir. A temple/Veda patasala complex is proposed to be built here.
+  - Daily pooja is being performed as per Bhagavata Dharma. Sri Govardhana Giriraj from the holy hill of Govardhan is also worshipped here.
+sections:
+  - heading: Proposed Temple Complex at Vrindavan
+    body:
+      - A temple/Veda patasala complex is proposed to be built here.
+    page: 30
+facts:
+  - label: Deities
+    value: Prema Madhuri sametha Sri Vrindavana Vihari
+    page: 29
+  - label: Also worshipped here
+    value: Sri Govardhana Giriraj from the holy hill of Govardhan
+    page: 29
+  - label: Where
+    value: A small make-shift shrine at our temple site, near the famous Kathyayani Mandir
+    page: 29
+  - label: Proposed
+    value: A temple/Veda patasala complex
+    page: 29
+  - label: Daily routine
+    value: Daily pooja as per Bhagavata Dharma
+    page: 29
+timings:
+  - label: Darshan, mornings
+    hours: 6 am to 11 am
+    page: 29
+  - label: Darshan, evenings
+    hours: 5 pm to 9 pm
+    page: 29
+festivals:
+  - { name: Vaishnava Ekadasis, page: 29 }
+  - { name: Holi, page: 29 }
+  - { name: Janmashtami, page: 29 }
+  - { name: Radhashtami, page: 29 }
+events:
+  - date: "2013"
+    title: Prema Madhuri sametha Sri Vrindavana Vihari consecrated
+    page: 29
+media:
+  - sri-niketan-vrindavana-vihari-deities
+  - sri-niketan-proposed-complex-model
+pages: [29, 30]
+flags:
+  - field: title
+    note: The plaque on the scale model photographed on p. 30 reads "SRINIKETHAN VIRUNDAVAN - U P", while the book's own text prints "Sri Niketan" and "Vrindavan". The book's text is used.

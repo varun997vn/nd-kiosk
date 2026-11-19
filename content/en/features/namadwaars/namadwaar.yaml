@@ -1,0 +1,23 @@
+# pp. 73 (photograph only) and 75. The address tables on pp. 76-79 are in content/data/centres.json.
+id: namadwaar
+kind: outreach
+chapter: namadwaars
+order: 1
+title: Namadwaar
+subtitle: Doorway to the Divine Name
+standfirst: Namadwaar, meaning 'doorway to the Divine Name', is a centre for Nama Kirtan.
+body:
+  - Numerous Namadwaars have been established round the globe with Madhuri Sakhi Sametha Sri Premika Varadan as the presiding deity.
+  - Prayers from devotees are submitted at the sanctum sanctorum and Mahamantra chanting takes place in these centres.
+  - These centres also organize social and cultural events in their respective localities.
+facts:
+  - label: Meaning
+    value: Doorway to the Divine Name
+    page: 75
+  - label: Presiding deity
+    value: Madhuri Sakhi Sametha Sri Premika Varadan
+    page: 75
+media:
+  - madhuri-sakhi-premika-varadan-moorthis
+  - sri-swamiji-terrace-prayer
+pages: [73, 75]

@@ -1,0 +1,34 @@
+# Introduction the book does not have. The Mahamantra text is copied from the pattern
+# pages (2, 4, 6, 18, 32, 34, 36, 38, 48, 72, 74) and the back cover (92). The body
+# sentences restate pp. 9, 12 and 75. Only the standfirst is editorial; hence needsReview.
+id: mahamantra-and-nama-kirtan
+kind: outreach
+chapter: the-master-and-the-name
+order: 3
+title: The Mahamantra and Nama Kirtan
+standfirst: Nama Kirtan, the chanting of the Mahamantra, is heard in every ashram, temple and Namadwaar in this book.
+body:
+  - The essence of Madhurapuri Ashram is Bhagavata Dharma, Bhagavan Sri Krishna and Nama Kirtan.
+  - At Bhagavata Bhavanam, the ashram satsang hall, Mahamantra kirtan goes on from 6 am to 6 pm every day.
+  - A Namadwaar, meaning 'doorway to the Divine Name', is a centre for Nama Kirtan, and Mahamantra chanting takes place in these centres.
+sections:
+  - heading: The Mahamantra
+    items:
+      - HARE RAMA HARE RAMA
+      - RAMA RAMA HARE HARE
+      - HARE KRISHNA HARE KRISHNA
+      - KRISHNA KRISHNA HARE HARE
+    page: 74
+facts:
+  - label: Mahamantra kirtan at Bhagavata Bhavanam
+    value: 6 am to 6 pm, every day
+    page: 12
+media:
+  - mahamantra-pattern
+pages: [9, 12, 74, 75, 92]
+needsReview: true
+flags:
+  - field: standfirst
+    note: Editorial summary, not a printed sentence. The book reports Mahamantra or Nama kirtan at many places (pp. 9, 12, 19, 21, 22, 75, 81) but does not say "every".
+  - field: sections.The Mahamantra
+    note: The back cover (p. 92) prints the Mahamantra in four large lines and its last line reads "KRISHNA KRISHNA HARE KRISHNA". The repeating pattern on the same page and on every divider page (e.g. p. 74) reads "... KRISHNA KRISHNA HARE HARE". The kiosk uses the pattern wording with the back cover's line breaks; the back-cover line looks like a printing error the owner should know about.

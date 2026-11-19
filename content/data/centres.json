@@ -1,0 +1,1001 @@
+[
+  {
+    "id": "kalyanasrinivasa",
+    "name": "Sri Kalyanasrinivasa Perumal Koil",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Sri KalyanaSrinivasa Perumal Koil, Maharanyam Village, Malaipattu, Tamil Nadu 601301",
+    "coords": [
+      80.0,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "chaitanya",
+    "name": "Sri Chaitanya Kuteeram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Rama Nama Sannidhi Street, Aduthurai, Tamil Nadu 612101",
+    "coords": [
+      79.4,
+      11.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The table places Sri Chaitanya Kuteeram at Aduthurai; p. 19 of the book places Chaitanya Kuteeram at Govindapuram. Kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "ambasamudram",
+    "name": "Ambasamudram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "No: 11 - 12, Ammaiyappa Sannadhi Street,, NELLAI DIST, PIN:-627401",
+    "coords": [
+      77.4,
+      8.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "annanagar",
+    "name": "Anna Nagar",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "No,1803/19, 2nd St, Vasantham Colony, Anna Nagar, Chennai, Tamil Nadu 600040",
+    "coords": [
+      80.2,
+      13.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Begins \"No,1803/19\" with a comma where a full stop or colon is expected; kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "arakkonam",
+    "name": "Arakkonam",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "36, Balasundaram St, Gandhi Nagar, Arakkonam, Tamil Nadu 631001",
+    "coords": [
+      79.6,
+      13.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "aruppukkottai",
+    "name": "Aruppukkottai",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Mela Theru, Shanmuganatha Puram, Mani Nagaram, Near New Bus Stand, Virudhunagar District, Aruppukkottai - 626101",
+    "coords": [
+      78.1,
+      9.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "bathalagundu",
+    "name": "Bathalagundu",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "UDAY NIVAS, 9/6/24, Ottrai Street, AGRAHARAM, Batlagundu, Tamil Nadu 624202",
+    "coords": [
+      77.7,
+      10.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "name",
+        "note": "Bathalagundu is printed twice on p. 76 (rows 7 and 9, either side of Bengaluru). The second row reads \"Uday Nivas, 9/6/24, Ottrai Street, Agraharam\": the same address, shorter. One entry kept, with the fuller first row."
+      },
+      {
+        "field": "address",
+        "note": "The name column prints \"Bathalagundu\"; the address prints \"Batlagundu\"."
+      }
+    ]
+  },
+  {
+    "id": "bengaluru",
+    "name": "Bengaluru",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "4, 33rd Cross Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041, India",
+    "coords": [
+      77.5,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "chidambaram",
+    "name": "Chidambaram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "26, llamaiyakkinar Koil St, Chidambaram, Tamil Nadu 608001",
+    "coords": [
+      79.6,
+      11.3
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The PDF text has a lowercase \"l\" as the first letter of \"llamaiyakkinar\"; almost certainly a capital \"I\" (Ilamaiyakkinar). The two look alike in the printed typeface. Kept as in the PDF text."
+      }
+    ]
+  },
+  {
+    "id": "chitradurga",
+    "name": "Chitradurga",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "Rayapura Village, Molakalmuru Taluk, Chitradurga, Karnataka 577535",
+    "coords": [
+      76.4,
+      14.2
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "chromepet",
+    "name": "Chromepet",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "29, Krishnamachari Street, Radha Nagar, Chromepet, Chennai, Tamil Nadu 600044",
+    "coords": [
+      80.1,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "cuddalore",
+    "name": "Cuddalore",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "8, Barathidasan Street, Allpettai, Manjakuppam, Cuddalore, Tamil Nadu 607001",
+    "coords": [
+      79.7,
+      11.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76
+  },
+  {
+    "id": "dommasandra",
+    "name": "Dommasandra",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "Chandapura Road,Vinayak Nagar, 13th Ward, Near Ramanjaneya Play ground,, Dommsandra",
+    "coords": [
+      77.7,
+      12.8
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 76,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The name column prints \"Dommasandra\"; the address prints \"Dommsandra\". Also a doubled comma, and no state or PIN code is printed."
+      }
+    ]
+  },
+  {
+    "id": "ernakulam",
+    "name": "Ernakulam",
+    "country": "India",
+    "state": "Kerala",
+    "address": "Omkar, Adampally Kavu Road, NF Gate, Thrippunithura, Kochi, Kerala 682301, India",
+    "coords": [
+      76.3,
+      9.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "gobichettipalayam",
+    "name": "Gobichettipalayam",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "66, Esvaran Kovil Street,, Erode District, PIN:-638452",
+    "coords": [
+      77.4,
+      11.4
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "gudiyatham",
+    "name": "Gudiyatham",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Pillayar Koil St, Pandiyan Nagar, Tharanampet, Gudiyatham, Tamil Nadu 635803",
+    "coords": [
+      78.8,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "hosakote",
+    "name": "Hosakote",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "Gundur Village, Hosakote Taluk, Bangalore Rural District",
+    "coords": [
+      77.8,
+      13.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "hubbali",
+    "name": "Hubbali",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "No:182, Gokul Road,, Jayaprakash Nagar,, Hubballi PIN:-580030",
+    "coords": [
+      75.1,
+      15.3
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "name",
+        "note": "The name column prints \"Hubbali\"; the address prints \"Hubballi\"."
+      },
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "kalatipet",
+    "name": "Kalatipet",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "5/103, Kakkanji St, Kalattipet, Kundrathur, Chennai, Tamil Nadu 600069",
+    "coords": [
+      80.0,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "name",
+        "note": "The name column prints \"Kalatipet\"; the address prints \"Kalattipet\"."
+      }
+    ]
+  },
+  {
+    "id": "kariyapatti",
+    "name": "Kariyapatti",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Pillaiyar Koil Street, Azhagar Sami Nagar, Kariapatti, Tamil Nadu 626106",
+    "coords": [
+      78.1,
+      9.6
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "name",
+        "note": "The name column prints \"Kariyapatti\"; the address prints \"Kariapatti\"."
+      }
+    ]
+  },
+  {
+    "id": "kolar",
+    "name": "Kolar",
+    "country": "India",
+    "state": "Karnataka",
+    "address": "Samapangere Village,, Malur Taluk,, Kolar District",
+    "coords": [
+      78.1,
+      13.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "kovilpatti",
+    "name": "Kovilpatti",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Kasiraja Bhavanam, Vadakku Pudhu Kiramam, 26, J.A, 3rd St, MGR Nagar, Kovilpatti, 628501",
+    "coords": [
+      77.8,
+      9.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "kovur",
+    "name": "Kovur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "5/44, S Mada St, Kovur, Chennai, Tamil Nadu 600128",
+    "coords": [
+      80.1,
+      13.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "madurai",
+    "name": "Madurai",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Plot No 121, Door No 214, Elango Street, EB Colony, lyer Bungalow, Madurai, Tamil Nadu 625014",
+    "coords": [
+      78.1,
+      9.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The PDF text has a lowercase \"l\" as the first letter of \"lyer Bungalow\"; almost certainly a capital \"I\" (Iyer Bungalow). Kept as in the PDF text."
+      }
+    ]
+  },
+  {
+    "id": "malaipattu",
+    "name": "Malaipattu",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Renukambal Koil Street (near Temple), Malaipattu Panchayat, Padappai, Pincode - 601301",
+    "coords": [
+      80.0,
+      12.8
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "mannargudi",
+    "name": "Mannargudi",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "26/31, Haridra Nadhi S, Mannargudi, Tamil Nadu 614001",
+    "coords": [
+      79.4,
+      10.6
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "address",
+        "note": "\"Haridra Nadhi S,\" looks cut short (a street name ending in a lone \"S\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "mayiladuthurai",
+    "name": "Mayiladuthurai",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "C 11, near Railady, Cauvery Nagar, Railady,, Koranad,, PIN:-609001",
+    "coords": [
+      79.6,
+      11.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77,
+    "flags": [
+      {
+        "field": "address",
+        "note": "\"Railady\" is printed twice, and there are doubled commas; kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "periyakulam",
+    "name": "Periyakulam",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "92/112, S Agraharam, Thenkarai, Tamil Nadu 625601",
+    "coords": [
+      77.5,
+      10.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "salem",
+    "name": "Salem",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "81 GANDHI ROAD, OPP TVN KALYANA MANDAPAM, Tamil Nadu 636007",
+    "coords": [
+      78.1,
+      11.6
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "sattur",
+    "name": "Sattur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "11, Nadar Keela Theru, Sattur 626203",
+    "coords": [
+      77.9,
+      9.3
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 77
+  },
+  {
+    "id": "senganoor1",
+    "name": "Senganoor",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Mahathma Sri Sri Krishnapremi Swamigal theru, Senganoor",
+    "coords": [
+      79.4,
+      11.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "name",
+        "note": "Two consecutive rows on p. 78 are both named \"Senganoor\", with different addresses. Both kept (senganoor1, senganoor2); the owner should confirm whether these are two centres and how to tell them apart on screen."
+      }
+    ]
+  },
+  {
+    "id": "senganoor2",
+    "name": "Senganoor",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "sri sri anna bhajanai madam, Arch theru, Senganur main road,, PIN:-612504",
+    "coords": [
+      79.4,
+      11.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "name",
+        "note": "Second of two rows named \"Senganoor\" on p. 78; see senganoor1. The legacy data called this one \"Senganoor Bhajanai Madam\", which is not what the book prints."
+      },
+      {
+        "field": "address",
+        "note": "Printed in lower case (\"sri sri anna bhajanai madam\"), spells the town \"Senganur\" where the name column has \"Senganoor\", and has a doubled comma; kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "sivakasi",
+    "name": "Sivakasi",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "S, Viswanattham Rd, 60,Patti St, Theru, Sivakasi, Tamil Nadu 626123",
+    "coords": [
+      77.7,
+      9.4
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The address reads as garbled (\"S, Viswanattham Rd, 60,Patti St, Theru\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "sivathiyapuram",
+    "name": "Sivathiyapuram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Vinayagar Temple Street -East, Sivathiyapuram, Tuticorin -628251",
+    "coords": [
+      78.0,
+      8.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "sriperumpudur",
+    "name": "Sriperumpudur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Thirumangai Azhwar Street, Opp road to Jaya Hospital, Opp to Thirumangai Azhwar Kulam, Sriperumbudur",
+    "coords": [
+      79.9,
+      12.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "name",
+        "note": "The name column prints \"Sriperumpudur\"; the address prints \"Sriperumbudur\"."
+      }
+    ]
+  },
+  {
+    "id": "srivilliputhur",
+    "name": "Srivilliputhur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "6C,Dhrowpathy, Amman Kovil Rd, Srivilliputhur, Tamil Nadu 626125",
+    "coords": [
+      77.6,
+      9.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "thanjavur",
+    "name": "Thanjavur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Plot No :23A, Natarajapuram North, Statebank Colony, South Main Street, Medical College Rd, Thanjavur",
+    "coords": [
+      79.1,
+      10.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "tharapuram",
+    "name": "Tharapuram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "141/4,Kulathupunjai Theru, Rsp Nagar, Tharapuram T.k, Thiruppur -638656",
+    "coords": [
+      77.5,
+      10.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "tirunelveli",
+    "name": "Tirunelveli",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "146, 17th cross street,, Balabakyam Nagar South,, Tirunelveli Junction, PIN:-627001",
+    "coords": [
+      77.7,
+      8.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "tiruttani",
+    "name": "Tiruttani",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "30, Old Bazar street,, (Near Pilliyar Kovil), PIN:-631209",
+    "coords": [
+      79.6,
+      13.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed with a doubled comma (\",,\"); kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "trichy",
+    "name": "Trichy",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "15, Shastri Rd, Near Saradambal Koil, AVR complex, Tennur, Trichy, Tamil Nadu 620017",
+    "coords": [
+      78.6,
+      10.8
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "tuticorin",
+    "name": "Tuticorin",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "No :218,Vadakku Radha Veedhi, Tuticorin Melur, Thoothukudi, Tamil Nadu 628002",
+    "coords": [
+      78.1,
+      8.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "udumalaipet",
+    "name": "Udumalaipet",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "C 70/2,Gandhi Nagar, Udumalaipet, TamilNadu-642126",
+    "coords": [
+      77.2,
+      10.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "valliyur",
+    "name": "Valliyur",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "129C, Perumal kovil, N Car St, Valliyur, Tamil Nadu 627117",
+    "coords": [
+      77.6,
+      8.3
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "virudhunagar",
+    "name": "Virudhunagar",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "address": "Railway Feeder Road Lane opposite to, Ramar Koil, Virudhunagar, Tamil Nadu 626001",
+    "coords": [
+      77.9,
+      9.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 78
+  },
+  {
+    "id": "atlanta",
+    "name": "Atlanta (USA)",
+    "country": "USA",
+    "address": "239 Atlanta Road, Cumming, GA 30040",
+    "coords": [
+      -84.1,
+      34.2
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "dallas",
+    "name": "Dallas (USA)",
+    "country": "USA",
+    "address": "1881 Apollo Road, Garland, TX",
+    "coords": [
+      -96.6,
+      32.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79,
+    "flags": [
+      {
+        "field": "address",
+        "note": "No ZIP code is printed, unlike the other USA rows."
+      }
+    ]
+  },
+  {
+    "id": "edmonton",
+    "name": "Edmonton (Canada)",
+    "country": "Canada",
+    "address": "24337, Township Rd 512, Edmonton, AB T6W 1A6",
+    "coords": [
+      -113.4,
+      53.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "fiji",
+    "name": "Fiji",
+    "country": "Fiji",
+    "address": null,
+    "coords": [
+      178.4,
+      -18.1
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The book prints \"44, Oakes Road, Winston Hills, New South Wales\" for Fiji, which is word for word the address printed for Sydney (Australia) on the same page. Treated as a copy error and set to null until the owner supplies the Fiji address."
+      }
+    ]
+  },
+  {
+    "id": "houston",
+    "name": "Houston (USA)",
+    "country": "USA",
+    "address": "3642 Bailey Avenue, Manvel, TX 77578",
+    "coords": [
+      -95.3,
+      29.4
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "malaysia",
+    "name": "Malaysia",
+    "country": "Malaysia",
+    "address": "Pertubuhan Kebajikan Namadwaar Dareh Petaling Selangor, 59 A Jalan USJ 21/11, UEP, Subang Jaya, 47600 Selangor, Malaysia.",
+    "coords": [
+      101.5,
+      3.0
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79,
+    "flags": [
+      {
+        "field": "address",
+        "note": "Printed on two lines; the first line is the name of the registered body, not part of the street address, and is joined here with a comma. \"Dareh\" is probably \"Daerah\". Kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "melbourne",
+    "name": "Melbourne (Australia)",
+    "country": "Australia",
+    "address": "Unit 12 No 7, Samantha Court, Knoxfield, Melbourne, Victoria",
+    "coords": [
+      145.2,
+      -37.8
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "nz",
+    "name": "New Zealand",
+    "country": "New Zealand",
+    "address": "21A Huntingtree Avenue, Sandringham, Auckland 1041",
+    "coords": [
+      174.7,
+      -36.8
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "seattle",
+    "name": "Seattle (USA)",
+    "country": "USA",
+    "address": "33404 SE Redmond Fall City Rd, #120, Fall City, Washington 9802",
+    "coords": [
+      -121.8,
+      47.5
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79,
+    "flags": [
+      {
+        "field": "address",
+        "note": "The ZIP code is printed with four digits (\"9802\"); a US ZIP code has five. Kept as printed."
+      }
+    ]
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "country": "Singapore",
+    "address": "448 Serangoon road, Level #02 - 01, Singapore 218138",
+    "coords": [
+      103.8,
+      1.3
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney (Australia)",
+    "country": "Australia",
+    "address": "44, Oakes Road, Winston Hills, New South Wales",
+    "coords": [
+      150.9,
+      -33.7
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  },
+  {
+    "id": "virginia",
+    "name": "Virginia (USA)",
+    "country": "USA",
+    "address": "22495 Landora Bridge Rd, Ruther Glen, Virginia 22546",
+    "coords": [
+      -77.4,
+      37.9
+    ],
+    "coordSource": "legacy-approx",
+    "precision": "locality",
+    "verified": false,
+    "page": 79
+  }
+]

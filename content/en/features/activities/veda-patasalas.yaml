@@ -1,0 +1,51 @@
+# pp. 39-47. The individual schools (pp. 40-46) are in content/data/patasalas.json.
+id: veda-patasalas
+kind: activity
+chapter: activities
+parent: heritage-art-and-culture
+order: 3
+title: Veda Patasalas
+standfirst: Patasalas from Madhurapuri to Gurugram preserve Vaidhika Dharma by imparting Vedic knowledge to students.
+body:
+  - Sri Sandeepani Gurukula Trust strives to preserve our Vaidhika Dharma by imparting Vedic knowledge to students, supporting Vedic scholars and conducting Veda parayanam/conferences.
+  - On 5 Nov 2023, adhyapaks and vidyarthis from all our Vedapatashalas gathered with Sri Guruji in Hyderabad.
+events:
+  - date: 1995-06-12
+    title: Sri Sandeepani Gurukulam, Madhurapuri inaugurated
+    page: 40
+  - date: 2001-10-26
+    title: Patasala near Sirgazhi (Thirunangur) established
+    page: 41
+  - date: 2005-11-08
+    title: Sri Premika Vedashramam, Telengana established
+    page: 45
+  - date: 2006-04-17
+    title: The Patasala at Srirangam established
+    page: 42
+  - date: 2013-05-12
+    title: Yajur Veda Patasala at Vedaranyam begins
+    page: 43
+  - date: 2016-11-08
+    title: Sama Veda Patasala at Premika Vidya Kendra, Gurugram begins
+    page: 46
+  - date: 2023-11-05
+    title: Sri Guruji with adhyapaks and vidyarthis from all our Vedapatashalas, Hyderabad
+    page: 39
+media:
+  - patasalas-gathering-hyderabad-2023
+  - sandeepani-gurukulam-students
+  - sandeepani-gurukulam-library
+  - thirunangur-patasala-group
+  - thirunangur-patasala-building
+  - srirangam-vedashramam-group
+  - vedaranyam-vedashramam-building
+  - shuddha-premika-vidya-kendra-shrine
+  - hyderabad-vedashramam-group
+  - gurugram-gurukulam-building
+  - sri-swamiji-river-lotus
+pages: [39, 40, 41, 42, 43, 44, 45, 46, 47]
+flags:
+  - field: body.1
+    note: p. 39 prints "SRI GURUJI"; everywhere else in pp. 33-71 the book says "Sri Swamiji". Kept as printed.
+  - field: events.2
+    note: p. 45 reads "under the management of Sri Sandeepani Gurukula Seva Trust (A.P.) established on 8th November 2005"; the date may belong to the trust rather than the Vedashramam.

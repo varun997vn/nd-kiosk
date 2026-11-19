@@ -1,0 +1,33 @@
+id: yogiramsuratkumar-nama-ashram
+kind: institution
+chapter: institutions
+order: 4
+title: YogiRamsuratkumar Nama Ashram
+subtitle: Govindapuram
+place:
+  locality: Govindapuram
+  state: Tamil Nadu
+standfirst: A Nama Kirtan centre near Sri Bodhendral's Adhishtanam, with a lively depiction of Sri YogiRamsuratkumar in front of a miniature Tiruvannamalai mountain.
+body:
+  - YogiRamsuratkumar Nama Ashram was established on 3rd August 2014 by the Agsar family under the guidance of Sri Swamiji, to fulfill Paranur Mahatma Sri Sri Krishna Premi Maharaj's wish to have numerous Nama Kirtan centres around Sri Bodhendral's Adhishtanam.
+  - A lively and beautiful depiction of Sri YogiRamsuratkumar in front of a miniature Tiruvannamalai mountain is the unique feature here. Daily Nama Kirtan and annadhaanam are performed here.
+facts:
+  - label: Established by
+    value: The Agsar family, under the guidance of Sri Swamiji
+    page: 21
+  - label: Established to fulfill
+    value: Paranur Mahatma Sri Sri Krishna Premi Maharaj's wish to have numerous Nama Kirtan centres around Sri Bodhendral's Adhishtanam
+    page: 21
+  - label: Unique feature
+    value: A lively and beautiful depiction of Sri YogiRamsuratkumar in front of a miniature Tiruvannamalai mountain
+    page: 21
+  - label: Daily routine
+    value: Daily Nama Kirtan and annadhaanam
+    page: 21
+events:
+  - date: 2014-08-03
+    title: YogiRamsuratkumar Nama Ashram established
+    page: 21
+media:
+  - yogiramsuratkumar-miniature-mountain-shrine
+pages: [21]

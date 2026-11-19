@@ -1,0 +1,71 @@
+# pp. 61 (title page), 62 (text), 63-64 (the three centres), 65 (medical camps)
+id: health-care
+kind: activity
+chapter: activities
+order: 9
+title: Health Care
+subtitle: Fully charitable medical centres in rural areas
+standfirst: Fully charitable medical centres serve rural areas at Madhurapuri Ashram, Govindapuram and Senganoor.
+body:
+  - Sri Premika Varadan Oushadalaya is a free clinic at Madhurapuri Ashram, near Sriperumbudur taluk, Kanchipuram District. It is being run by SRM Medical Institute since June 2022.
+  - Medical camps, Eye screening camps, awareness lectures, blood donation camps, vaccination programs are regularly conducted since 1996.
+sections:
+  - heading: Fully charitable medical centres in rural areas
+    items:
+      - Sri Premika Varadan Oushadalaya - free clinic at Madhurapuri Ashram, near Sriperumbudur taluk, Kanchipuram District. It is being run by SRM Medical Institute since June 2022.
+      - Sri Bhagavan Nama Bodhendral Oushadalaya - a free medical centre at Govindapuram village near Kumbakonam is functional since 20 April 2013.
+      - Mahatma Sri Sri Krishnapremi Swamigal Oushadalaya - free Medical centre at Senganoor.
+    page: 62
+  - heading: Regularly conducted since 1996
+    items:
+      - Medical camps
+      - Eye screening camps
+      - awareness lectures
+      - blood donation camps
+      - vaccination programs
+    page: 62
+facts:
+  - label: Premika Varadan Clinic
+    value: Maharanyam Village, India
+    page: 63
+  - label: Bhagavan Nama Bodhendral Oushadalayam
+    value: Govindapuram, India
+    page: 64
+  - label: Mahatma Sri Sri Krishnapremi Swamigal Oushadalaya
+    value: Senganoor, India
+    page: 64
+  - label: Sri Premika Varadan Clinic, inauguration plaque
+    value: A social welfare initiative of "Sri Sandeepani Gurukula Trust", blessed and inaugurated by His Holiness Sri Sri Muralidhara Swamiji and dedicated to the wellbeing of the local community on November 23, 2018
+    page: 63
+events:
+  - date: "1996"
+    title: Medical camps, Eye screening camps, awareness lectures, blood donation camps, vaccination programs regularly conducted since this year
+    page: 62
+  - date: 2013-04-20
+    title: Sri Bhagavan Nama Bodhendral Oushadalaya, Govindapuram functional
+    page: 62
+  - date: 2018-11-23
+    title: Sri Premika Varadan Clinic blessed and inaugurated by His Holiness Sri Sri Muralidhara Swamiji
+    page: 63
+  - date: 2022-06
+    title: Sri Premika Varadan Oushadalaya run by SRM Medical Institute since this month
+    page: 62
+media:
+  - premika-varadan-clinic-building
+  - premika-varadan-clinic-plaque
+  - bodhendral-oushadalayam-building
+  - krishnapremi-oushadalaya-building
+  - medical-camp-hall
+  - medical-camp-consultation
+  - medical-camp-eye-screening
+  - medical-camp-blood-pressure
+pages: [61, 62, 63, 64, 65]
+flags:
+  - field: facts.0.label
+    note: The same centre is printed as "Sri Premika Varadan Oushadalaya" (p. 62), "Premika Varadan Clinic" (p. 63 caption) and "Sri Premika Varadan Clinic" (plaque in the p. 63 photograph).
+  - field: facts.1.label
+    note: p. 62 prints "Sri Bhagavan Nama Bodhendral Oushadalaya"; the p. 64 caption prints "Bhagavan Nama Bodhendral Oushadalayam".
+  - field: facts.3.value
+    note: Read from the plaque in a photograph on p. 63, not from the page's text. The book's text gives no opening date for this clinic.
+  - field: events.2
+    note: Date read from the plaque in the p. 63 photograph (legible when enlarged), not from printed text.

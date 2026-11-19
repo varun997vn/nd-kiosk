@@ -1,0 +1,26 @@
+# Introduction the book does not have. Every sentence here restates something the book
+# prints (pages given); nothing is taken from source.md. No biography, dates or numbers.
+id: sri-swamiji
+kind: outreach
+chapter: the-master-and-the-name
+order: 1
+title: HH Maharanyam Sri Sri Muralidhara Swamiji
+standfirst: The institutions and activities in this book are inspired by HH Maharanyam Sri Sri Muralidhara Swamiji.
+body:
+  - Inside Madhurapuri Ashram, in Maharanyam village in the outskirts of Chennai, the beautiful kutir Madhuvanam is the abode of Sri Swamiji.
+  - Spiritual discourses are conducted by Sri Swamiji and his disciples in different parts of the world.
+  - Madhurageetham, a compilation of his Divine Compositions, are kirtans of intense bhakti bhavas, and the monthly journal Madhuramurali has spiritual articles written by Sri Swamiji.
+facts:
+  - label: Abode
+    value: Madhuvanam, a kutir inside Madhurapuri Ashram
+    page: 9
+  - label: Divine Compositions
+    value: Madhurageetham
+    page: 85
+  - label: Monthly journal
+    value: Madhuramurali
+    page: 87
+media:
+  - sri-swamiji-cover-portrait
+  - sri-swamiji-seated-portrait
+pages: [1, 9, 81, 85, 87, 91]

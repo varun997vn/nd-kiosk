@@ -1,0 +1,31 @@
+id: sri-vanararajasimhan-namadwaar
+kind: institution
+chapter: institutions
+order: 10
+title: Sri Vanararajasimhan Namadwaar
+subtitle: Olapalayam, Kangeyam
+place:
+  locality: Olapalayam, Kangeyam
+  district: Tiruppur
+  state: Tamil Nadu
+standfirst: At Kangeyam in Tiruppur District of Tamil Nadu, a Namadwaar where Hanumanji is the presiding deity.
+body:
+  - Sri Vanararajasimhan Temple is situated at Kangeyam in Tiruppur District of Tamil Nadu. Hanumanji is the presiding deity in this Namadwaar.
+  - The unique name of Hanumanji, Vanararajasimhan, is to denote the glory of this King of Vanaras.
+facts:
+  - label: Where
+    value: Kangeyam in Tiruppur District of Tamil Nadu
+    page: 31
+  - label: Presiding deity
+    value: Hanumanji
+    page: 31
+  - label: The name Vanararajasimhan
+    value: Denotes the glory of this King of Vanaras
+    page: 31
+media:
+  - vanararajasimhan-namadwaar-entrance
+  - vanararajasimhan-hanuman-deity
+pages: [31]
+flags:
+  - field: title
+    note: p. 31 is titled "Sri Vanararajasimhan Namadwaar" but the first sentence calls it "Sri Vanararajasimhan Temple"; the signboard in the photograph reads "Shree Vaanara Raja Simmam Temple (Namadwaar)". The page title is used.

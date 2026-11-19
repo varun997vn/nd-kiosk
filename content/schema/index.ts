@@ -189,6 +189,11 @@ export const connect = z.strictObject({
     email: z.email(),
     page,
   }),
+  /** The offices listed on the book's "Contact Us" page. */
+  offices: z
+    .array(z.strictObject({ name: text, address: z.array(text), phones: z.array(text), page }))
+    .default([]),
+  flags: z.array(flag).default([]),
 });
 
 /** UI strings: chapter rail labels, buttons, hints. Flat key to string. */

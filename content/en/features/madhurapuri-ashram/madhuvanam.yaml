@@ -1,0 +1,26 @@
+id: madhuvanam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 3
+title: Madhuvanam
+subtitle: Sri Swamiji's Kutir
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: Inside the Ashram, the beautiful kutir Madhuvanam is the abode of Sri Swamiji.
+body:
+  - Inside the Ashram, the beautiful kutir Madhuvanam is the abode of Sri Swamiji.
+facts:
+  - label: What it is
+    value: The abode of Sri Swamiji
+    page: 9
+  - label: Name as printed on p. 11
+    value: Madhuvan - Sri Swamiji's Kutir
+    page: 11
+media:
+  - madhuvanam-kutir-sri-swamiji
+pages: [9, 11]
+flags:
+  - field: title
+    note: The kutir is printed as "Madhuvanam" in the text on p. 9 and as "Madhuvan" in the title on p. 11. The p. 9 spelling is used for the title; owner to confirm which is preferred.

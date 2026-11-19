@@ -1,0 +1,23 @@
+id: kalpatharu-day
+kind: outreach
+chapter: the-path-of-love
+order: 1
+title: Kalpatharu Day
+subtitle: Mahamantra Mass Prayers
+standfirst: Kalpatharu Day Mahamantra Mass Prayers are conducted on the 1st of January every year, in the divine presence of Sri Swamiji.
+body:
+  - The prayers commemorate the Kalpatharu Day when Swami Ramakrishna Paramahamsa showered blessings on all His disciples like a wish-fulfilling tree.
+  - This event takes place in the divine presence of Sri Swamiji in different places every year, and is attended in person and online by thousands of devotees across the globe.
+facts:
+  - label: When
+    value: The 1st of January every year
+    page: 80
+  - label: Where
+    value: In different places every year
+    page: 80
+  - label: Attended by
+    value: Thousands of devotees across the globe, in person and online
+    page: 80
+media:
+  - kalpatharu-day-sri-swamiji-among-devotees
+pages: [80]

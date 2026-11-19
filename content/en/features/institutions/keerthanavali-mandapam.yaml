@@ -1,0 +1,37 @@
+id: keerthanavali-mandapam
+kind: institution
+chapter: institutions
+order: 5
+title: Keerthanavali Mandapam
+subtitle: Kanchipuram
+place:
+  locality: Kanchipuram
+  state: Tamil Nadu
+standfirst: A dedication to Keerthanavali, the divine work of Mahatma Sri Sri Krishna Premi Maharaj, adjacent to Sri Varadaraja Perumal Temple in Kanchipuram.
+body:
+  - Keerthanavali Mandapam in Kanchipuram, inaugurated on 21st January 2015, is situated adjacent to Sri Varadaraja Perumal Temple.
+  - It is a dedication to Keerthanavali, the divine work of Mahatma Sri Sri Krishna Premi Maharaj which is a collection of Sanskrit hymns on Divya Desams, and is based on Divya Prabandhams sung by Azhwars.
+  - Beautiful moorthis of Sri Krishna and Sri Radha adorn the sanctum sanctorum. Mahamantra kirtan is performed incessantly here.
+facts:
+  - label: Where
+    value: Adjacent to Sri Varadaraja Perumal Temple, Kanchipuram
+    page: 22
+  - label: A dedication to
+    value: Keerthanavali, the divine work of Mahatma Sri Sri Krishna Premi Maharaj
+    page: 22
+  - label: Keerthanavali
+    value: A collection of Sanskrit hymns on Divya Desams, based on Divya Prabandhams sung by Azhwars
+    page: 22
+  - label: In the sanctum sanctorum
+    value: Beautiful moorthis of Sri Krishna and Sri Radha
+    page: 22
+  - label: Daily routine
+    value: Mahamantra kirtan is performed incessantly here
+    page: 22
+events:
+  - date: 2015-01-21
+    title: Keerthanavali Mandapam inaugurated
+    page: 22
+media:
+  - keerthanavali-mandapam-facade-and-moorthis
+pages: [22]
