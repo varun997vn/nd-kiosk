@@ -11,11 +11,18 @@
 | 1.2 Content schema and migration | Done: 47 features, 7 patasalas, 50 completed works, 57 centres, 13 trusts |
 | 1.3 QR codes | Done: all 7 decoded (`content/README.md`) |
 | 1.4 Introduction | Drafted from the PDF only; 3 items await owner review |
-| 1.5 Content verification | First independent pass: `docs/reviews/` |
+| 1.5 Content verification | First independent pass found no wrong facts; editorial fixes applied (`docs/reviews/content-2026-11-19.md`) |
 | 2.1 Photo catalogue | Done: 322 images, 256 unique (`scripts/assets/catalogue_photos.py`) |
 | 3.1 Token contract | Done (`docs/tokens.md`) |
-| 3.2 Moodboards | Three directions in `docs/moodboards/`; owner to choose |
+| 2.2 Photo selection | 72 of 108 slots filled as drafts; captions and selections await owner approval; 36 need originals |
+| 2.3 Media pipeline | Done (`build_derivatives.py`, manifest, `<Media>`) |
+| 3.2 Moodboards | Owner chose Sanctum Lamplight |
+| 3.3 Theme | Implemented; specimen at `?spike=theme`; untested on the real display in daylight |
 | 4.1 Map spike | Runs in a headless browser (`?spike=map`); kiosk hardware and touch not yet tested |
+| 4.4-4.6 Map scene | In progress |
+| 5.0 Storyboards | Done (`docs/storyboards/`) |
+| 5.1 Shell and scene templates | In progress |
+| 7.1 Kiosk launcher | Server tested; start and auto-start scripts syntax-checked only (`kiosk/`) |
 | 4.2 Geodata | Done: 34 boundary tests pass; `.cache/geo/india-check.png` awaits owner sign-off |
 
 Corrections to the plan found on the way: the Completed Works table has 50 rows, not 54; the Survey of India district file has 37 Tamil Nadu districts (Mayiladuthurai not yet separate); the book's "Contact Us" page lists four offices.
