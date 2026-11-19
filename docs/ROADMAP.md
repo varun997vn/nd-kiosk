@@ -1,5 +1,25 @@
 # In the Path of Love kiosk: overhaul roadmap
 
+## Status (2026-11-19)
+
+| Task | State |
+|---|---|
+| 0.1 Hygiene, gitignore | Done |
+| 0.2 CLAUDE.md, agents, skills, MCP | Done |
+| 0.3 TypeScript, zod, Vitest, Windows browser for scripts | Done (`--legacy-peer-deps` stays until react-simple-maps is removed) |
+| 1.1 PDF extraction | Done (`scripts/assets/extract_pdf.py`) |
+| 1.2 Content schema and migration | Done: 47 features, 7 patasalas, 50 completed works, 57 centres, 13 trusts |
+| 1.3 QR codes | Done: all 7 decoded (`content/README.md`) |
+| 1.4 Introduction | Drafted from the PDF only; 3 items await owner review |
+| 1.5 Content verification | First independent pass: `docs/reviews/` |
+| 2.1 Photo catalogue | Done: 322 images, 256 unique (`scripts/assets/catalogue_photos.py`) |
+| 3.1 Token contract | Done (`docs/tokens.md`) |
+| 3.2 Moodboards | Three directions in `docs/moodboards/`; owner to choose |
+| 4.1 Map spike | Runs in a headless browser (`?spike=map`); kiosk hardware and touch not yet tested |
+| 4.2 Geodata | Done: 34 boundary tests pass; `.cache/geo/india-check.png` awaits owner sign-off |
+
+Corrections to the plan found on the way: the Completed Works table has 50 rows, not 54; the Survey of India district file has 37 Tamil Nadu districts (Mayiladuthurai not yet separate); the book's "Contact Us" page lists four offices.
+
 ## Context
 
 The kiosk app (React 19, Vite 8, Tailwind 4, fixed 1920x1080 landscape canvas) is a tidy but thin four-hub brochure. It should instead tell the story of the 92-page book "In the Path of Love" in an interactive, graphics-rich way, fully offline, with a map of real finesse.
