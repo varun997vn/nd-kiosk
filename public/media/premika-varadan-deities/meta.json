@@ -19,7 +19,8 @@
    "height": 1920
   }
  ],
+ "alpha": false,
  "blur": "data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAABQBQCdASoYABAAPtFUo0uoJKMhsAgBABoJbACdMoR4N1jEXAcuhMAHy/bTvgbyYRHWxygA/hmdz4YCnYSzJZDN629mvXXUnJrrvN/wlWt/SVHvl9jdTgU82DG1YD3y8/veh95zezMHaMCG2b7115+dP3izwHzf2bHCGpfVcVfU3nuHdRQ16laIGDhNwKM8RkInw5B3kldjcSNtiefJbzFMG6MVGftipJHiwrj7ol66VJoh/iCqmvpv/vmmaaDTvJUaYznEwW+/yDIFI20/Mgdv+PulO7k7PW+dHQ3ex1FgO4lEvZF+5F/k0893agH7UFMSKgAA",
  "dominant": "#8d5640",
- "sourceHash": "cf078a71b5443ceb"
+ "sourceHash": "b0e36c85a6bf2485"
 }

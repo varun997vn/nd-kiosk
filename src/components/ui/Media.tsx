@@ -20,8 +20,8 @@ type Entry = {
   width?: number;
   height?: number;
   variants?: Variant[];
-  blur?: string;
-  dominant?: string;
+  blur?: string | null;
+  dominant?: string | null;
 };
 
 const entries = manifest as Record<string, Entry>;
@@ -67,7 +67,7 @@ export function Media({ id, displayWidth = 960, decorative = false, className = 
     <picture
       className={`block overflow-hidden ${className}`}
       style={{
-        backgroundColor: entry.dominant,
+        backgroundColor: entry.dominant ?? undefined,
         backgroundImage: entry.blur ? `url(${entry.blur})` : undefined,
         backgroundSize: 'cover',
         backgroundPosition: position,

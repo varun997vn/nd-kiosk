@@ -15,7 +15,8 @@
    "height": 1055
   }
  ],
- "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBQCdASoYABQAPtFgqE+oJSOiKAgBABoJZQC90dwAeiDy41nQoENlljU9zP5ZszuU3A9QAP72B6ZGJWRkB0noCZ25/6PYuknRO8Nt56/tTL1+Qee8jkHhj/v1tLJLZ+Muyaxzv75STXn5+cAHXllsAoFx4BoRtSMf3tVOoXcwhYqMzp/jFYMthcgA68TGaTqmxdEbv6iBxqr2B5rcR7DclyjdDTNA0uvCwqXtzJq1m7AA",
- "dominant": "#b7aead",
- "sourceHash": "f4b9015e09e77704"
+ "alpha": true,
+ "blur": null,
+ "dominant": null,
+ "sourceHash": "a5e007b72b4843ba"
 }

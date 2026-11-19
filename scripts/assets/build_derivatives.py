@@ -9,7 +9,8 @@ placeholder, writes to public/media/<slot-id>/:
     <width>.avif, <width>.webp   at 480, 960, 1920 and 2880 px wide, never
                                  wider than the original
     meta.json                    size, variants, a 24 px blur placeholder as a
-                                 data URI, the dominant colour, the source hash
+                                 data URI, the dominant colour, the source hash;
+                                 cut-outs keep their transparency instead
 
 Sources: `pdf:<file>` in .cache/pdf/images, `photos:<id>` from the catalogue,
 `generated:<slot id>` in data-src/generated/<slot id>/. Originals are only
@@ -36,6 +37,8 @@ CACHE = ROOT / ".cache"
 OUT = ROOT / "public" / "media"
 WIDTHS = (480, 960, 1920, 2880)
 AVIF_QUALITY, WEBP_QUALITY = 58, 80
+# Bump to rebuild every slot after changing how derivatives are made.
+BUILD_VERSION = b"2"
 GENERATED_NAMES = ("original.png", "original.jpg", "original.webp")
 
 
@@ -56,13 +59,16 @@ def resolve(source: str, catalogue: dict[str, str]) -> Path:
     raise ValueError(f"unknown source kind: {source}")
 
 
-def to_rgb(img: Image.Image) -> Image.Image:
+def normalise(img: Image.Image) -> Image.Image:
+    """Upright 8-bit RGB, or RGBA when the original is a cut-out with transparency."""
     img = ImageOps.exif_transpose(img)
     if img.mode in ("I;16", "I;16B", "I;16L", "I"):
         img = img.point(lambda v: v / 256).convert("L")
-    if img.mode in ("RGBA", "LA", "P"):
-        img = img.convert("RGBA")
-        img = Image.alpha_composite(Image.new("RGBA", img.size, (255, 255, 255, 255)), img)
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        rgba = img.convert("RGBA")
+        if rgba.getchannel("A").getextrema()[0] < 250:
+            return rgba  # really transparent somewhere: keep the cut-out
+        return rgba.convert("RGB")
     return img.convert("RGB")
 
 
@@ -81,14 +87,14 @@ def dominant(img: Image.Image) -> str:
 
 def build(slot: dict, catalogue: dict[str, str]) -> str:
     src = resolve(slot["source"], catalogue)
-    digest = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
+    digest = hashlib.sha256(BUILD_VERSION + src.read_bytes()).hexdigest()[:16]
     dest = OUT / slot["id"]
     meta_file = dest / "meta.json"
     if meta_file.exists() and json.loads(meta_file.read_text())["sourceHash"] == digest:
         return "unchanged"
 
     with Image.open(src) as raw:
-        img = to_rgb(raw)
+        img = normalise(raw)
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
@@ -102,12 +108,15 @@ def build(slot: dict, catalogue: dict[str, str]) -> str:
         scaled.save(dest / f"{w}.webp", "WEBP", quality=WEBP_QUALITY, method=6)
         variants.append({"width": w, "height": h})
 
+    alpha = img.mode == "RGBA"
     meta = {
         "width": img.width,
         "height": img.height,
         "variants": variants,
-        "blur": blur_uri(img),
-        "dominant": dominant(img),
+        # A cut-out sits on whatever is behind it: no blur or colour underlay.
+        "alpha": alpha,
+        "blur": None if alpha else blur_uri(img),
+        "dominant": None if alpha else dominant(img),
         "sourceHash": digest,
     }
     meta_file.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
