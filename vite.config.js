@@ -6,4 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: './',
+  // MapLibre's worker is an ES module that imports a shared chunk.
+  worker: { format: 'es' },
 })

@@ -90,6 +90,24 @@
   --nav-height: 108px;
   --topbar-height: 88px;
 
+  /* Map roles (docs/tokens.md). Provisional values on the current palette;
+     the chosen theme replaces them. src/map/style.ts reads these. */
+  --map-space: #1b2440;
+  --map-ocean: #d7e2e6;
+  --map-land: #efe6d3;
+  --map-india: #f6d9a8;
+  --map-region: #f2c27a;
+  --map-border: #a8997e;
+  --map-border-minor: #b98f52;
+  --map-india-outline: #8a3f06;
+  --map-label: #2b1a0e;
+  --map-label-halo: #fffdf8;
+  --map-pin: #8a3f06;
+  --map-pin-active: #a01d16;
+  --map-pin-glow: #e8871e;
+  --map-arc: #b08a2e;
+  --map-graticule: #c9d6da;
+
   /* Pulli (kolam dot lattice) — a 24px gold dot grid at low opacity.
      Applied to sunk surfaces for texture that survives kiosk viewing
      distance without shipping an image. */
