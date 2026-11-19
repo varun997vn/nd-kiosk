@@ -8,7 +8,7 @@
  *   node scripts/shots.mjs [baseUrl] [outDir]
  */
 import { mkdirSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { launchBrowser } from './lib/browser.mjs';
 
 const BASE = process.argv[2] || 'http://localhost:5173/';
 const OUT = process.argv[3] || 'shots';
@@ -16,11 +16,7 @@ const CONTRAST = process.env.CONTRAST === 'high';
 
 mkdirSync(OUT, { recursive: true });
 
-// The environment ships a Chromium that may not match this Playwright's pinned
-// revision, so point at it directly rather than triggering a download.
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium',
-});
+const browser = await launchBrowser();
 const context = await browser.newContext({
   viewport: { width: 1920, height: 1080 },
   deviceScaleFactor: 1,

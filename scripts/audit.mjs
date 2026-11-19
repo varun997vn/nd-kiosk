@@ -5,7 +5,7 @@
  *
  *   node scripts/audit.mjs [baseUrl]
  */
-import { chromium } from 'playwright';
+import { launchBrowser } from './lib/browser.mjs';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 
@@ -41,9 +41,7 @@ function parseRgb(str) {
   return parts.slice(0, 3);
 }
 
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium',
-});
+const browser = await launchBrowser();
 const context = await browser.newContext({
   viewport: { width: 1920, height: 1080 },
   deviceScaleFactor: 1,
