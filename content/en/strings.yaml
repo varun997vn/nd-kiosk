@@ -1,0 +1,7 @@
+# UI strings. Keys are dotted camelCase; values are what the visitor reads.
+app.title: In the Path of Love
+attract.cta: Touch to explore
+nav.back: Back
+nav.home: Home
+nav.contrast: Contrast
+idle.prompt: Touch to continue

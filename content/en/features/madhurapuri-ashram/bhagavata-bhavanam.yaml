@@ -1,0 +1,53 @@
+# Reference example for content authors: see content/README.md.
+id: bhagavata-bhavanam
+kind: ashram-place
+chapter: madhurapuri-ashram
+parent: madhurapuri-ashram
+order: 2
+title: Bhagavata Bhavanam
+subtitle: The ashram satsang hall
+place:
+  locality: Maharanyam
+  state: Tamil Nadu
+standfirst: A hall of incessant Mahamantra kirtan, where devotees have chanted from 6 am to 6 pm every day since 8 November 2006.
+body:
+  - Aptly named by Sri Swamiji, Bhagavata Bhavanam, the ashram satsang hall, is a place for incessant Mahamantra kirtan and satsangs.
+  - The Durbar of Sri Swamiji's pooja moorthi, Madhuri Sakhi sametha Sri Premika Varadan (Sri Krishna-Sri Radha Rani), seated in their jhoola in an ornately crafted wooden mantap, sanctifies the hall.
+  - Devotees circumambulate Namam Ketkum Perumal, the deity who stands majestically at the centre of the hall.
+facts:
+  - label: Presiding deities
+    value: Madhuri Sakhi sametha Sri Premika Varadan (Sri Krishna-Sri Radha Rani)
+    page: 12
+  - label: At the centre of the hall
+    value: Namam Ketkum Perumal
+    page: 12
+  - label: Daily routine
+    value: Daily pooja as per Bhagavata Dharma
+    page: 12
+timings:
+  - label: Mahamantra kirtan
+    hours: 6 am to 6 pm, every day
+    page: 12
+  - label: Darshan on Ekadasi
+    hours: 8 am to 10 am
+    page: 12
+  - label: Darshan on festival days
+    hours: As per schedule
+    page: 12
+festivals:
+  - { name: All Vaishnava Ekadasis, page: 12 }
+  - { name: Vasantotsavam, page: 12 }
+  - { name: Ram Navami, page: 12 }
+  - { name: Guru Poornima, page: 12 }
+  - { name: Brahmotsavam, detail: Janmashtami, page: 12 }
+  - { name: Radhashtami, page: 12 }
+  - { name: Navaratri, page: 12 }
+  - { name: Sri Swamiji's Thirunakshatram, page: 12 }
+  - { name: Adhyayana Utsavam, page: 12 }
+events:
+  - date: 2006-11-08
+    title: Daily Mahamantra chanting commenced
+    page: 12
+media:
+  - bhagavata-bhavanam-hall
+pages: [12]
