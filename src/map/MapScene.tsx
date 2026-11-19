@@ -175,14 +175,20 @@ function CountUp({ value, run, still }: { value: number; run: boolean; still: bo
 }
 
 const chip =
-  'touch-target relative flex h-16 items-center justify-between gap-2 overflow-hidden rounded-md border-2 ' +
+  'touch-target relative flex min-h-16 items-center justify-between gap-2 overflow-hidden rounded-md border-2 py-1.5 ' +
   'border-line-strong bg-surface-raised pl-4 pr-3.5 text-left shadow-1 transition-[transform,background-color] ' +
   'duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint ' +
   'aria-pressed:border-highlight aria-pressed:bg-surface-tint';
 
+/** Above this many characters a name does not sit beside its count in a half-width chip. */
+const HALF_CHIP_CHARS = 11;
+
 function Chips({ groups, selected, onChoose }: { groups: Group[]; selected: string | null; onChoose(name: string): void }) {
+  // Every chip shows its whole name. A short list with a long name takes one chip per row
+  // ("Tamil Nadu 38", "Karnataka 6", "Kerala 1"); a long list keeps two columns and lets a name wrap.
+  const single = groups.length <= 4 && groups.some((g) => g.name.length > HALF_CHIP_CHARS - 2);
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className={`grid gap-2 ${single ? 'grid-cols-1' : 'grid-cols-2'}`} data-testid="map-chips">
       {groups.map((g) => (
         <button
           key={g.name}
@@ -194,7 +200,7 @@ function Chips({ groups, selected, onChoose }: { groups: Group[]; selected: stri
         >
           {/* Selection is the kumkum edge as well as the lit fill: never colour alone. */}
           {selected === g.name && <span className="absolute inset-y-0 left-0 w-[5px] bg-highlight" />}
-          <span className="min-w-0 truncate text-[20px] font-semibold leading-tight text-ink">{g.name}</span>
+          <span className="min-w-0 text-[20px] font-semibold leading-[24px] text-ink [overflow-wrap:break-word]">{g.name}</span>
           <span
             className="shrink-0 pl-1 font-display text-[26px] font-[560] leading-none text-accent-ink"
             style={{ fontFeatureSettings: '"lnum", "tnum"' }}
@@ -664,19 +670,23 @@ export function MapScene({
 
   /* --- The idle tour (M7) -------------------------------------------------- */
 
-  const stopTour = useCallback(() => {
-    lastTouch.current = performance.now();
-    if (!live.current.touring) return false;
-    tour.current.run += 1;
-    live.current.touring = false;
-    setTouring(false);
-    // Stops where it is: the camera stays, and so does whatever the tour was showing.
-    stage.current?.stop();
-    stage.current?.setHighlight(null);
-    // Stopped in mid-flight, the camera may be somewhere the panel does not describe.
-    window.setTimeout(reconcile, 60);
-    return true;
-  }, [reconcile]);
+  const stopTour = useCallback(
+    (options: { reconcile?: boolean } = {}) => {
+      lastTouch.current = performance.now();
+      if (!live.current.touring) return false;
+      tour.current.run += 1;
+      live.current.touring = false;
+      setTouring(false);
+      // Stops where it is: the camera stays, and so does whatever the tour was showing.
+      stage.current?.stop();
+      stage.current?.setHighlight(null);
+      // Stopped in mid-flight, the camera may be somewhere the panel does not describe. Not after a
+      // touch on a control: that control is about to say where the visitor is going, and wins.
+      if (options.reconcile !== false) window.setTimeout(reconcile, 60);
+      return true;
+    },
+    [reconcile],
+  );
 
   const startTour = useCallback(() => {
     const current = live.current.layer;
@@ -705,7 +715,13 @@ export function MapScene({
           // tour passes over those, so the stop it shows is a single clear lamp.
           const shared = (item: MapItem) =>
             current.items.some((o) => o !== item && o.coords[0] === item.coords[0] && o.coords[1] === item.coords[1]);
-          const pool = current.items.filter((i) => i.state === topState.name && !shared(i));
+          // The attract state should show one lamp standing clear, not one crowded under a disc: centres
+          // with clear ground round them come first. A fifth of a degree is about 22 km.
+          const clear = (item: MapItem) =>
+            current.items.every((o) => o === item || Math.hypot(o.coords[0] - item.coords[0], o.coords[1] - item.coords[1]) > 0.2);
+          const inState = current.items.filter((i) => i.state === topState.name && !shared(i));
+          const open = inState.filter(clear);
+          const pool = open.length >= 3 ? open : inState;
           const forcedItem = tour.current.centre < 0 && forced ? current.items.find((i) => i.id === forced) : undefined;
           tour.current.centre = (tour.current.centre + 1) % Math.max(pool.length, 1);
           const centre = forcedItem ?? pool[tour.current.centre];
@@ -886,7 +902,8 @@ export function MapScene({
         lastTouch.current = performance.now();
         if (!touched) setTouched(true);
         // A touch stops the tour. On the bare map that is all it does; on a control it also presses the control.
-        if (stopTour() && (e.target as Element).closest?.('.map-gl')) stage.current?.swallowTap();
+        const onMap = !!(e.target as Element).closest?.('.map-gl');
+        if (stopTour({ reconcile: onMap }) && onMap) stage.current?.swallowTap();
       }}
     >
       {!fallback && content && (
@@ -1124,7 +1141,8 @@ export function MapScene({
           {nearest && (
             <button
               type="button"
-              className={`${buttonSecondary} map-arrive pointer-events-auto absolute !min-h-16 -translate-x-1/2 !rounded-full !px-7`}
+              // The recipe is `relative`, which would beat `absolute` and put the pill off the screen.
+              className={`${buttonSecondary.replace('relative ', '')} map-arrive pointer-events-auto absolute !min-h-16 -translate-x-1/2 !rounded-full !px-7`}
               style={{ left: freeMiddle, bottom: FOOT_H + GAP - 4 }}
               onClick={() => stage.current?.goTo(nearest.id)}
               data-testid="map-nearest"

@@ -44,6 +44,8 @@ export const LAMP_LAYER = 'lamp-core';
 export const GLOW_LAYERS = ['lamp-glow-0', 'lamp-glow-1', 'lamp-glow-2'] as const;
 export const ARC_LAYERS = ['arcs-glow', 'arcs'] as const;
 export const STATE_FOCUS_LAYERS = ['state-focus', 'state-focus-border'] as const;
+/** Every other state of India while one is chosen. */
+export const STATE_VEIL_LAYER = 'state-veil';
 
 const geo = (file: string) => new URL(`geo/${file}`, document.baseURI).href;
 
@@ -220,6 +222,15 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries, gl
       paint: { 'fill-color': tokens.region, 'fill-antialias': false },
     },
     {
+      // The rest of India steps back towards the umber of other land while a state is the subject,
+      // so the chosen state reads as lit from two metres and not only by a slightly paler fill.
+      id: STATE_VEIL_LAYER,
+      type: 'fill',
+      source: 'states',
+      filter: ['==', ['get', 'name'], ''],
+      paint: { 'fill-color': tokens.land, 'fill-opacity': 0.55, 'fill-antialias': false },
+    },
+    {
       id: 'country-borders',
       type: 'line',
       source: 'country-borders',
@@ -307,9 +318,10 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries, gl
       layout: { 'line-join': 'round' },
       paint: {
         'line-color': tokens['india-outline'],
+        // With no glow to carry it (high contrast), the line itself is heavier.
         'line-width': byZoom([
-          [2, 0.9],
-          [FLAT_FROM_ZOOM, 2],
+          [2, glow > 0 ? 0.9 : 1.8],
+          [FLAT_FROM_ZOOM, glow > 0 ? 2 : 2.6],
         ]),
       },
     },
@@ -372,9 +384,11 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries, gl
       paint: {
         'circle-color': ['case', active, tokens['pin-active'], tokens.pin],
         'circle-radius': lampSize(
+          // On the globe a lamp is 6 px across (8 px abroad) inside its halo; with no halo (high
+          // contrast) the point itself is drawn larger so it is still found.
           [
-            [WORLD_LAMPS_ZOOM, 3, 4],
-            [DISCS_FROM_ZOOM, 5, 6],
+            [WORLD_LAMPS_ZOOM, glow > 0 ? 3 : 4.5, glow > 0 ? 4 : 5.5],
+            [DISCS_FROM_ZOOM, glow > 0 ? 5 : 6.5, glow > 0 ? 6 : 7.5],
             [FLAT_FROM_ZOOM, 14, 14],
           ],
           17 / 14,

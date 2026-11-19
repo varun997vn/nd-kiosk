@@ -62,6 +62,7 @@ import {
   LAMPS_SOURCE,
   STATE_FOCUS_LAYERS,
   STATE_LEVEL_ZOOM,
+  STATE_VEIL_LAYER,
   WORLD_ZOOM,
 } from './style.ts';
 import { prefersReducedMotion, readDuration, readEasing, readMapTokens, readToken } from './tokens.ts';
@@ -139,7 +140,7 @@ export type StageDebug = {
   pixelRatio: number;
   padding: StagePadding;
   lamp(id: string): { x: number; y: number; clustered: boolean; front: boolean; dim: boolean } | null;
-  discs: { key: string; count: number; x: number; y: number; coLocated: boolean; region: string | null; dim: boolean }[];
+  discs: { key: string; count: number; x: number; y: number; coLocated: boolean; region: string | null; states: string[]; dim: boolean; cut: boolean }[];
   fan: { id: string; x: number; y: number }[];
   /** Every label now drawn, with its box on screen. */
   labels: { key: string; kind: string; text: string; x0: number; y0: number; x1: number; y1: number }[];
@@ -289,8 +290,12 @@ function createStage(
     const box = regionBox(scope);
     if (box && scope.state) return { ...fitView(boxCorners(box), { margin: 36, maxZoom: 8.2, minZoom: STATE_LEVEL_ZOOM + 0.25 }), land: true };
     if (box) {
-      const view = fitView([...boxCorners(box), ...own], { margin: scope.country === content.home ? 16 : 24, maxZoom: 7 });
-      if (view.raw >= FLAT_FROM_ZOOM - 0.15) return { center: view.center, zoom: Math.max(view.zoom, FLAT_FROM_ZOOM), land: true };
+      const home = scope.country === content.home;
+      const view = fitView([...boxCorners(box), ...own], { margin: home ? 16 : 24, maxZoom: 7 });
+      // The home country is always shown whole and flat, with one disc per state: if the furniture
+      // leaves a little less room than India needs (a layer switch along the top), the tips of the
+      // country may pass under the margins, but the frame never falls back to its lamps.
+      if (view.raw >= FLAT_FROM_ZOOM - 0.15 || home) return { center: view.center, zoom: Math.max(view.zoom, FLAT_FROM_ZOOM), land: true };
     }
     if (!own.length) return null;
     const view = fitView(own, { margin: 90, maxZoom: 6 });
@@ -301,6 +306,48 @@ function createStage(
 
   const levelOf = (zoom: number) => clamp(Math.floor(zoom * 2) / 2, 0, Math.floor(MAX_ZOOM * 2) / 2);
   const discSize = (count: number) => (count < 10 ? 64 : count < 25 ? 72 : 80);
+
+  /**
+   * Grouping by distance is greedy and works from points, but a disc is 64 to 80 px across: two
+   * groups whose discs (or a disc and a lamp in its halo) would touch on screen are one group. All
+   * members are of one place, so the merged count still agrees with the panel. Measured at the
+   * level's own zoom, the lowest the camera shows it at, so the discs stand clear at every zoom of
+   * the level.
+   */
+  const apart = (groups: Cluster<MapItem>[], level: number): Cluster<MapItem>[] => {
+    // At the closest level nothing more is merged: whatever stands apart there must stay tappable.
+    if (level >= levelOf(MAX_ZOOM) || groups.length < 2) return groups;
+    const scale = TILE * 2 ** level;
+    const at = groups.map((g) => ({
+      members: [...g.members],
+      x: mercX(g.coords[0]) * scale,
+      y: mercY(g.coords[1]) * scale,
+    }));
+    const reach = (n: number) => (n > 1 ? discSize(n) / 2 : 24);
+    for (let merged = true; merged; ) {
+      merged = false;
+      for (let i = 0; i < at.length && !merged; i += 1) {
+        for (let j = i + 1; j < at.length && !merged; j += 1) {
+          const a = at[i]!;
+          const b = at[j]!;
+          if (Math.hypot(a.x - b.x, a.y - b.y) >= reach(a.members.length) + reach(b.members.length) + 10) continue;
+          const n = a.members.length;
+          const m = b.members.length;
+          a.x = (a.x * n + b.x * m) / (n + m);
+          a.y = (a.y * n + b.y * m) / (n + m);
+          a.members.push(...b.members);
+          at.splice(j, 1);
+          merged = true;
+        }
+      }
+    }
+    if (at.length === groups.length) return groups;
+    return at.map((g) => ({
+      key: g.members.map((m) => m.id).join('+'),
+      members: g.members,
+      coords: [(g.x / scale) * 360 - 180, invMercY(g.y / scale)] as LonLat,
+    }));
+  };
 
   /**
    * Which lamps stand together at a zoom. Lamps merge only with others of their own country and
@@ -328,7 +375,7 @@ function createStage(
           members.reduce((a, m) => a + m.coords[1], 0) / members.length,
         ];
         regions.push({ key: `state:${first.state}`, members, coords: point ?? mean, region: first.state });
-      } else out.push(...clusterAt(members, level));
+      } else out.push(...apart(clusterAt(members, level), level));
     }
     if (regions.length > 1) {
       // Spread at the scale of the country level, where the discs are seen.
@@ -372,13 +419,13 @@ function createStage(
   const separationZoom = (item: MapItem) => {
     const known = separation.get(item.id);
     if (known !== undefined) return known;
+    // Grouping by distance is greedy, so a lamp can stand apart at one level and be gathered in
+    // again at the next. Work down from the closest level and keep the lowest from which it stays apart.
     let found = levelOf(MAX_ZOOM);
-    for (let l = levelOf(MIN_ZOOM); l <= levelOf(MAX_ZOOM); l += 0.5) {
+    for (let l = levelOf(MAX_ZOOM); l >= levelOf(MIN_ZOOM); l -= 0.5) {
       const own = clustersFor(l, stateLevel(l)).find((c) => c.members.includes(item));
-      if (own && !own.region && (own.members.length === 1 || coLocated(own.members, MAX_ZOOM))) {
-        found = l;
-        break;
-      }
+      if (!own || own.region || !(own.members.length === 1 || coLocated(own.members, MAX_ZOOM))) break;
+      found = l;
     }
     separation.set(item.id, found);
     return found;
@@ -803,11 +850,15 @@ function createStage(
     }
     for (const disc of discs.values()) {
       const p = screen(disc.cluster.coords);
-      const outside = !!focus.state && !disc.cluster.region && !disc.cluster.members.some((m) => inScope(m, focus));
-      const covered = under(p, disc.radius * 0.6);
+      const outside = !!focus.state && !disc.cluster.members.some((m) => inScope(m, focus));
+      // Under a panel, or cut by the window's edge: a disc is either wholly in the picture or set aside.
+      const cut = !inRect(p, viewport, -disc.radius);
+      const covered = under(p, disc.radius * 0.6) || cut;
       const dim = String(outside || covered);
       if (disc.mk.inner.dataset.dim !== dim) disc.mk.inner.dataset.dim = dim;
+      if (disc.mk.inner.dataset.cut !== String(cut)) disc.mk.inner.dataset.cut = String(cut);
       disc.mk.inner.dataset.covered = String(covered);
+      disc.mk.inner.dataset.outside = String(outside);
       if (!inRect(p, viewport, disc.radius)) continue;
       circles.push({ x: p.x, y: p.y, r: disc.radius + 5 * k, own: disc.cluster.key });
       if (!covered && inRect(p, free)) light = true;
@@ -900,7 +951,7 @@ function createStage(
     /* 3. State discs carry their state's name. */
     for (const disc of discs.values()) {
       const region = disc.cluster.region;
-      if (!region || disc.mk.inner.dataset.covered === 'true') continue;
+      if (!region || disc.mk.inner.dataset.covered === 'true' || disc.mk.inner.dataset.outside === 'true') continue;
       const p = screen(disc.cluster.coords);
       if (!inRect(p, viewport)) continue;
       place(`caption:${region}`, 'caption', region, disc.cluster.coords, p, ['b', 't', 'l', 'r'], disc.radius + 9 * k, {
@@ -933,12 +984,19 @@ function createStage(
 
     /* 5 onward. Reference names and the art-directed labels, least important last. */
     const soleOfCountry = selected && items.filter((i) => i.country === selected.country).length === 1 ? selected.country : null;
+    // Words a centre already puts on the map. A district or city of the same name nearby would say it twice.
+    const spoken = new Set<string>();
+    for (const [key, label] of labels) {
+      if (shown.has(key) && (key === 'selected' || key.startsWith('name:'))) spoken.add(label.text.toLowerCase());
+    }
+    if (fan) for (const slot of fan.slots) spoken.add((byId.get(slot.id)?.name ?? '').toLowerCase());
     const placeKind = (kind: PlaceLabel['kind']) => {
       for (const label of content.labels) {
         if (label.kind !== kind || !eligible(label)) continue;
         const p = screen(label.coords);
         if (!inRect(p, viewport, 30 * k)) continue;
         if (kind === 'state' && shown.has(`caption:${label.text}`)) continue;
+        if (kind === 'district' && spoken.has(label.text.toLowerCase())) continue;
         if (kind === 'country' || kind === 'home' || kind === 'home-small') {
           // No country name where the selected centre already says it.
           if (selected && (selected.name.toLowerCase() === label.text.toLowerCase() || soleOfCountry === label.text)) continue;
@@ -952,8 +1010,10 @@ function createStage(
       // Major cities, placed from the centres themselves: quiet place names beside lamps that are set aside.
       for (const id of content.cities) {
         const single = singles.find((s) => s.item.id === id);
-        if (!single || !single.dim || namedIds.has(id) || id === selectedId) continue;
-        place(`city:${id}`, 'city', single.item.name, single.item.coords, single.p, ['r', 'l', 't', 'b'], 22 * k, { own: id });
+        if (!single || !single.dim || namedIds.has(id) || id === selectedId || spoken.has(single.item.name.toLowerCase())) continue;
+        if (place(`city:${id}`, 'city', single.item.name, single.item.coords, single.p, ['r', 'l', 't', 'b'], 22 * k, { own: id })) {
+          spoken.add(single.item.name.toLowerCase());
+        }
       }
     }
 
@@ -1196,7 +1256,9 @@ function createStage(
   const view = { atMin: false, atMax: false };
   const reportView = () => {
     const zoom = zoomD();
-    const atMin = zoom <= MIN_ZOOM + 0.04;
+    // On the globe MapLibre adjusts the zoom with the centre's latitude, so the home globe's zoom
+    // drifts a little as the idle turn levels it: anywhere near it is the limit.
+    const atMin = zoom <= MIN_ZOOM + 0.04 || (isGlobe() && zoom <= MIN_ZOOM + 0.2);
     const atMax = zoom >= MAX_ZOOM - 0.04;
     if (atMin === view.atMin && atMax === view.atMax) return;
     view.atMin = atMin;
@@ -1266,6 +1328,7 @@ function createStage(
   const applyFocus = () => {
     const name = focus.state ?? '';
     for (const id of STATE_FOCUS_LAYERS) map.setFilter(id, ['==', ['get', 'name'], name]);
+    map.setFilter(STATE_VEIL_LAYER, name ? ['!=', ['get', 'name'], name] : ['==', ['get', 'name'], '']);
   };
 
   map.on('load', () => {
@@ -1472,17 +1535,19 @@ function createStage(
       // Never about the bare middle of the window: about the selected lamp, or the lamp nearest the middle of the free area.
       const free = freeRect();
       const anchor = byId.get(selectedId ?? nearestTo({ x: (free.x0 + free.x1) / 2, y: (free.y0 + free.y1) / 2 }) ?? '');
+      // A zoom by the buttons is the visitor's own move: when it ends, the panel is told, as after a pinch.
+      const settled = () => cb.current.onSettle?.();
       if (!anchor || zoom <= WORLD_ZOOM) {
-        move({ center: center(), zoom }, { duration: slow() });
+        move({ center: center(), zoom }, { duration: slow(), then: settled });
         return;
       }
       const held = !isGlobe() && inRect(screen(anchor.coords), free, -40 * k);
       if (!held) {
         // The lamp is out of sight: going in goes to it; coming out keeps the middle and lets it come into view.
-        move({ center: delta > 0 ? anchor.coords : center(), zoom }, { duration: slow() });
+        move({ center: delta > 0 ? anchor.coords : center(), zoom }, { duration: slow(), then: settled });
         return;
       }
-      arrive = null;
+      arrive = settled;
       holdSpin();
       programmatic = true;
       // jumpTo has no `around`; a zero-length ease is the reduced-motion equivalent.
@@ -1493,7 +1558,8 @@ function createStage(
       const item = byId.get(id);
       if (!item) return;
       closeFan();
-      move({ center: item.coords, zoom: isGlobe() ? WORLD_ZOOM : zoomD() });
+      // On arrival the panel is told, as after a move by hand: it names the country now in view.
+      move({ center: item.coords, zoom: isGlobe() ? WORLD_ZOOM : zoomD() }, { then: () => cb.current.onSettle?.() });
     },
     regionInView(scope) {
       if (isGlobe() || !scope.country) return false;
@@ -1550,7 +1616,9 @@ function createStage(
             y: p.y,
             coLocated: !d.cluster.region && coLocated(d.cluster.members, MAX_ZOOM),
             region: d.cluster.region ?? null,
+            states: [...new Set(d.cluster.members.map((m) => m.state ?? ''))],
             dim: d.mk.inner.dataset.dim === 'true',
+            cut: d.mk.inner.dataset.cut === 'true',
           };
         }),
         fan: fan && origin ? fan.slots.map((s) => ({ id: s.id, x: origin.x + s.dx, y: origin.y + s.dy })) : [],

@@ -269,6 +269,10 @@
   opacity: 0.35;
   box-shadow: 0 0 0 calc(1.5px * var(--k)) var(--map-pin);
 }
+/* Cut by the window's edge: half a disc reads as a fault, so it is left out until it is wholly in view. */
+.map-disc[data-cut='true'] {
+  opacity: 0;
+}
 /* The selected centre is inside this disc: it wears the flame ring. */
 .map-disc[data-active='true'] {
   box-shadow:
