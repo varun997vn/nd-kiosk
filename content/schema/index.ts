@@ -96,6 +96,36 @@ export const feature = z
   })
   .superRefine(checkProvenance);
 
+/**
+ * Editorial copy for one beat of a chapter that is not a content field word
+ * for word: a headline or a line that restates sourced facts (the storyboards
+ * mark these [new]). It stays `needsReview` until the owner approves it, at
+ * which point `source` becomes `owner`. `{count}`, `{first}` and `{last}` are
+ * filled from the data at run time, never typed.
+ */
+const words = (s: string) => s.trim().split(/\s+/).length;
+export const beatCopy = z
+  .strictObject({
+    id,
+    /** At most eight words (storyboard rule). */
+    headline: text.optional(),
+    standfirst: text.max(240).optional(),
+    pages: z.array(page).default([]),
+    source,
+    needsReview: z.boolean().default(true),
+  })
+  .superRefine((value, ctx) => {
+    if (!value.headline && !value.standfirst) {
+      ctx.addIssue({ code: 'custom', message: 'beat copy needs a headline or a standfirst' });
+    }
+    if (value.headline && words(value.headline) > 8) {
+      ctx.addIssue({ code: 'custom', message: 'a headline is at most eight words' });
+    }
+    if (value.source !== 'owner' && !value.needsReview) {
+      ctx.addIssue({ code: 'custom', message: 'editorial beat copy must be needsReview until the owner approves it (then set source: owner)' });
+    }
+  });
+
 export const chapter = z
   .strictObject({
     id,
@@ -104,6 +134,8 @@ export const chapter = z
     standfirst: text.max(240),
     body: z.array(text).default([]),
     media: z.array(id).default([]),
+    /** Editorial headlines and lines for this chapter's beats; see beatCopy. */
+    copy: z.array(beatCopy).default([]),
     ...provenance,
   })
   .superRefine(checkProvenance);
@@ -246,6 +278,7 @@ export type MediaSlot = z.infer<typeof mediaSlot>;
 
 export type Feature = z.infer<typeof feature>;
 export type Chapter = z.infer<typeof chapter>;
+export type BeatCopy = z.infer<typeof beatCopy>;
 export type Patasala = z.infer<typeof patasala>;
 export type Renovation = z.infer<typeof renovation>;
 export type Centre = z.infer<typeof centre>;

@@ -6,7 +6,7 @@
 |---|---|
 | 0.1 Hygiene, gitignore | Done |
 | 0.2 CLAUDE.md, agents, skills, MCP | Done |
-| 0.3 TypeScript, zod, Vitest, Windows browser for scripts | Done (`--legacy-peer-deps` stays until react-simple-maps is removed) |
+| 0.3 TypeScript, zod, Vitest, Windows browser for scripts | Done (`--legacy-peer-deps` dropped with react-simple-maps in 5.1) |
 | 1.1 PDF extraction | Done (`scripts/assets/extract_pdf.py`) |
 | 1.2 Content schema and migration | Done: 47 features, 7 patasalas, 50 completed works, 57 centres, 13 trusts |
 | 1.3 QR codes | Done: all 7 decoded (`content/README.md`) |

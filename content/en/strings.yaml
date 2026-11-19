@@ -1,7 +1,135 @@
 # UI strings. Keys are dotted camelCase; values are what the visitor reads.
+# {n}, {total}, {title} and {count} are filled in by the shell.
 app.title: In the Path of Love
+
+# Attract loop
 attract.cta: Touch to explore
+attract.centres: centres in the book's directory
+attract.countries: countries
+
+# The frame
 nav.back: Back
 nav.home: Home
+nav.map: Map
 nav.contrast: Contrast
+nav.journey: The journey
+nav.chapter: Chapter {n}
+nav.next: Next
+nav.previous: Previous
+nav.nextChapter: Next chapter
+nav.nextPlace: Next place
+nav.beatOf: "{n} of {total}"
+nav.placeOf: Place {n} of {total}
+nav.backTo: Back to {title}
+nav.beginAgain: Begin again
+nav.goToBeat: Go to {title}
 idle.prompt: Touch to continue
+
+# Actions
+action.readStory: Read the story
+action.seeOnMap: See on the map
+action.openMap: Explore the map
+action.close: Close
+action.enlarge: Enlarge
+action.enlargePhoto: Enlarge the photograph
+action.enlargeCode: Enlarge the code for {title}
+action.stepInside: Step inside
+action.visit: Visit
+action.visitPlace: Visit {title}
+action.ourOffices: Our offices
+action.previousPhoto: Previous photograph
+action.nextPhoto: Next photograph
+action.previousWork: Previous work
+action.nextWork: Next work
+action.showAll: Show all
+
+# Labels
+label.bookPage: Book page {n}
+label.photoOf: Photograph {n} of {total}
+label.workOf: Work {n} of {total}
+label.students: students
+label.adhyapaks: adhyapaks
+label.approx: about
+label.since: Since {year}
+label.address: Address
+label.phone: Phone
+label.email: Email
+label.scan: Point your phone's camera at the code
+label.qrTitle: QR code linking to {title}
+label.worksCompleted: Works completed
+label.places: places
+label.patasalas: patasalas
+label.works: works
+label.centres: centres
+label.villages: villages
+label.koodams: koodams
+label.trusts: trusts
+label.timings: Timings
+label.festivals: Festivals
+label.dates: Dates
+label.figures: In figures
+label.pinLocality: Pin placed at the locality
+
+# Trust tags, as the book words them
+tag.80G: 80G exempted
+tag.FCRA: FCRA approved
+
+# The 24-hour band
+dial.midnight: Midnight
+dial.sixAm: 6 am
+dial.noon: Noon
+dial.sixPm: 6 pm
+
+# Map (the scene's own strings live with the map)
+map.loading: Opening the map
+map.unavailable: The map is being prepared
+map.backToJourney: Back to the journey
+
+# Attendant passcode screen
+gateway.prompt: Enter the attendant passcode to open this kiosk
+gateway.unlock: Unlock kiosk
+gateway.unlocked: Unlocked
+gateway.incorrect: Incorrect passcode. Please try again.
+gateway.clear: Clear
+gateway.backspace: Backspace
+
+# Map scene (src/map). New copy from storyboard 05 (R5.8): awaiting the owner's review.
+map.wholeGlobe: Whole globe
+map.zoomIn: Zoom in
+map.zoomOut: Zoom out
+map.directory: Directory
+map.overview: Overview
+map.layers: What the map shows
+map.layer.namadwaars: Namadwaars
+map.layer.institutions: Institutions
+map.layer.patasalas: Patasalas
+map.layer.templeWorks: Temple works
+map.crumb.label: Where you are
+map.crumb.globe: Globe
+map.counter.centres: centres in the book's directory
+map.counter.countries: countries
+map.counter.places: places
+map.card.selected: Selected
+map.card.noAddress: No address is recorded for this centre.
+map.card.allIn: All {n} in {place}
+map.crowd.title: "{n} centres here"
+map.cluster.label: "{n} centres close together"
+map.hint.globe: Drag to turn the globe · touch a light to visit
+map.hint.flat: Drag to move · pinch to zoom · touch a light to visit
+map.hint.tour: Touch anywhere to explore
+map.hint.still: Touch a light, or choose from the list
+map.static.label: Map of the centres
+# Names on the map around India. Geography, not facts from the book.
+map.place.afghanistan: Afghanistan
+map.place.pakistan: Pakistan
+map.place.china: China
+map.place.nepal: Nepal
+map.place.bhutan: Bhutan
+map.place.bangladesh: Bangladesh
+map.place.myanmar: Myanmar
+map.place.sriLanka: Sri Lanka
+map.place.arabianSea: Arabian Sea
+map.place.bayOfBengal: Bay of Bengal
+map.place.indianOcean: Indian Ocean
+map.legend.one: One centre. Touch it for the address.
+map.legend.many: Several close together. Touch to open them out.

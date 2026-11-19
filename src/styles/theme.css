@@ -89,32 +89,6 @@
   /* --- Motion: one family, the slow settle of a flame -------------------- */
   --ease-standard: cubic-bezier(0.3, 0, 0.15, 1);
   --ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
-
-  /* ------------------------------------------------------------------------
-     TEMPORARY legacy aliases. The pages in src/pages/*.jsx and the old
-     components still use the Temple Daylight pigment names. Each alias points
-     at a role so those screens keep building and stay usable until they are
-     deleted with the story shell (roadmap phase 5). Do not use these in new
-     code, and delete this block with the legacy pages.
-
-     Two are not the obvious mapping, on purpose. The old screens put
-     `on-saffron` text both on `saffron-deep` buttons and straight on photo
-     scrims, which only worked because both were dark fills under ivory text.
-     Mapping them to accent-strong / on-accent would turn every hero title
-     maroon on a maroon scrim, so the pair maps to a lit-stone fill under
-     cream text instead.
-     ------------------------------------------------------------------------ */
-  --color-saffron: var(--color-accent);
-  --color-saffron-deep: var(--color-surface-tint);
-  --color-saffron-ink: var(--color-accent-ink);
-  --color-on-saffron: var(--color-ink);
-  --color-kumkum: var(--color-highlight);
-  --color-gold: var(--color-ornament);
-  --color-tulsi: var(--color-nature);
-  --color-indigo: var(--map-land);
-  --font-serif: var(--font-display);
-  --font-sans: var(--font-body);
-  --ease-temple: var(--ease-standard);
 }
 
 /* Structural changes that token swaps alone cannot express: border widths,
@@ -132,8 +106,8 @@
   --space-gutter: 32px;
   --space-edge: 48px; /* bezel safety margin                             */
   --touch-min: 64px; /* every interactive element clears this            */
-  --nav-height: 108px; /* legacy bottom bar; the story shell will revise it */
-  --topbar-height: 88px;
+  --nav-height: 96px; /* the story shell's foot strip: Previous, progress, Next */
+  --topbar-height: 84px; /* the story shell's top bar                           */
 
   /* --- Map: the globe as a dark jewel with points of light --------------
      src/map/tokens.ts reads exactly these names. */
@@ -158,40 +132,6 @@
      decoration off without any component branching. */
   --texture-opacity: 1;
   --glow-opacity: 1;
-
-  /* TEMPORARY, legacy: the kolam dot lattice behind the old `pulli` utility. */
-  --pulli-grid: radial-gradient(
-    circle at 1px 1px,
-    color-mix(in srgb, var(--color-ornament) calc(12% * var(--texture-opacity)), transparent) 1.5px,
-    transparent 1.6px
-  );
-  --pulli-size: 24px 24px;
-}
-
-/* TEMPORARY, legacy: the old screens were laid out to the pixel for the
-   previous type scale (72 / 56 / 40 / 30 / 22 / 20 / 18). With the enlarged
-   scale their fixed-height layouts overflow and clip (the QR codes on the
-   Connect screen fell below the fold). src/App.jsx wraps the legacy screens
-   in `legacy-scale`, which puts the old sizes back for them alone. New
-   screens must not use it. Delete with src/pages/*.jsx. */
-.legacy-scale {
-  --text-display-xl: 72px;
-  --text-display-xl--line-height: 78px;
-  --text-display-lg: 56px;
-  --text-display-lg--line-height: 64px;
-  --text-headline: 40px;
-  --text-headline--line-height: 48px;
-  --text-title: 30px;
-  --text-title--line-height: 38px;
-  --text-body-lg: 22px;
-  --text-body-lg--line-height: 34px;
-  --text-body: 20px;
-  --text-body--line-height: 30px;
-  --text-label: 18px;
-  --text-label--line-height: 24px;
-  --text-label--letter-spacing: 0.08em;
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
 }
 
 /* ==========================================================================

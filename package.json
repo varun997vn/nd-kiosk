@@ -8,7 +8,6 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "data:india": "node scripts/extract-india.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "content:build": "node scripts/content/build.ts",
@@ -18,17 +17,12 @@
     "pretest": "npm run content:build"
   },
   "dependencies": {
-    "d3-geo": "^3.1.1",
     "framer-motion": "^12.39.0",
     "lucide-react": "^1.16.0",
     "maplibre-gl": "6.19.0",
-    "prop-types": "^15.8.1",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6",
-    "react-router-dom": "^7.15.1",
-    "react-simple-maps": "^3.0.0",
-    "topojson-client": "^3.1.0"
+    "react-dom": "^19.2.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

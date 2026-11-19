@@ -1,5 +1,5 @@
 /**
- * Screenshots the theme specimen (?spike=theme), the map spike and the legacy
+ * Screenshots the theme specimen (?spike=theme), the map spike and the
  * home screen at 1920x1080, in the normal and high-contrast sets, and reports
  * any console error, failed request or request to another host.
  *
@@ -84,12 +84,12 @@ for (const [name, query] of [
 }
 
 {
-  const page = await open('');
+  const page = await open('?still=1');
   await page.waitForTimeout(800);
-  await page.screenshot({ path: `${OUT}/legacy-attract.png` });
+  await page.screenshot({ path: `${OUT}/attract.png` });
   await page.locator('[aria-label="Touch to explore"]').click();
   await page.waitForTimeout(1200);
-  await page.screenshot({ path: `${OUT}/legacy-home.png` });
+  await page.screenshot({ path: `${OUT}/opener.png` });
   await page.close();
 }
 

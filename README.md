@@ -4,43 +4,52 @@ A touchscreen kiosk presenting the institutions and outreach work of **Namadwaar
 Organisation for Divinity**, inspired by HH Maharanyam Sri Sri Muralidhara Swamiji.
 
 It runs unattended on a **landscape 1920×1080** panel in an ashram or temple hall, for visitors who
-did not choose to use it and will not read instructions. Everything about it — the light palette, the
+did not choose to use it and will not read instructions. Everything about it — the lamp-lit palette, the
 18px type floor, the 64px touch minimum, the fact that no asset is fetched at runtime — follows from
 that.
 
 ## Contents
 
-Four pillars, reachable from the home dashboard:
+One journey in seven chapters, told from the book *In the Path of Love* and walked by swiping or by
+the Next plate; the chapter rail on the left reaches any chapter in one touch.
 
-| Screen | What it holds |
+| Chapter | What it holds |
 | --- | --- |
-| **Institutions** | 9 ashrams, temples and mandapams, on an interactive map of India |
-| **Activities** | 6 outreach pillars — heritage, veda patasalas, goshalas, healthcare, annadaanam, model villages |
-| **Global Presence** | 57 Namadwaar centres across 8 countries, on a zoomable world map |
-| **Connect & Support** | Publications, 7 registered trusts, contact details and scannable QR codes |
+| 1 **The Master and the Name** | Sri Swamiji, the Mahamantra, Global Organisation for Divinity |
+| 2 **Madhurapuri Ashram** | The land, a tappable plan of the ashram, Bhagavata Bhavanam, Nama Peetam |
+| 3 **Institutions** | Ten temples, ashrams and places of learning, and their dates year by year |
+| 4 **Activities** | Seven patasalas, fifty completed temple works (1998 to 2024), goshalas, health care, villages |
+| 5 **Namadwaars** | 57 centres in 8 countries: counters, directories, and the map |
+| 6 **The Path of Love** | Bhagavata Dharma, Kalpatharu Day, utsavs, programmes for students |
+| 7 **Join in** | Madhuramurali, Madhuram Stores, the registered trusts, and seven QR codes |
 
-An attract loop draws visitors in when the kiosk is idle; a two-stage inactivity timeout returns to
-it at 90 seconds, resetting display settings so the next person starts fresh.
+Every count above is derived from the data at run time. An attract loop plays when the kiosk is at
+rest; after 45 seconds without touch a prompt appears, and at 60 seconds the kiosk returns to the
+attract loop and forgets everything the last visitor changed (contrast included).
 
 ## Running it
 
 ```bash
-npm install --legacy-peer-deps    # react-simple-maps@3 peers on React 16–18
+npm install
 npm run dev
 ```
 
-`--legacy-peer-deps` is required and is what CI uses too.
-
 ```bash
-npm run build      # production bundle
+npm run build      # validates content, then the production bundle
 npm run preview    # serve the bundle
+npm test           # content, journey, hours parser, theme contrast, India boundary
+npx tsc --noEmit
 npm run lint
 ```
 
+Useful while developing: `?beat=2.4` (or any beat id from `src/story/journey.ts`) opens directly on a
+beat, `?still=1` holds every animation in its final state, `?contrast=high` starts in high contrast,
+`?idle=5,9` shortens the inactivity clock, and `?spike=theme` / `?spike=map` open the two harnesses.
+
 ## Verifying it
 
-Two Playwright scripts, both pointed at a running dev or preview server. Chromium is expected at
-`/opt/pw-browsers/chromium`; override with `CHROMIUM_PATH`.
+Two Playwright scripts, both pointed at a running dev or preview server. They use installed Edge on
+Windows (Chrome elsewhere); override with `CHROMIUM_PATH`.
 
 ```bash
 node scripts/shots.mjs http://localhost:5173/ shots     # screenshot every screen at 1920×1080
@@ -57,11 +66,13 @@ node scripts/audit.mjs http://localhost:5173/           # the checks that matter
 - a **QR code that does not decode** — one that silently stops encoding looks identical in a
   screenshot to one that works
 - the contrast toggle failing to re-theme the page or flip `aria-pressed`
-- **any request to an external host**, and the world map or the vendored serif failing to render
-  with external hosts blocked
+- anything laid out **outside the stage** (a beat that overflows is cut off on the panel)
+- Next failing to walk the whole spine in order, or the map not mounting outside the scaled canvas
+- **any request to an external host**, and the theme fonts failing to load with external hosts blocked
 
-Run it before shipping a palette or layout change. The scripts click through the UI rather than
-visiting URLs, because the app uses `MemoryRouter` — there are no URLs to visit.
+Run it before shipping a palette or layout change. Both scripts read the beat list the app publishes
+(`window.__KIOSK__.beats`) and open each beat with `?beat=<id>`, so a beat added to the journey is
+captured and audited without touching either script.
 
 ## Design
 
@@ -82,41 +93,39 @@ Two notes for anyone editing it:
 
 The kiosk must render correctly with the cable unplugged, so nothing is fetched at runtime:
 
-- **Fonts** — Fraunces and Mukta (both SIL OFL) are self-hosted from `src/assets/fonts/`.
-- **World map** — `src/assets/countries-110m.json`, imported through Vite rather than pulled from a
-  CDN.
-- **India map** — `src/assets/india.geo.json`, one country extracted from the 756KB world atlas by
-  `npm run data:india` so the app ships 57KB instead of the whole world to draw one outline.
+- **Fonts**: Fraunces and Mukta (both SIL OFL) are self-hosted from `src/assets/fonts/`.
+- **Map data**: bundled under `public/geo/` (see `public/geo/ATTRIBUTION.md`).
+- **Photographs**: optimised derivatives under `public/media/`, shown only through `<Media id>`.
+- **QR codes**: generated in the browser from the addresses in `content/en/connect.yaml`.
 
 ## Structure
 
 ```
+content/              the book as data: chapters, features, tables, UI strings (zod-validated)
 src/
-  components/ui/      the design system: PageShell, Panel, ImageCard, Directory,
-                      TouchButton, EdgeFadeScroll, Kolam ornaments, QRTile…
-  components/         chrome: TopBar, NavigationBar, InactivityManager,
-                      RippleEffect, PasswordGateway, IndiaMap
-  pages/              the eight routes
-  context/            kiosk display settings (high contrast)
-  lib/                richText renderer, kiosk runtime (fullscreen, wake lock)
-  styles/theme.css    the token layer
-  data.js             institutions          activitiesData.js  activities
-  namadwaarData.js    global centres        connectData.js     publications, trusts, QR links
-scripts/              extract-india, shots, audit
-docs/DESIGN.md        the design system, explained
-stitch_path_of_love_kiosk/   original Stitch prototypes, kept as layout reference
+  story/              the kiosk
+    content.ts        typed selectors over the compiled content; the only importer of the JSON
+    journey.ts        every beat of the spine and every branch page, as data
+    store.tsx         navigation state in one reducer (no URL routing)
+    Shell.tsx         top bar, chapter rail, stage with swipe, foot strip
+    Attract.tsx  Idle.tsx  Gateway.tsx  MapOverlay.tsx
+    templates/        Opener, Statement, Place, Index, Timeline, Counters, DayDial,
+                      FestivalGarland, QRWall, DetailSheet, Lightbox
+  map/                the MapLibre scene, mounted outside the scaled canvas
+  components/motifs/  the theme's ornaments      components/ui/Media.tsx  images by slot id
+  theme/recipes.ts    class recipes              styles/theme.css         the token layer
+scripts/              content build, asset pipeline, geodata, shots, audit
+docs/                 DESIGN.md, ROADMAP.md, storyboards/
 ```
 
 ## Known gaps
 
-- **QR payloads** are the bare platform domains (`https://facebook.com` and so on) that were already
-  declared in the old code. The codes scan correctly but land on each platform's home page rather
-  than on Namadwaar's own pages. Replace the `url` values in `src/connectData.js` with the
-  organisation's canonical page URLs.
-- **The Fiji centre's address is unknown.** What was recorded was Sydney's address verbatim; it is
-  `null` and the directory shows "Address to be confirmed".
-- **Institution coordinates** are town centroids, accurate to within a few kilometres — fine at map
-  scale, worth confirming against the trust's records if precision ever matters.
+- **Editorial copy awaiting the owner.** `npm run content:build` prints the review list: every
+  `needsReview` record, including the beat headlines in `content/en/chapters.yaml` (`copy:`).
+- **The Fiji centre's address is unknown.** The book prints Sydney's address for it; it is `null`
+  and the kiosk shows none.
+- **Only the centres have coordinates**, and those are approximate and unverified. "See on the map"
+  is therefore offered for centres only.
 
 ## Deployment
 

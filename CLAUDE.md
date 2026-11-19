@@ -4,18 +4,20 @@ An offline touch kiosk that tells the story of the book *In the Path of Love* (i
 
 ## Hardware and runtime
 
-- Large landscape touch display driven by a PC. Fixed 1920x1080 canvas scaled to fit (`src/components/ui/KioskViewport.jsx`).
+- Large landscape touch display driven by a PC. Fixed 1920x1080 canvas scaled to fit (`src/components/ui/KioskViewport.tsx`). The map scene alone is mounted outside that canvas (WebGL inside `transform: scale` renders soft).
 - Fully offline: no network request at runtime, ever. Fonts, geodata, glyphs and media are bundled.
 - Served from `http://127.0.0.1` in Edge/Chrome `--kiosk`. `file://` does not work. GitHub Pages is the preview (`base: './'`).
 
 ## Stack
 
-React 19, Vite 8, Tailwind 4 (tokens in `src/styles/theme.css`), framer-motion, react-router (MemoryRouter). New code is TypeScript (`allowJs`); content is validated with zod; tests are Vitest. The map is moving from react-simple-maps to MapLibre GL JS.
+React 19, Vite 8, Tailwind 4 (tokens in `src/styles/theme.css`), framer-motion. TypeScript throughout; content is validated with zod; tests are Vitest. The map is MapLibre GL JS (`src/map/`).
+
+The app is the story shell in `src/story/`: `content.ts` (the only module that imports the compiled content), `journey.ts` (every beat as data: `{ id, chapter, template, props }`), `store.tsx` (navigation in one reducer; no URL routing), `Shell.tsx` (top bar, chapter rail, stage, foot strip) and `templates/` (the ten scene templates and two overlays of `docs/storyboards/00-journey.md`). A chapter changes by editing content or `journey.ts`, not by writing a page. `?beat=<id>` opens a beat directly; `?still=1` holds every sequence in its final state.
 
 ## Commands
 
-- `npm run dev` / `npm run build` / `npm run lint`
-- `node scripts/shots.mjs` screenshots every screen into `shots/` (needs a running preview; see the `kiosk-shots` skill)
+- `npm run dev` / `npm run build` / `npm run lint` / `npm test` / `npx tsc --noEmit`
+- `node scripts/shots.mjs` screenshots the attract loop, every beat and branch page and one of each overlay into `shots/` (needs a running preview; see the `kiosk-shots` skill)
 - `node scripts/audit.mjs` touch-target, text-size, contrast, QR and offline audit
 - Python 3.12 with PyMuPDF and Pillow is available for `scripts/assets/*.py`. Run Python that reads the PDF or photos with `-I`.
 

@@ -14,6 +14,7 @@ type Variant = { width: number; height: number };
 type Entry = {
   subject: string;
   caption: string | null;
+  credit?: string | null;
   focal: { x: number; y: number };
   status: 'placeholder' | 'draft' | 'approved';
   width?: number;
@@ -90,3 +91,19 @@ export function Media({ id, displayWidth = 960, decorative = false, className = 
 
 /** Whether a slot has a real image yet; lets a layout adapt to placeholders. */
 export const isFilled = (id: string) => entries[id]?.status !== 'placeholder' && !!entries[id]?.variants?.length;
+
+/** What a layout may know about a slot before drawing it: whether it is filled and how large the original is. */
+export function mediaMeta(id: string) {
+  const entry = entries[id];
+  if (!entry) throw new Error(`Media slot "${id}" is not declared in content/assets.curation.yaml`);
+  const filled = isFilled(id);
+  return {
+    filled,
+    width: filled ? entry.width : undefined,
+    height: filled ? entry.height : undefined,
+    subject: entry.subject,
+    caption: entry.caption,
+    credit: entry.credit ?? null,
+  };
+}
+export const hasMedia = (id: string) => id in entries;

@@ -129,7 +129,7 @@ Class recipes are in [`src/theme/recipes.ts`](../src/theme/recipes.ts) so a chap
 
 | Recipe | What it is | Rule |
 |---|---|---|
-| `buttonPrimary` | A brass plate with an inner keyline, 72 px tall | One per screen: the way forward |
+| `buttonPrimary` | A brass plate with an inner keyline, 72 px tall | One per screen: the way forward (in the story shell, the Next plate) |
 | `buttonSecondary` | Brass outline on maroon wood. `aria-pressed` shows it lit | Every other action |
 | `buttonIcon` | 68 px round outline | Close, zoom, enlarge. Always has an `aria-label` |
 | `card` | Photograph, a 2 px brass rule (`border-b-2 border-accent` on the media), then a title plate | The title sits *below* the picture, never on it |
@@ -266,11 +266,6 @@ Do not:
 |---|---|
 | Token contrast, both sets | `npx vitest run tests/theme.test.ts` (part of `npm test`) |
 | The theme on screen | `/?spike=theme`, `/?spike=theme&sheet=components`, add `&contrast=high` |
-| Screenshots of the specimen, the map and the legacy home | `node scripts/theme-shots.mjs` (needs `npm run preview -- --port 4174`) |
+| Screenshots of the specimen, the map and the first two screens | `node scripts/theme-shots.mjs` (needs `npm run preview -- --port 4174`) |
+| Every screen of the journey | `node scripts/shots.mjs http://localhost:4174/ shots` (add `CONTRAST=high` for the high-contrast set) |
 | Contrast, touch targets and type size in a real browser | `node scripts/audit.mjs http://localhost:4174/` |
-
-## Legacy aliases (temporary)
-
-The pages in `src/pages/*.jsx` still use the names of the previous light theme (`saffron`, `saffron-deep`, `saffron-ink`, `on-saffron`, `kumkum`, `gold`, `tulsi`, `indigo`, `font-serif`, `font-sans`, `--ease-temple`, the `pulli` and `photo-frame` utilities). `theme.css` keeps them as aliases of the new roles so those pages build and stay usable. Do not use them in new code. They are deleted with the legacy pages.
-
-Those pages were also laid out to the pixel for the previous, smaller type scale, so `src/App.jsx` wraps them in `legacy-scale`, which restores the old sizes (down to 18 px) for them alone. New screens never use it.

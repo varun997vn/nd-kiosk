@@ -106,13 +106,6 @@ await context.addInitScript(() =>
 
 const page = await context.newPage();
 
-const SCREENS = [
-  'Institutions',
-  'Activities',
-  'Global Presence',
-  'Connect & Support',
-];
-
 const problems = [];
 
 async function auditCurrent(label) {
@@ -162,9 +155,8 @@ async function auditCurrent(label) {
         for (let p = el; p; p = p.parentElement) {
           const pcs = getComputedStyle(p);
           layers.push({ color: pcs.backgroundColor, image: pcs.backgroundImage || 'none' });
-          // Legacy screens: a label plate under a photo-frame, or the nav bar,
-          // is not on the picture even though an ancestor carries one.
-          if (p.classList?.contains('photo-frame') || p.tagName === 'NAV') pastFrame = true;
+          // Text is on a picture only when an ancestor paints one behind it.
+          if (p.tagName === 'NAV') pastFrame = true;
           if (!pastFrame && pcs.backgroundImage.includes('url(')) onPhoto = true;
         }
         // New screens show pictures as <img> through <Media>, with the caption
@@ -220,62 +212,143 @@ async function auditCurrent(label) {
   }
 }
 
-// The theme specimen first: the new theme's own components, in both token
-// sets, before the legacy screens that are still on borrowed aliases.
-for (const [label, query] of [
+const query = (params = {}) => `${BASE}?${new URLSearchParams({ still: '1', ...params })}`;
+
+// The theme specimen: the theme's own components, in both token sets.
+for (const [label, q] of [
   ['specimen/tokens', '?spike=theme'],
   ['specimen/components', '?spike=theme&sheet=components'],
   ['specimen/tokens (high contrast)', '?spike=theme&contrast=high'],
   ['specimen/components (high contrast)', '?spike=theme&sheet=components&contrast=high'],
 ]) {
-  await page.goto(BASE + query, { waitUntil: 'networkidle' });
+  await page.goto(BASE + q, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
   await auditCurrent(label);
 }
-await page.evaluate(() => delete document.documentElement.dataset.contrast);
 
-await page.goto(BASE, { waitUntil: 'networkidle' });
-await page.locator('[aria-label="Touch to explore"]').click();
-await page.waitForTimeout(900);
+// The journey. The app has no URLs of its own, but `?beat=<id>` opens directly
+// on a beat and the app publishes its beat list, so the walk follows the
+// journey definition: the attract loop, every spine beat and branch page, one
+// of each overlay, and then all of it again in high contrast.
+await page.goto(query(), { waitUntil: 'networkidle' });
+await page.waitForFunction(() => window.__KIOSK__?.beats?.length > 0);
+const beats = await page.evaluate(() => window.__KIOSK__.beats);
+console.log(`\n--- journey: ${beats.length} beats (${beats.filter((b) => !b.branchOf).length} on the spine) ---`);
+let screens = 0;
 
-await auditCurrent('home');
-for (const screen of SCREENS) {
-  await page.locator(`button:has-text("${screen}")`).first().click();
-  await page.waitForTimeout(900);
-  await auditCurrent(screen);
-  await page.locator('button:has-text("Home")').first().click();
-  await page.waitForTimeout(700);
-}
+for (const contrastMode of [null, 'high']) {
+  const extra = contrastMode ? { contrast: contrastMode } : {};
+  const tag = contrastMode ? ' (high contrast)' : '';
+  const settle = async () => {
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(250);
+    screens += 1;
+  };
 
-// The QR codes must actually decode. A code that silently stops encoding looks
-// identical in a screenshot to one that works, which is how the previous build
-// shipped four decorative SVGs that scanned as nothing.
-console.log('\n--- QR codes ---');
-await page.locator('button:has-text("Connect & Support")').first().click();
-await page.waitForTimeout(1200);
+  await page.goto(query(extra), { waitUntil: 'networkidle' });
+  await settle();
+  await auditCurrent(`attract${tag}`);
 
-let decoded = 0;
-// qrcode.react renders the title as a child <title> element, not an attribute.
-for (const svg of await page.locator('svg:has(> title)').all()) {
-  const title = (await svg.locator('> title').textContent()) ?? '';
-  if (!title.includes('QR code')) continue;
-  const png = PNG.sync.read(await svg.screenshot());
-  const result = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
-  if (result) {
-    decoded++;
-    console.log(`  ${title} -> ${result.data}`);
-  } else {
-    problems.push(`QR: "${title}" did not decode`);
+  for (const beat of beats) {
+    await page.goto(query({ beat: beat.id, ...extra }), { waitUntil: 'networkidle' });
+    await page.waitForSelector(`[data-beat="${beat.id}"]`);
+    await settle();
+    const label = `${beat.id} ${beat.template}${tag}`;
+    await auditCurrent(label);
+
+    // Nothing may spill out of the stage: a beat that overflows is cut off on the panel.
+    const spill = await page.evaluate(() => {
+      const stage = document.querySelector('main');
+      if (!stage) return null;
+      const box = stage.getBoundingClientRect();
+      const foot = stage.querySelector('footer')?.getBoundingClientRect();
+      const out = [];
+      for (const el of stage.querySelectorAll('h1, h2, p, button, li, figure, section, aside')) {
+        if (el.closest('footer')) continue;
+        const scroller = el.closest('.overflow-y-auto, .overflow-x-auto');
+        if (scroller && scroller !== el) continue; // inside a well that scrolls by design
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) continue; // nothing drawn (a screen-reader heading)
+        const limit = foot ? foot.top : box.bottom;
+        if (r.bottom > limit + 2 || r.right > box.right + 2 || r.left < box.left - 2 || r.top < box.top - 2) {
+          const text = (el.innerText || el.getAttribute('aria-label') || '').slice(0, 30);
+          out.push(`${el.tagName.toLowerCase()} "${text}" (${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)})`);
+        }
+      }
+      return out.slice(0, 3);
+    });
+    for (const s of spill ?? []) problems.push(`${label}: outside the stage: ${s}`);
+
+    if (beat.id === '2.4') {
+      await page.getByRole('button', { name: 'Read the story' }).click();
+      await settle();
+      await auditCurrent(`${label} + detail sheet`);
+      await page.getByRole('button', { name: 'Close' }).last().click();
+      await page.getByRole('button', { name: 'Enlarge the photograph' }).first().click();
+      await settle();
+      await auditCurrent(`${label} + lightbox`);
+    }
+    if (beat.id === '1.3') {
+      await page.getByRole('button', { name: 'Where it is chanted' }).click();
+      await settle();
+      await auditCurrent(`${label} + rows sheet`);
+    }
+    if (beat.id === '4.3') {
+      await page.locator('main ol button').first().click();
+      await settle();
+      await auditCurrent(`${label} + patasala sheet`);
+    }
+    if (beat.id === '5.3') {
+      await page.locator('main ul button').first().click();
+      await settle();
+      await auditCurrent(`${label} + centre sheet`);
+    }
+    if (beat.id === '7.5') {
+      await page.locator('[data-qr]').first().click();
+      await settle();
+      await auditCurrent(`${label} + enlarged code`);
+    }
   }
 }
-if (decoded === 0) problems.push('QR: no QR codes found on the Connect screen');
+console.log(`audited ${screens} screens`);
+
+// The QR codes must actually decode, and to the address content holds. A code
+// that silently stops encoding looks identical in a screenshot to one that
+// works.
+console.log('\n--- QR codes ---');
+const decodeAll = async (where) => {
+  let count = 0;
+  for (const plate of await page.locator('[data-qr]').all()) {
+    const expected = await plate.getAttribute('data-qr');
+    const png = PNG.sync.read(await plate.screenshot());
+    const result = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
+    if (!result) problems.push(`QR (${where}): the code for ${expected} did not decode`);
+    else if (result.data !== expected) problems.push(`QR (${where}): decoded ${result.data}, expected ${expected}`);
+    else {
+      count += 1;
+      console.log(`  ${where}: ${result.data}`);
+    }
+  }
+  return count;
+};
+let decoded = 0;
+for (const id of ['7.2', '7.3', '7.4', '7.5']) {
+  await page.goto(query({ beat: id }), { waitUntil: 'networkidle' });
+  await page.waitForSelector(`[data-beat="${id}"]`);
+  await page.waitForTimeout(300);
+  decoded += await decodeAll(id);
+}
+await page.goto(query({ beat: '7.5', contrast: 'high' }), { waitUntil: 'networkidle' });
+await page.waitForSelector('[data-beat="7.5"]');
+await page.waitForTimeout(300);
+decoded += await decodeAll('7.5, high contrast');
+if (decoded < 7) problems.push(`QR: only ${decoded} codes decoded; the wall alone has seven`);
 
 // The contrast control must re-theme the page, and say so to assistive tech.
 console.log('\n--- contrast toggle ---');
-const contrastButton = page.locator('button[aria-label="High contrast mode"]');
-const before = await page.evaluate(
-  () => getComputedStyle(document.body).backgroundColor
-);
+await page.goto(query({ beat: '2.4' }), { waitUntil: 'networkidle' });
+const contrastButton = page.getByRole('button', { name: 'Contrast' });
+const before = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 await contrastButton.click();
 await page.waitForTimeout(400);
 const after = await page.evaluate(() => ({
@@ -285,27 +358,50 @@ const after = await page.evaluate(() => ({
 console.log(`  ${before} -> ${after.bg} (data-contrast="${after.attr}")`);
 if (after.bg === before) problems.push('contrast: toggling did not change the theme');
 if (after.attr !== 'high') problems.push('contrast: data-contrast was not set');
-if ((await contrastButton.getAttribute('aria-pressed')) !== 'true') {
-  problems.push('contrast: aria-pressed did not flip');
+if ((await contrastButton.getAttribute('aria-pressed')) !== 'true') problems.push('contrast: aria-pressed did not flip');
+
+// Navigation: the first touch opens 1.1; Next walks the whole spine and ends
+// on "Begin again"; the rail reaches any chapter in one touch; the map opens
+// above the frame, outside the scaled canvas.
+console.log('\n--- navigation ---');
+await page.goto(query(), { waitUntil: 'networkidle' });
+await page.getByRole('button', { name: 'Touch to explore' }).click();
+await page.waitForSelector('[data-beat="1.1"]');
+const spineIds = beats.filter((b) => !b.branchOf).map((b) => b.id);
+const walked = [];
+for (let i = 0; i < spineIds.length; i++) {
+  walked.push(await page.locator('[data-beat]').first().getAttribute('data-beat'));
+  await page.locator('main footer button').last().click();
+  await page.waitForTimeout(120);
 }
-await contrastButton.click();
-await page.waitForTimeout(300);
-await page.locator('button:has-text("Home")').first().click();
-await page.waitForTimeout(500);
+const walkedAll = walked.join() === spineIds.join();
+console.log(`  Next walked ${walked.length} of ${spineIds.length} spine beats in order: ${walkedAll}`);
+if (!walkedAll) problems.push(`navigation: Next did not walk the spine in order (got ${walked.join(' ')})`);
+if ((await page.locator('[data-beat]').first().getAttribute('data-beat')) !== spineIds[0]) {
+  problems.push('navigation: "Begin again" did not return to the first beat');
+}
+await page.locator('nav[aria-label] li button').nth(4).click();
+await page.waitForTimeout(200);
+const afterRail = await page.locator('[data-beat]').first().getAttribute('data-beat');
+console.log(`  the rail's fifth row leads to ${afterRail}`);
+if (afterRail !== '5.1') problems.push(`navigation: the rail's fifth row led to ${afterRail}, not 5.1`);
+await page.getByRole('button', { name: 'Map', exact: true }).click();
+await page.waitForSelector('[data-map-overlay]');
+const outsideCanvas = await page.evaluate(() => document.querySelector('[data-map-overlay]')?.parentElement === document.body);
+console.log(`  map overlay mounted on <body>, outside the scaled canvas: ${outsideCanvas}`);
+if (!outsideCanvas) problems.push('map: the overlay is not mounted outside the scaled canvas');
 
 // Offline: everything must still render from the bundle.
 //
 // Blocking only external hosts rather than using setOffline, since the app is
-// being served over localhost — cutting the whole network would just fail the
+// being served over localhost: cutting the whole network would just fail the
 // page load and prove nothing.
 console.log('\n--- offline check ---');
 const origin = new URL(BASE).origin;
 const blocked = [];
 await context.route('**/*', (route) => {
   const url = route.request().url();
-  if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) {
-    return route.continue();
-  }
+  if (url.startsWith(origin) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
   blocked.push(url);
   return route.abort();
 });
@@ -314,45 +410,33 @@ page.on('requestfailed', (r) => {
   if (!r.url().startsWith(origin)) return; // an intentionally blocked host
   offlineFailures.push(r.url());
 });
-await page.reload({ waitUntil: 'load' });
-await page.locator('[aria-label="Touch to explore"]').click();
-await page.waitForTimeout(800);
-await page.locator('button:has-text("Global Presence")').first().click();
-await page.waitForTimeout(1500);
+for (const id of ['1.1', '2.4', '3.2', '4.4', '5.1', '7.5']) {
+  await page.goto(query({ beat: id }), { waitUntil: 'load' });
+  await page.waitForSelector(`[data-beat="${id}"]`);
+  await page.waitForTimeout(500);
+}
+await page.getByRole('button', { name: 'Map', exact: true }).click();
+await page.waitForSelector('[data-map-overlay]');
+await page.waitForTimeout(2500);
 
 const offlineOk = await page.evaluate(() => {
-  const paths = document.querySelectorAll('svg path');
-  const serif = getComputedStyle(document.querySelector('h1')).fontFamily;
   // The first family of each theme font must really be loaded, not a fallback.
-  const first = (token) =>
-    getComputedStyle(document.documentElement).getPropertyValue(token).split(',')[0].trim().replace(/["']/g, '');
+  const first = (token) => getComputedStyle(document.documentElement).getPropertyValue(token).split(',')[0].trim().replace(/["']/g, '');
   const wanted = [first('--font-display'), first('--font-body')];
   const loaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''));
-  return { mapPaths: paths.length, serif, missingFonts: wanted.filter((f) => !loaded.includes(f)) };
+  const broken = [...document.images].filter((img) => img.complete && img.naturalWidth === 0).map((img) => img.currentSrc);
+  return { heading: getComputedStyle(document.querySelector('h1')).fontFamily, missingFonts: wanted.filter((f) => !loaded.includes(f)), broken };
 });
-console.log(`map paths drawn offline: ${offlineOk.mapPaths}`);
-console.log(`heading font offline:    ${offlineOk.serif}`);
-console.log(
-  `external hosts requested:  ${blocked.length ? blocked.join(', ') : 'none'}`
-);
-if (offlineFailures.length) {
-  offlineFailures.forEach((u) => problems.push(`offline: failed request ${u}`));
-}
-if (blocked.length) {
-  problems.push(
-    `offline: app reached for external hosts: ${[...new Set(blocked)].join(', ')}`
-  );
-}
-if (offlineOk.mapPaths < 50) {
-  problems.push('offline: world map did not draw');
-}
-for (const family of offlineOk.missingFonts) {
-  problems.push(`offline: ${family} did not load`);
-}
+console.log(`heading font offline:    ${offlineOk.heading}`);
+console.log(`external hosts requested:  ${blocked.length ? blocked.join(', ') : 'none'}`);
+offlineFailures.forEach((u) => problems.push(`offline: failed request ${u}`));
+offlineOk.broken.forEach((u) => problems.push(`offline: image did not load ${u}`));
+if (blocked.length) problems.push(`offline: app reached for external hosts: ${[...new Set(blocked)].join(', ')}`);
+for (const family of offlineOk.missingFonts) problems.push(`offline: ${family} did not load`);
 
 console.log('\n--- results ---');
 if (problems.length === 0) {
-  console.log('PASS — no issues found.');
+  console.log('PASS: no issues found.');
 } else {
   console.log(`${problems.length} issue(s):`);
   problems.forEach((p) => console.log('  ' + p));

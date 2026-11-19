@@ -152,7 +152,7 @@
     -webkit-user-drag: none;
   }
 
-  /* Scrollbars are hidden; EdgeFadeScroll supplies the affordance instead. */
+  /* Scrollbars are hidden; the story shell's Scroller draws a brass thumb instead. */
   ::-webkit-scrollbar {
     width: 0;
     height: 0;
@@ -169,33 +169,6 @@
 @utility touch-target {
   min-width: var(--touch-min);
   min-height: var(--touch-min);
-}
-
-/* TEMPORARY, legacy: the kolam dot lattice of the old theme. New screens use
-   <MantraWeave /> instead. Delete with src/pages/*.jsx. */
-@utility pulli {
-  background-image: var(--pulli-grid);
-  background-size: var(--pulli-size);
-}
-
-/* TEMPORARY, legacy: the old photograph frame. New screens use `shrine`. */
-@utility photo-frame {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--color-surface-sunk);
-  box-shadow: inset 0 0 0 1px var(--color-line-strong);
-}
-
-/* The halo on a selected map pin, shared by the legacy India and world maps. */
-@keyframes pin-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
 }
 
 /* Reduced motion. The duration tokens already collapse (theme.css); this

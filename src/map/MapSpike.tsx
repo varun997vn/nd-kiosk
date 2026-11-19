@@ -1,91 +1,58 @@
 /**
- * Roadmap task 4.1: a throwaway harness for proving the globe-to-flat map on
- * real kiosk hardware. Open the app with `?spike=map`.
+ * Harness for the map scene: open the app with `?spike=map`. It mounts the
+ * real MapScene full-window, as the story shell will, with a dummy exit.
  *
- * What to judge here: the smoothness of the fly-in as the globe unrolls, pinch
- * and drag on the touch panel, tap accuracy on pins and clusters, and the
- * frame rate read-out. Styling is provisional until a theme is chosen.
+ *   ?spike=map&focus=<centre id>   open on one centre
+ *   ?spike=map&nowebgl=1           the still fallback
+ *   ?spike=map&maptour=3000        start the idle tour after 3 s
+ *   ?spike=map&mappx=8.3           canvas pixel budget in megapixels
+ *   ?spike=map&testlayer=1         adds a second, harness-only layer so the
+ *                                  layer switch can be exercised. It reuses
+ *                                  stored centre coordinates (the centres
+ *                                  outside India); it is not content and the
+ *                                  kiosk never shows it.
+ *
+ * What to judge on the real panel: the fly-in as the globe unrolls, pinch
+ * and drag, tap accuracy on lamps and discs, and the frame rate.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
-import content from '../content/content.en.json';
-import { MapStage, type Camera, type CentrePoint, type MapStageHandle } from './MapStage.tsx';
-
-const VIEWS: Record<string, Camera> = {
-  Globe: { center: [62, 16], zoom: 2.45 },
-  India: { center: [80.5, 22.5], zoom: 4.25 },
-  'Tamil Nadu': { center: [78.6, 10.9], zoom: 6.5 },
-  Chennai: { center: [80.1, 12.95], zoom: 9.2 },
-  'North America': { center: [-98, 39], zoom: 3.3 },
-  'Australia and Pacific': { center: [150, -25], zoom: 3 },
-};
+import { useMemo, useState } from 'react';
+import { MapScene } from './MapScene.tsx';
+import { buildLayers, type MapLayer } from './model.ts';
 
 export default function MapSpike() {
-  const stage = useRef<MapStageHandle>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(VIEWS.Globe!.zoom);
-  const [fps, setFps] = useState(0);
+  const params = useMemo(() => new URLSearchParams(window.location.search), []);
+  const [exits, setExits] = useState(0);
 
-  const centres = useMemo<CentrePoint[]>(
-    () =>
-      content.centres.map((c) => ({
-        id: c.id,
-        name: c.name,
-        country: c.country,
-        coords: c.coords as [number, number],
-      })),
-    [],
-  );
-  const centre = content.centres.find((c) => c.id === selected);
-
-  useEffect(() => {
-    stage.current?.setIdleSpin(true);
-    let frames = 0;
-    let since = performance.now();
-    let raf = 0;
-    const loop = (now: number) => {
-      frames += 1;
-      if (now - since >= 1000) {
-        setFps(Math.round((frames * 1000) / (now - since)));
-        frames = 0;
-        since = now;
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+  const layers = useMemo<MapLayer[] | undefined>(() => {
+    if (!params.has('testlayer')) return undefined;
+    const real = buildLayers();
+    const base = real[0];
+    if (!base) return undefined;
+    const abroad = base.items.filter((i) => i.country !== base.home);
+    return [
+      ...real,
+      {
+        ...base,
+        id: 'harness-abroad',
+        label: 'Harness layer',
+        headline: 'Harness layer',
+        standfirst: 'A second layer for testing the switch. Not content.',
+        scopeStandfirst: {},
+        items: abroad,
+        home: null,
+        arcOrigin: null,
+        counters: [{ value: abroad.length, label: base.counters[0]?.label ?? '' }],
+      },
+    ];
+  }, [params]);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'var(--map-space)' }}>
-      <MapStage ref={stage} centres={centres} initial={VIEWS.Globe!} onSelect={setSelected} onCamera={setZoom} />
-
-      <div className="absolute left-8 top-8 flex flex-col gap-3">
-        {Object.entries(VIEWS).map(([label, camera]) => (
-          <button
-            key={label}
-            type="button"
-            onClick={() => {
-              stage.current?.flyTo(camera);
-              if (label === 'Globe') stage.current?.setIdleSpin(true);
-            }}
-            className="touch-target rounded-xl bg-surface-raised px-6 text-left text-body font-semibold text-ink shadow-2"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="absolute bottom-8 left-8 rounded-xl bg-surface-raised px-5 py-3 text-label text-ink shadow-2">
-        {fps} fps · zoom {zoom.toFixed(2)} · {centres.length} centres
-      </div>
-
-      {centre && (
-        <div className="absolute bottom-8 right-8 w-[520px] rounded-2xl bg-surface-raised p-8 shadow-3">
-          <p className="text-label uppercase text-saffron-ink">{centre.country}</p>
-          <h2 className="mt-1 font-serif text-headline text-ink">{centre.name}</h2>
-          {centre.address && <p className="mt-3 text-body text-ink-muted">{centre.address}</p>}
-        </div>
-      )}
-    </div>
+    <>
+      <MapScene onExit={() => setExits((n) => n + 1)} focusCentreId={params.get('focus') ?? undefined} layers={layers} />
+      {/* The dummy exit only counts, so the check script can see that the control works. */}
+      <output data-testid="spike-exits" hidden>
+        {exits}
+      </output>
+    </>
   );
 }

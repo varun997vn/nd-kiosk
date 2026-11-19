@@ -1,11 +1,16 @@
 /**
- * Screenshots every screen of the kiosk at its native 1920x1080.
+ * Screenshots every screen of the kiosk at its native 1920x1080: the attract
+ * loop, every spine beat, every branch page, and one of each overlay.
  *
- * The app uses MemoryRouter, so there are no URLs to visit — the script has to
- * walk the UI the way a visitor would. Auth is pre-seeded rather than typed on
- * the keypad, since the passcode is not the thing under test.
+ * The app has no URLs of its own, but `?beat=<id>` opens directly on a beat
+ * and the app publishes its beat list on `window.__KIOSK__.beats`, so the
+ * walk follows the journey definition instead of a hand-kept list. `?still=1`
+ * holds every sequence in its final state so a capture is never mid-animation.
+ * Auth is pre-seeded rather than typed on the keypad.
  *
  *   node scripts/shots.mjs [baseUrl] [outDir]
+ *   CONTRAST=high node scripts/shots.mjs ...     the high-contrast set
+ *   ONLY=2.4,gokulam node scripts/shots.mjs ...  just these beats
  */
 import { mkdirSync } from 'node:fs';
 import { launchBrowser } from './lib/browser.mjs';
@@ -13,75 +18,83 @@ import { launchBrowser } from './lib/browser.mjs';
 const BASE = process.argv[2] || 'http://localhost:5173/';
 const OUT = process.argv[3] || 'shots';
 const CONTRAST = process.env.CONTRAST === 'high';
+const ONLY = process.env.ONLY?.split(',').filter(Boolean);
 
 mkdirSync(OUT, { recursive: true });
 
 const browser = await launchBrowser();
-const context = await browser.newContext({
-  viewport: { width: 1920, height: 1080 },
-  deviceScaleFactor: 1,
-});
-
-await context.addInitScript(() => {
-  sessionStorage.setItem('nd-kiosk-auth', 'true');
-});
+const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+await context.addInitScript(() => sessionStorage.setItem('nd-kiosk-auth', 'true'));
 
 const page = await context.newPage();
 const failures = [];
+const errors = [];
 page.on('requestfailed', (r) => failures.push(r.url()));
+page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => {
-  if (m.type() === 'error') console.error('  console:', m.text());
+  if (m.type() === 'error') errors.push(m.text());
 });
 
-await page.goto(BASE, { waitUntil: 'networkidle' });
-
-if (CONTRAST) {
-  await page.evaluate(() => {
-    document.documentElement.dataset.contrast = 'high';
-  });
-}
-
+const query = (params) => {
+  const q = new URLSearchParams({ still: '1', ...(CONTRAST ? { contrast: 'high' } : {}), ...params });
+  return `${BASE}?${q}`;
+};
 const suffix = CONTRAST ? '-hc' : '';
-let step = 0;
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-|-$/g, '');
 
 async function shot(name) {
-  await page.waitForTimeout(900);
-  const file = `${OUT}/${String(++step).padStart(2, '0')}-${name}${suffix}.png`;
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(450);
+  const file = `${OUT}/${name}${suffix}.png`;
   await page.screenshot({ path: file });
   console.log(file);
 }
 
-async function tap(selector) {
-  await page.locator(selector).first().click();
-  await page.waitForTimeout(700);
-}
+// The attract loop, then the beat list the app itself publishes.
+await page.goto(query({}), { waitUntil: 'networkidle' });
+await page.waitForFunction(() => window.__KIOSK__?.beats?.length > 0);
+const beats = await page.evaluate(() => window.__KIOSK__.beats);
+if (!ONLY) await shot('00-attract');
 
-await shot('attract');
+let n = 0;
+for (const beat of beats) {
+  n += 1;
+  if (ONLY && !ONLY.includes(beat.id)) continue;
+  await page.goto(query({ beat: beat.id }), { waitUntil: 'networkidle' });
+  await page.waitForSelector(`[data-beat="${beat.id}"]`);
+  const name = `${String(n).padStart(2, '0')}-${beat.branchOf ? 'branch' : 'beat'}-${slug(beat.id)}-${beat.template.toLowerCase()}`;
+  await shot(name);
 
-// Attract screen: tapping anywhere enters the app.
-await page.locator('[aria-label="Touch to explore"]').click();
-await shot('home');
-
-const PILLARS = ['Institutions', 'Activities', 'Global Presence', 'Connect & Support'];
-const DETAILS = { Institutions: true, Activities: true };
-
-for (const pillar of PILLARS) {
-  await tap(`button:has-text("${pillar}")`);
-  await shot(pillar.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, ''));
-
-  if (DETAILS[pillar]) {
-    // First row of the directory / first tile of the mosaic.
-    const row = page.locator('main button, ul li button, [role="list"] button').first();
-    if (await row.count()) {
-      await row.click();
-      await shot(`${pillar.toLowerCase()}-detail`);
-      await tap('button:has-text("Back")');
-    }
+  // One of each overlay, where the journey first offers it.
+  if (!ONLY && beat.id === '2.4') {
+    await page.getByRole('button', { name: 'Read the story' }).click();
+    await shot(`${name}--detail-sheet`);
+    await page.getByRole('button', { name: 'Close' }).last().click();
+    await page.getByRole('button', { name: 'Enlarge the photograph' }).first().click();
+    await shot(`${name}--lightbox`);
   }
-
-  await tap('button:has-text("Home")');
+  if (!ONLY && beat.id === '4.3') {
+    await page.locator('ol button').first().click();
+    await shot(`${name}--patasala-sheet`);
+  }
+  if (!ONLY && beat.id === '5.3') {
+    await page.locator('main ul button').first().click();
+    await shot(`${name}--centre-sheet`);
+    await page.getByRole('button', { name: 'See on the map' }).click();
+    await page.waitForSelector('[data-map-overlay]');
+    await page.waitForTimeout(1500);
+    await shot(`${name}--map`);
+  }
+  if (!ONLY && beat.id === '7.5') {
+    await page.locator('[data-qr]').first().click();
+    await shot(`${name}--qr-enlarged`);
+  }
 }
 
+if (errors.length) {
+  console.error('\nPAGE ERRORS:');
+  [...new Set(errors)].forEach((e) => console.error('  ' + e));
+}
 if (failures.length) {
   console.error('\nFAILED REQUESTS:');
   failures.forEach((u) => console.error('  ' + u));
@@ -90,3 +103,4 @@ if (failures.length) {
 }
 
 await browser.close();
+process.exit(errors.length || failures.length ? 1 : 0);

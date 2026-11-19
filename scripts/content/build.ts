@@ -172,6 +172,12 @@ for (const locale of locales) {
   features.sort((a, b) => a.chapter.localeCompare(b.chapter) || a.order - b.order);
   chapters.sort((a, b) => a.order - b.order);
 
+  for (const c of chapters) {
+    unique(`${locale} chapter ${c.id} copy`, c.copy.map((k) => k.id));
+    for (const k of c.copy) {
+      if (k.needsReview) review.push(`needsReview  ${locale}/${c.id}.copy.${k.id} (editorial beat copy)`);
+    }
+  }
   for (const r of [...chapters, ...features]) {
     if (r.needsReview) review.push(`needsReview  ${locale}/${r.id} (source: ${r.source})`);
     for (const f of r.flags) review.push(`flag         ${locale}/${r.id}.${f.field}: ${f.note}`);
