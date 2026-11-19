@@ -8,79 +8,111 @@
 # `subject` says what the slot should show. `focal` is the point any crop must keep.
 
 - id: activities-divider-pillar
-  subject: Activities divider pillar
+  subject: Base of a carved wooden pillar on a stone footing, with a red tiled floor and a painted creeper border (the divider-page background)
+  source: pdf:p003-x109.jpg
+  focal: { x: 0.1, y: 0.6 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Same image as the p. 3 divider. Video still, 1261 px wide, so it is upscaled about 1.5 times if shown full-bleed.
 
 - id: activities-grid-children
-  subject: Activities grid children
+  subject: A man handing a notebook to a schoolboy across a table of supplies, other children waiting behind
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Placeholder, collage tile too small (p035-x248.jpg, 450x354) and no better photo in the catalogue. People unidentified.
 
 - id: activities-grid-elephant
-  subject: Activities grid elephant
+  subject: A temple elephant standing in its bathing tank with a mahout beside it
+  source: pdf:p035-x250.png
+  focal: { x: 0.5, y: 0.6 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 480x640, fine for a grid tile only. People unidentified.
 
 - id: activities-grid-goshala
-  subject: Activities grid goshala
+  subject: A man leading a white cow through a large roofed goshala
+  source: pdf:p035-x251.jpg
+  focal: { x: 0.35, y: 0.7 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 360x480, fine for a grid tile only. People unidentified.
 
 - id: activities-grid-kalasam
-  subject: Activities grid kalasam
+  subject: A garlanded man holding a kalasam among priests during a temple consecration
+  source: pdf:p035-x244.jpg
+  focal: { x: 0.62, y: 0.35 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 480x320, fine for a grid tile only. People unidentified by the book.
 
 - id: activities-grid-offerings
-  subject: Activities grid offerings
+  subject: A procession of men carrying baskets of offerings on their heads beside a stone temple wall, with musicians in front
+  source: pdf:p035-x249.jpg
+  focal: { x: 0.6, y: 0.4 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. The only large tile of the grid (1344x896). People unidentified.
 
 - id: activities-grid-sapling
-  subject: Activities grid sapling
+  subject: A potted sapling being handed over on a decorated stage
+  source: pdf:p035-x247.jpg
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 512x312, fine for a grid tile only. People unidentified.
 
 - id: activities-grid-school-visit
-  subject: Activities grid school visit
+  subject: Supplies being handed out to small children in a classroom, with a map of India on the wall
+  source: pdf:p035-x245.jpg
+  focal: { x: 0.6, y: 0.4 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 480x360, fine for a grid tile only. People unidentified.
 
 - id: activities-grid-serving-food
-  subject: Activities grid serving food
+  subject: Two men serving a meal on leaves to people seated on the floor of an unfinished room
+  source: pdf:p035-x252.jpg
+  focal: { x: 0.6, y: 0.55 }
+  status: draft
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Image is on p. 35. Collage tile, 576x345, fine for a grid tile only. People unidentified.
 
 - id: activities-grid-wheelchair
-  subject: Activities grid wheelchair
+  subject: An elderly man in a wheelchair being pushed along a village lane by three others
   page: 33
-  notes: Used by activities-overview.
+  notes: Used by activities-overview. Placeholder, collage tile too small (p035-x246.jpg, 310x318) and no better photo in the catalogue. People unidentified.
 
 - id: annadhaanam-elders-meal
-  subject: Annadhaanam elders meal
+  subject: Elderly women eating a meal at a long counter in a roofed veranda while others are served
+  source: pdf:p069-x401.jpg
+  caption: Anna Dhaanam
+  focal: { x: 0.3, y: 0.55 }
+  status: draft
   page: 68
-  notes: Used by annadhaanam.
+  notes: Used by annadhaanam. Image is on p. 69. 600x400, small. People unidentified.
 
 - id: annadhaanam-queue
-  subject: Annadhaanam queue
+  subject: People queueing with vessels at a food distribution point under a banner
   page: 68
-  notes: Used by annadhaanam.
+  notes: Used by annadhaanam. Placeholder, the picture is one tile (about 330 px) of a row of joined tiles on p. 69 and is not embedded separately. Needs the original photo.
 
 - id: annadhaanam-serving
-  subject: Annadhaanam serving
+  subject: Volunteers ladling food from large vessels in a long hall with a chequered floor (black and white photograph)
+  source: pdf:p068-x393.jpg
+  caption: Anna Dhaanam
+  focal: { x: 0.62, y: 0.42 }
+  status: draft
   page: 68
-  notes: Used by annadhaanam.
+  notes: Used by annadhaanam. 1280x720, upscaled 1.5 times if shown full-bleed. People unidentified.
 
 - id: annadhaanam-street-serving
-  subject: Annadhaanam street serving
+  subject: Men pouring from a pot and handing out food on a village street
   page: 68
-  notes: Used by annadhaanam.
+  notes: Used by annadhaanam. Placeholder, the picture is one tile (about 425 px) of the joined strip p069-x398.png (1274x320) and cannot be used without cropping. Needs the original photo.
 
 - id: annadhaanam-water-pandal
-  subject: Annadhaanam water pandal
+  subject: A roadside stall with a banner and vessels on a table, with volunteers and villagers around it
   page: 68
-  notes: Used by annadhaanam.
+  notes: Used by annadhaanam. Placeholder, the picture is one tile (about 425 px) of the joined strip p069-x398.png (1274x320) and cannot be used without cropping. Needs the original photo.
 
 - id: bhagavata-bhavanam-hall
   subject: The Bhagavata Bhavanam satsang hall, looking towards the durbar
@@ -92,461 +124,698 @@
   notes: Used by bhagavata-bhavanam.
 
 - id: bodhendral-oushadalayam-building
-  subject: Bodhendral oushadalayam building
+  subject: The Bhagavan Nama Bodhendral Oushadalayam building seen from the road, with a pandal beside it
+  source: pdf:p064-x371.jpg
+  caption: Bhagavan Nama Bodhendral Oushadalayam, Govindapuram
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 64. 876x657.
 
 - id: chaitanya-kuteeram-satsang
-  subject: Chaitanya kuteeram satsang
+  subject: A discourse in the Chaitanya Kuteeram hall, the speaker seated beside the garlanded deities with devotees in front
+  source: pdf:p019-x173.jpg
+  caption: Satsang at Chaitanya Kuteeram, Govindapuram
+  focal: { x: 0.6, y: 0.42 }
+  status: draft
   page: 19
-  notes: Used by chaitanya-kuteeram.
+  notes: Used by chaitanya-kuteeram. 896x598. The speaker is not named on the page, so the caption names no one.
 
 - id: clean-up-day-beach
-  subject: Clean up day beach
+  subject: Three volunteers with gloves and bags picking up litter on a beach
   page: 67
-  notes: Used by god-clean-up-day.
+  notes: Used by god-clean-up-day. Placeholder, circular collage tile too small (p067-x389.jpg, 373x373) and no better photo in the catalogue.
 
 - id: clean-up-day-rally
-  subject: Clean up day rally
+  subject: Volunteers walking down a street behind a GOD Clean Up Day banner
+  source: pdf:p067-x386.png
+  caption: GOD Clean Up Day
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 67
-  notes: Used by god-clean-up-day.
+  notes: Used by god-clean-up-day. 524x523 and cut to a circle in the book, so the corners build as white. Use it only in a round or small tile.
 
 - id: clean-up-day-street-sweepers
-  subject: Clean up day street sweepers
+  subject: Volunteers in masks sweeping a city street with long brooms
   page: 67
-  notes: Used by god-clean-up-day.
+  notes: Used by god-clean-up-day. Placeholder, circular collage tile too small (p067-x388.jpg, 338x337) and no better photo in the catalogue.
 
 - id: clean-up-day-sweeping
-  subject: Clean up day sweeping
+  subject: Women bending to sweep and gather litter on a roadside
   page: 67
-  notes: Used by god-clean-up-day.
+  notes: Used by god-clean-up-day. Placeholder, circular collage tile too small (p067-x387.jpg, 300x301) and no better photo in the catalogue.
 
 - id: education-prize-giving
-  subject: Education prize giving
+  subject: A schoolgirl receiving a trophy
+  source: pdf:p060-x354.jpg
+  focal: { x: 0.4, y: 0.4 }
+  status: draft
   page: 59
-  notes: Used by educational-support.
+  notes: Used by educational-support. Image is on p. 60. 1556x1037. The page names no one in the picture, so there is no caption naming anyone.
 
 - id: education-school-assembly
-  subject: Education school assembly
+  subject: A hall full of seated schoolchildren with a man seated on the floor in front of them
+  source: pdf:p060-x355.jpg
+  focal: { x: 0.35, y: 0.5 }
+  status: draft
   page: 59
-  notes: Used by educational-support.
+  notes: Used by educational-support. Image is on p. 60. 672x525, small. People unidentified.
 
 - id: education-sri-swamiji-with-children
-  subject: Education sri swamiji with children
+  subject: Small children in school uniform hugging a man seated in a classroom
+  source: pdf:p059-x350.jpg
+  focal: { x: 0.6, y: 0.2 }
+  status: draft
   page: 59
-  notes: Used by educational-support.
+  notes: Used by educational-support. 730x864. The page carries no caption. The slot name assumes Sri Swamiji; owner to confirm before any caption names him.
 
 - id: education-sri-swamiji-with-students
-  subject: Education sri swamiji with students
+  subject: A man in white talking with three school students outdoors by a gate
+  source: pdf:p059-x349.jpg
+  focal: { x: 0.4, y: 0.45 }
+  status: draft
   page: 59
-  notes: Used by educational-support.
+  notes: Used by educational-support. 1512x2016, portrait. The page carries no caption. The slot name assumes Sri Swamiji; owner to confirm before any caption names him.
 
 - id: god-emblem
-  subject: God emblem
+  subject: The Global Organisation for Divinity emblem
   page: 66
-  notes: Used by global-organisation-for-divinity.
+  notes: Used by global-organisation-for-divinity. Placeholder, a logo is better redrawn or supplied as clean artwork by the owner. It appears only as a small printed mark (p. 91), not as a usable embedded image.
 
 - id: gokulam-goshala-cows
-  subject: Gokulam goshala cows
+  subject: Cows in the roofed Gokulam goshala, a black and white cow in the foreground
+  source: pdf:p010-x135.jpg
+  caption: The goshala 'Gokulam', diagonally opposite the Nama Peetam
+  focal: { x: 0.6, y: 0.6 }
+  status: draft
   page: 10
-  notes: Used by gokulam.
+  notes: Used by gokulam. 1024x768.
 
 - id: gopa-kuteeram-class
-  subject: Gopa kuteeram class
+  subject: A teacher standing before children seated on the floor at a Gopa Kuteeram class
   page: 86
-  notes: Used by gopa-kuteeram.
+  notes: Used by gopa-kuteeram. Placeholder, p. 86 is a single flattened 1008 px image with the text baked in and this tile is about 280 px wide. Needs the original photo.
 
 - id: gopa-kuteeram-class-storytelling
-  subject: Gopa kuteeram class storytelling
+  subject: A teacher telling a story to children seated in a ring in a bright room
   page: 86
-  notes: Used by gopa-kuteeram.
+  notes: Used by gopa-kuteeram. Placeholder, p. 86 is a single flattened 1008 px image with the text baked in and this tile is about 250 px wide. Needs the original photo.
 
 - id: gopa-kuteeram-emblem
-  subject: Gopa kuteeram emblem
+  subject: The Gopa Kuteeram emblem, a thatched hut with the words 'Learn Krishna, Learn yourself'
   page: 86
-  notes: Used by gopa-kuteeram.
+  notes: Used by gopa-kuteeram. Placeholder, an emblem is better redrawn or supplied as clean artwork. It appears only as a 200 px tile inside the flattened p. 86 image.
 
 - id: goshala-herd
-  subject: Goshala herd
+  subject: A large herd of cows and calves in an open field at dusk, seen over the shoulder of a man in white
+  source: pdf:p056-x337.jpg
+  caption: Go Samrakshana, cow protection
+  focal: { x: 0.45, y: 0.6 }
+  status: draft
   page: 55
-  notes: Used by animal-welfare.
+  notes: Used by animal-welfare. Image is on p. 56. 1280x622, upscaled 1.5 times if shown full-bleed. The man in the foreground is seen from behind and is not identified by the page.
 
 - id: gurugram-gurukulam-building
-  subject: Gurugram gurukulam building
+  subject: The Sri Sandeepani Gurukulam building at Gurugram, hung with garlands
+  source: pdf:p046-x299.jpg
+  caption: Sri Sandeepani Gurukulam, Gurugram, Haryana
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 46. 855x574, overexposed sky.
 
 - id: hyderabad-vedashramam-group
-  subject: Hyderabad vedashramam group
+  subject: Vidyarthis and adhyapaks grouped in front of the Sri Premika Vedashramam building in Hyderabad
+  source: pdf:p045-x295.jpg
+  caption: Sri Premika Vedashramam, Hyderabad
+  focal: { x: 0.5, y: 0.7 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 45. 900x1200, portrait. The page heading prints 'Telengana' and the body 'Hyderabad, Andhra Pradesh'.
 
 - id: in-the-path-of-love-cover
-  subject: In the path of love cover
+  subject: The book's cover, the title 'In the Path of Love' beside the portrait of Sri Swamiji
   page: 1
-  notes: Used by the-meaning-of-the-path-of-love.
+  notes: Used by the-meaning-of-the-path-of-love. Placeholder, the cover is not one embedded image (vector title over a cut-out portrait). It needs a render of p. 1, which is not a source the builder accepts yet, or it can be recomposed in the app from sri-swamiji-cover-portrait.
 
 - id: isai-vizha-concert
-  subject: Isai vizha concert
+  subject: A vocalist in yellow seated on stage with mridangam and tambura accompanists
   page: 54
-  notes: Used by deiva-tamizh-isai-vizha.
+  notes: Used by deiva-tamizh-isai-vizha. Placeholder, tile too small (p054-x328.jpg, 399x367) and no better photo in the catalogue. Performers unidentified.
 
 - id: isai-vizha-vocalist-left
-  subject: Isai vizha vocalist left
+  subject: A vocalist in a purple striped kurta singing at a microphone
   page: 54
-  notes: Used by deiva-tamizh-isai-vizha.
+  notes: Used by deiva-tamizh-isai-vizha. Placeholder, tile too small (p054-x327.jpg, 415x452, tilted with white corners) and no better photo in the catalogue. Performer unidentified.
 
 - id: isai-vizha-vocalist-right
-  subject: Isai vizha vocalist right
+  subject: A vocalist in a white kurta gesturing at a microphone
   page: 54
-  notes: Used by deiva-tamizh-isai-vizha.
+  notes: Used by deiva-tamizh-isai-vizha. Placeholder, tile too small (p054-x329.jpg, 358x386, tilted with white corners) and no better photo in the catalogue. Performer unidentified.
 
 - id: jasmine-creeper
-  subject: Jasmine creeper
+  subject: A dense green creeper in bud, in sunlight
+  source: pdf:p057-x341.jpg
+  focal: { x: 0.3, y: 0.4 }
+  status: draft
   page: 55
-  notes: Used by flora-and-fauna.
+  notes: Used by flora-and-fauna. Image is on p. 57. 1728x972 video still. Provenance unknown, it may be stock footage; owner to confirm it may be reused.
 
 - id: jaya-hanuman-feet-worship
-  subject: Jaya hanuman feet worship
+  subject: A devotee bowing with folded hands at the feet of Kanyakumari Sri Jaya Hanuman, with offerings of fruit and brass pots
+  source: photos:g040
+  caption: Worship at the feet of Kanyakumari Sri Jaya Hanuman
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 15
-  notes: Used by kanyakumari-sri-jaya-hanuman.
+  notes: Used by kanyakumari-sri-jaya-hanuman. The picture printed on p. 16 (p016-x163.jpg, 1728 px); g040 is the same frame at 5760 px. The devotee is not named by the page or the filename.
 
 - id: jaya-hanuman-full-figure
-  subject: Jaya hanuman full figure
+  subject: The 24 feet tall Kanyakumari Sri Jaya Hanuman, garlanded, inside scaffolding
+  source: pdf:p015-x159.jpg
+  caption: Kanyakumari Sri Jaya Hanuman
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 15
-  notes: Used by kanyakumari-sri-jaya-hanuman.
+  notes: Used by kanyakumari-sri-jaya-hanuman. 600x800, portrait and small.
 
 - id: kalpatharu-day-sri-swamiji-among-devotees
-  subject: Kalpatharu day sri swamiji among devotees
+  subject: A garlanded figure walking a red carpet with arms raised through a night-time crowd of devotees with raised hands
+  source: pdf:p080-x437.jpg
+  caption: Kalpatharu Day Mahamantra Mass Prayers
+  focal: { x: 0.48, y: 0.4 }
+  status: draft
   page: 80
-  notes: Used by kalpatharu-day.
+  notes: Used by kalpatharu-day. 1280x854, upscaled 1.5 times if shown full-bleed. The page says the event takes place in the divine presence of Sri Swamiji but does not caption the picture; owner to confirm before the caption names him.
 
 - id: kalyanasrinivasa-perumal-deity
-  subject: Kalyanasrinivasa perumal deity
+  subject: Sri Kalyanasrinivasa Perumal in alankaram under a golden arch
+  source: pdf:p014-x153.jpg
+  caption: Sri Kalyanasrinivasa Perumal
+  focal: { x: 0.5, y: 0.35 }
+  status: draft
   page: 13
-  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+  notes: Used by sri-kalyanasrinivasa-perumal-temple. Image is on p. 14. 800x1200, portrait.
 
 - id: kalyanasrinivasa-perumal-temple-mandapam
-  subject: Kalyanasrinivasa perumal temple mandapam
+  subject: The painted mandapam and vimaanam of Sri Kalyanasrinivasa Perumal Temple
+  source: pdf:p013-x149.jpg
+  caption: Sri Kalyanasrinivasa Perumal Temple
+  focal: { x: 0.5, y: 0.35 }
+  status: draft
   page: 13
-  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+  notes: Used by sri-kalyanasrinivasa-perumal-temple. 1556x1037.
 
 - id: kalyanasrinivasa-perumal-utsava-moorthi
-  subject: Kalyanasrinivasa perumal utsava moorthi
+  subject: The utsava moorthi with consorts, garlanded in yellow flowers
+  source: pdf:p014-x154.jpg
+  caption: Utsava Moorthi, Sri Kalyana Srinivasa Perumal
+  focal: { x: 0.47, y: 0.4 }
+  status: draft
   page: 13
-  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+  notes: Used by sri-kalyanasrinivasa-perumal-temple. Image is on p. 14, shown there as a round inset. 1124x749.
 
 - id: keerthanavali-mandapam-facade-and-moorthis
-  subject: Keerthanavali mandapam facade and moorthis
+  subject: The facade of Keerthanavali Mandapam, Kanchipuram, with its Tamil name board
+  source: pdf:p022-x185.jpg
+  caption: Keerthanavali Mandapam, Kanchipuram
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 22
-  notes: Used by keerthanavali-mandapam.
+  notes: Used by keerthanavali-mandapam. The book stacks two pictures; this is the facade (613x954, portrait, small). The second, the moorthis of Sri Krishna and Sri Radha (p022-x186.jpg, 778x519), has no slot of its own.
 
 - id: krishnapremi-oushadalaya-building
-  subject: Krishnapremi oushadalaya building
+  subject: The Mahatma Sri Sri Krishnapremi Swamigal Oushadalaya building with its chequered front and ramp
+  source: pdf:p064-x372.jpg
+  caption: Mahatma Sri Sri Krishnapremi Swamigal Oushadalaya, Senganoor
+  focal: { x: 0.55, y: 0.45 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 64. 1024x768.
 
 - id: ladybird-on-leaf
-  subject: Ladybird on leaf
+  subject: A ladybird on a leaf (title background of the flora and fauna spread)
   page: 55
-  notes: Used by flora-and-fauna.
+  notes: Used by flora-and-fauna. Placeholder, p055-x333.jpg is a stock macro photograph and not the organisation's own picture. Use a generated or owner-supplied nature image instead.
 
 - id: madhurageetham-festival-stage
-  subject: Madhurageetham festival stage
+  subject: Children performing on stage at the Madhurageetham festival
   page: 85
-  notes: Used by madhurageetham-festival.
+  notes: Used by madhurageetham-festival. Placeholder, p. 85 is a single flattened 1008 px image with the text baked in and this tile is about 410 px wide. Needs the original photo.
 
 - id: madhuram-stores-interior
-  subject: Madhuram stores interior
+  subject: The entrance and shelves of Madhuram Stores, joined in the book with a view of its signboard
+  source: pdf:p088-x467.png
+  caption: Madhuram Stores, Jafferkhanpet, Chennai
+  focal: { x: 0.3, y: 0.5 }
+  status: draft
   page: 88
-  notes: Used by publication madhuram-stores.
+  notes: Used by publication madhuram-stores. 912x448. The book embeds the interior (left) and the signboard (right) as one joined image, so this slot shows both.
 
 - id: madhuram-stores-signboard
-  subject: Madhuram stores signboard
+  subject: The Madhuram signboard, 'One stop shop for all your religious needs'
   page: 88
-  notes: Used by publication madhuram-stores.
+  notes: Used by publication madhuram-stores. Placeholder, the signboard is the right-hand 300 px of the joined image used by madhuram-stores-interior and is not embedded separately.
 
 - id: madhuramurali-english-cover
-  subject: Madhuramurali english cover
+  subject: Cover of the English Madhuramurali, February 2018 issue
+  source: pdf:p087-x461.png
+  caption: Madhuramurali, the English edition
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 87
-  notes: Used by publication madhuramurali.
+  notes: Used by publication madhuramurali. 336x514, a thumbnail. Fine as a small cover, not as a large image.
 
 - id: madhuramurali-tamil-cover
-  subject: Madhuramurali tamil cover
+  subject: Cover of the Tamil Madhuramurali
+  source: pdf:p087-x462.png
+  caption: Madhuramurali, the Tamil edition
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 87
-  notes: Used by publication madhuramurali.
+  notes: Used by publication madhuramurali. 371x572, a thumbnail. Fine as a small cover, not as a large image.
 
 - id: madhurapuri-ashram-nama-peetam-view
-  subject: Madhurapuri ashram nama peetam view
+  subject: The lotus-topped Nama Peetam seen in soft focus over a painted statue in the foreground with a white flower on it
+  source: pdf:p007-x122.jpg
+  caption: Madhurapuri Ashram
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 5
-  notes: Used by madhurapuri-ashram.
+  notes: Used by madhurapuri-ashram. Image is on p. 7 (the chapter title page). 1770x1029 video still, soft by design.
 
 - id: madhuri-sakhi-premika-varadan-moorthis
-  subject: Madhuri sakhi premika varadan moorthis
+  subject: Marble moorthis of Madhuri Sakhi Sametha Sri Premika Varadan in a Namadwaar sanctum
+  source: pdf:p075-x421.jpg
+  caption: Madhuri Sakhi Sametha Sri Premika Varadan, the presiding deity of the Namadwaars
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 73
-  notes: Used by namadwaar.
+  notes: Used by namadwaar. Image is on p. 75. 1105x875. A man is seated at the feet of the moorthis; unidentified.
 
 - id: madhuvanam-kutir-sri-swamiji
-  subject: Madhuvanam kutir sri swamiji
+  subject: A garlanded man in white seated on the stone steps of the Madhuvanam veranda beside a basket of grapes
+  source: pdf:p011-x139.jpg
+  caption: Madhuvanam, Sri Swamiji's kutir
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 9
-  notes: Used by madhuvanam.
+  notes: Used by madhuvanam. Image is on p. 11. 897x1350, portrait. The caption names the place as the page does; the person is not captioned by the page.
 
 - id: mahamantra-pattern
-  subject: Mahamantra pattern
+  subject: The woven rows of the Mahamantra used as a background pattern
   page: 9
-  notes: Used by mahamantra-and-nama-kirtan.
+  notes: Used by mahamantra-and-nama-kirtan. Placeholder, this is a graphic to be built in code from the content text, not an image of the page.
 
 - id: mass-prayer-speakers
-  subject: Mass prayer speakers
+  subject: Three speakers addressing students at mass prayer sessions
   page: 86
-  notes: Used by mass-prayers.
+  notes: Used by mass-prayers. Placeholder, p. 86 is a single flattened 1008 px image with the text baked in and these are three overlapping tiles of about 150 px each. Needs the original photos. Speakers unidentified.
 
 - id: mass-prayer-student-gathering
-  subject: Mass prayer student gathering
+  subject: A large auditorium full of students seen from behind two speakers on stage
   page: 86
-  notes: Used by mass-prayers.
+  notes: Used by mass-prayers. Placeholder, p. 86 is a single flattened 1008 px image with the text baked in and this tile is about 425 px wide. Needs the original photo.
 
 - id: medical-camp-blood-pressure
-  subject: Medical camp blood pressure
+  subject: A blood pressure check across a table at a medical camp
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Placeholder, collage tile too small (p065-x379.png, 458x296) and no better photo in the catalogue.
 
 - id: medical-camp-consultation
-  subject: Medical camp consultation
+  subject: An elderly man seated in a chair being attended to at a medical camp
+  source: pdf:p065-x377.png
+  caption: A medical camp
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 65. Collage tile, 417x483, only just large enough for a small tile. People unidentified.
 
 - id: medical-camp-eye-screening
-  subject: Medical camp eye screening
+  subject: Screening booths with black curtains at a medical camp, people waiting
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Placeholder, collage tile too small (p065-x378.png, 413x309) and no better photo in the catalogue.
 
 - id: medical-camp-hall
-  subject: Medical camp hall
+  subject: A hall full of villagers seated at a medical camp, organisers at a table in the foreground
+  source: pdf:p065-x376.png
+  caption: A medical camp
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 65. 1081x497, soft. A banner in the background carries a doctor's name; it is not legible at display size.
 
 - id: model-villages-landscape
-  subject: Model villages landscape
+  subject: A village among green terraced fields (title background of the model villages spread)
   page: 70
-  notes: Used by model-villages.
+  notes: Used by model-villages. Placeholder, p070-x404.jpg is a stock photograph of a hill village, not one of the villages the book names. Use an owner-supplied photo of Senganoor or another named village.
 
 - id: motivational-workshop-classroom
-  subject: Motivational workshop classroom
+  subject: A trainer in orange in front of a projector screen with children raising their hands
   page: 84
-  notes: Used by motivational-workshops.
+  notes: Used by motivational-workshops. Placeholder, p. 84 is a single flattened 1008 px image with the text baked in and this tile is about 300 px wide. Needs the original photo.
 
 - id: motivational-workshop-veranda
-  subject: Motivational workshop veranda
+  subject: A man seated on a veranda talking to a group of children
   page: 84
-  notes: Used by motivational-workshops.
+  notes: Used by motivational-workshops. Placeholder, p. 84 is a single flattened 1008 px image with the text baked in and this tile is about 280 px wide. Needs the original photo.
 
 - id: nama-peetam
-  subject: Nama peetam
+  subject: The painted Nama Peetam with its red lotus top under coconut palms
+  source: pdf:p010-x134.jpg
+  caption: The Nama Peetam, consecrated above crores of Nama written by devotees, at the entrance to the Ashram
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 10
-  notes: Used by nama-peetam.
+  notes: Used by nama-peetam. 863x1288, portrait.
 
 - id: patasalas-gathering-hyderabad-2023
-  subject: Patasalas gathering hyderabad 2023
+  subject: A large group of adhyapaks and vidyarthis in white under trees, Hyderabad, 5 November 2023
+  source: pdf:p039-x269.png
+  caption: Sri Guruji with adhyapaks and vidyarthis from all our Vedapatashalas, Hyderabad, 5 Nov 2023
+  focal: { x: 0.5, y: 0.8 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. 1400x906, but the top half of the embedded image is the printed heading on white; the photograph is the bottom half only (about 1400x470). Show it in a wide, short slot cropped to the focal point, or ask the owner for the original.
 
 - id: premika-jagannatha-ratha-yatra-crowd
-  subject: Premika jagannatha ratha yatra crowd
+  subject: A dense crowd of devotees in a street during the Sri Premika Jagannatha Ratha Yatra, seen from above
+  source: pdf:p020-x177.jpg
+  caption: Sri Premika Jagannatha Ratha Yatra, attended by thousands of devotees every year
+  focal: { x: 0.5, y: 0.55 }
+  status: draft
   page: 19
-  notes: Used by chaitanya-kuteeram.
+  notes: Used by chaitanya-kuteeram. Image is on p. 20. 598x896, portrait and small.
 
 - id: premika-janmasthan-shrine
-  subject: Premika janmasthan shrine
+  subject: The garlanded moorthis of the Divine Couple in the shrine at Sri Premika Janmasthan
+  source: pdf:p025-x200.jpg
+  caption: Sri Premika Janmasthan, Senganoor
+  focal: { x: 0.45, y: 0.4 }
+  status: draft
   page: 25
-  notes: Used by sri-premika-janmasthan.
+  notes: Used by sri-premika-janmasthan. 896x598.
 
 - id: premika-varadan-clinic-building
-  subject: Premika varadan clinic building
+  subject: The Premika Varadan Clinic building lit at night, with its curved roof and benches in front
+  source: pdf:p063-x367.png
+  caption: Premika Varadan Clinic, Maharanyam Village
+  focal: { x: 0.5, y: 0.6 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 63. 622x467, small.
 
 - id: premika-varadan-clinic-plaque
-  subject: Premika varadan clinic plaque
+  subject: The inauguration plaque on the brick wall of the Sri Premika Varadan Clinic
+  source: pdf:p063-x366.png
+  caption: The plaque at Premika Varadan Clinic
+  focal: { x: 0.7, y: 0.5 }
+  status: draft
   page: 61
-  notes: Used by health-care.
+  notes: Used by health-care. Image is on p. 63. 616x462, small; the plaque text is not readable at this size.
 
 - id: premika-varadan-deities
-  subject: Premika varadan deities
+  subject: Madhuri Sakhi Sametha Sri Premika Varadan adorned with gold ornaments and flower garlands
+  source: pdf:p008-x127.jpg
+  caption: Madhuri Sakhi Sametha Sri Premika Varadan
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 5
-  notes: Used by madhurapuri-ashram.
+  notes: Used by madhurapuri-ashram. Image is on p. 8. 3370x2247, full-bleed quality.
 
 - id: premika-vidya-kendra-museum-alcove
-  subject: Premika vidya kendra museum alcove
+  subject: The central wooden alcove of the Premika Vidya Kendra museum with a seated figure between scroll panels
+  source: pdf:p023-x190.jpg
+  caption: The museum at Premika Vidya Kendra, Gurugram
+  focal: { x: 0.5, y: 0.55 }
+  status: draft
   page: 23
-  notes: Used by premika-vidya-kendra.
+  notes: Used by premika-vidya-kendra. 1037x692.
 
 - id: premika-vidya-kendra-museum-gallery
-  subject: Premika vidya kendra museum gallery
+  subject: The long gallery of the Premika Vidya Kendra museum, wall panels above a row of display cases
+  source: pdf:p023-x192.jpg
+  caption: The museum at Premika Vidya Kendra, Gurugram
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 23
-  notes: Used by premika-vidya-kendra.
+  notes: Used by premika-vidya-kendra. 1556x1037.
 
 - id: premika-vidya-kendra-museum-panels
-  subject: Premika vidya kendra museum panels
+  subject: Curved wooden wall of the Premika Vidya Kendra museum with illustrated scroll panels
+  source: pdf:p023-x191.jpg
+  caption: The museum at Premika Vidya Kendra, Gurugram
+  focal: { x: 0.45, y: 0.45 }
+  status: draft
   page: 23
-  notes: Used by premika-vidya-kendra.
+  notes: Used by premika-vidya-kendra. 1037x692.
 
 - id: premika-vidya-kendra-shrine
-  subject: Premika vidya kendra shrine
+  subject: The carved wooden mantap of the shrine at Premika Vidya Kendra
+  source: pdf:p024-x196.jpg
+  caption: The shrine at Premika Vidya Kendra, Gurugram
+  focal: { x: 0.5, y: 0.55 }
+  status: draft
   page: 23
-  notes: Used by premika-vidya-kendra.
+  notes: Used by premika-vidya-kendra. Image is on p. 24. 1556x1037.
 
 - id: puranava-audience-hands-raised
-  subject: Puranava audience hands raised
+  subject: Students in auditorium seats raising their hands during the Puranava quiz
   page: 85
-  notes: Used by puranava.
+  notes: Used by puranava. Placeholder, p. 85 is a single flattened 1008 px image with the text baked in and this tile is about 350 px wide. Needs the original photo.
 
 - id: puranava-auditorium
-  subject: Puranava auditorium
+  subject: An auditorium seen from the back rows with the Puranava quiz teams on stage
   page: 85
-  notes: Used by puranava.
+  notes: Used by puranava. Placeholder, p. 85 is a single flattened 1008 px image with the text baked in and this tile is about 480 px wide. Needs the original photo.
 
 - id: puranava-quiz-teams
-  subject: Puranava quiz teams
+  subject: Quiz teams seated at tables in front of a screen and Puranava banners
   page: 85
-  notes: Used by puranava.
+  notes: Used by puranava. Placeholder, p. 85 is a single flattened 1008 px image with the text baked in and this tile is about 320 px wide. Needs the original photo.
 
 - id: retreat-camp-group-at-pavilion
-  subject: Retreat camp group at pavilion
+  subject: A retreat camp group of children and adults seated in front of a white tiled-roof pavilion
   page: 84
-  notes: Used by retreat-camps.
+  notes: Used by retreat-camps. Placeholder, p. 84 is a single flattened 1008 px image with the text baked in and this tile is about 370 px wide. Needs the original photo.
 
 - id: retreat-camp-group-on-beach
-  subject: Retreat camp group on beach
+  subject: A retreat camp group of children and adults standing on a beach with palms behind
   page: 84
-  notes: Used by retreat-camps.
+  notes: Used by retreat-camps. Placeholder, p. 84 is a single flattened 1008 px image with the text baked in and this tile is about 400 px wide. Needs the original photo.
 
 - id: samskruti-children-drawing
-  subject: Samskruti children drawing
+  subject: A girl drawing with a red pencil at the Samskruti art and craft festival
   page: 83
-  notes: Used by samskruti.
+  notes: Used by samskruti. Placeholder, p. 83 is a single flattened 1008 px image with the text baked in and this tile is about 420 px wide and cut to a rounded shape. Needs the original photo.
 
 - id: sandeepani-gurukulam-library
-  subject: Sandeepani gurukulam library
+  subject: Bookshelves of the Vani Pustaka Kosham library with a reader standing between them
+  source: pdf:p040-x273.jpg
+  caption: Vani Pustaka Kosham, the library of Sri Sandeepani Gurukulam
+  focal: { x: 0.55, y: 0.55 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 40. 768x432, small.
 
 - id: sandeepani-gurukulam-students
-  subject: Sandeepani gurukulam students
+  subject: Vidyarthis seated in two facing rows down a polished hall, the durbar at the far end
+  source: pdf:p040-x272.jpg
+  caption: Vidyarthis of Sri Sandeepani Gurukulam, Madhurapuri
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 40. 768x432, small. The catalogue has larger pictures of students seated in rows in a hall (g021, g022, g254, g255) but they show an earlier interior and their filenames do not name the patasala, so they were not substituted.
 
 - id: seetha-rama-hall-interior
-  subject: Seetha rama hall interior
+  subject: The Seetha Rama Hall set out with chairs and sofas around a decorated mantap
+  source: pdf:p028-x214.jpg
+  caption: Seetha Rama Hall
+  focal: { x: 0.45, y: 0.4 }
+  status: draft
   page: 26
-  notes: Used by sri-sundara-anjaneya-swami-temple.
+  notes: Used by sri-sundara-anjaneya-swami-temple. Image is on p. 28. 768x578, small and heavily processed.
 
 - id: seetha-rama-hall-stage
-  subject: Seetha rama hall stage
+  subject: The stage of the Seetha Rama Hall with a floral backdrop under the hall's name
+  source: pdf:p028-x215.jpg
+  caption: The stage of Seetha Rama Hall
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 26
-  notes: Used by sri-sundara-anjaneya-swami-temple.
+  notes: Used by sri-sundara-anjaneya-swami-temple. Image is on p. 28. 512x384, small tile only.
 
 - id: shuddha-premika-vidya-kendra-shrine
-  subject: Shuddha premika vidya kendra shrine
+  subject: A man seated offering flowers before the moorthis of the Divine Couple at Senganoor
+  source: pdf:p044-x291.jpg
+  caption: Shuddha Premika Vidya Kendra, Senganoor
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 44. 538x717, portrait and small. The man is unidentified.
 
 - id: sri-niketan-proposed-complex-model
-  subject: Sri niketan proposed complex model
+  subject: A scale model of the proposed temple complex, labelled 'Srinikethan, Virundavan - U.P.'
+  source: pdf:p030-x224.jpg
+  caption: Model of the proposed temple complex at Vrindavan
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 29
-  notes: Used by sri-niketan.
+  notes: Used by sri-niketan. Image is on p. 30. 1024x534, photographed through glass with reflections.
 
 - id: sri-niketan-vrindavana-vihari-deities
-  subject: Sri niketan vrindavana vihari deities
+  subject: The moorthis of Prema Madhuri sametha Sri Vrindavana Vihari against a pink backdrop
+  source: pdf:p029-x219.jpg
+  caption: Prema Madhuri sametha Sri Vrindavana Vihari, Sri Niketan, Vrindavan
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 29
-  notes: Used by sri-niketan.
+  notes: Used by sri-niketan. 648x732, small.
 
 - id: sri-swamiji-cover-portrait
-  subject: Sri swamiji cover portrait
+  subject: Sri Swamiji seated, smiling to his left, in a coral shawl (the cover photograph, cut out)
+  source: pdf:p001-x102.png
+  caption: HH Maharanyam Sri Sri Muralidhara Swamiji
+  focal: { x: 0.5, y: 0.2 }
+  status: draft
   page: 1
-  notes: Used by sri-swamiji.
+  notes: Used by sri-swamiji. 1034x1548 cut-out with a transparent background, which the builder flattens to white (the cover sets it on black). The storyboard asks for a 16:9 crop; a portrait cut-out 1034 px wide is upscaled noticeably there. Identified by the cover, which prints his name beside the portrait.
 
 - id: sri-swamiji-discourse-night-gathering
-  subject: Sri swamiji discourse night gathering
+  subject: A speaker seen from behind with both arms raised before a vast floodlit night-time gathering
+  source: pdf:p081-x441.jpg
+  caption: A night-time gathering of devotees
+  focal: { x: 0.5, y: 0.4 }
+  status: draft
   page: 81
-  notes: Used by bhagavata-dharma.
+  notes: Used by bhagavata-dharma. 1280x854, upscaled 1.5 times if shown full-bleed. The speaker is seen from behind and is not captioned by the page; the slot name assumes Sri Swamiji.
 
 - id: sri-swamiji-pooja-jhoola
-  subject: Sri swamiji pooja jhoola
+  subject: Sri Swamiji holding a basket of lotus flowers beside flower-decked deities on a jhoola in a carved wooden mantap
+  source: photos:g058
+  caption: Sri Swamiji with flowers for the pooja
+  focal: { x: 0.45, y: 0.35 }
+  status: draft
   page: 5
-  notes: Used by madhurapuri-ashram.
+  notes: Used by madhurapuri-ashram. The picture printed on p. 5 (p005-x116.jpg, 2247 px); g058 is the same frame at 5616 px. Identified from the catalogue file 'swamiji.png' (g241), a cut-out of this same photograph. Keep both the face (left) and the deities (right) in any crop.
 
 - id: sri-swamiji-river-lotus
-  subject: Sri swamiji river lotus
+  subject: A man in white wading in a rocky river holding lotus flowers, wooded hills behind
+  source: pdf:p047-x303.jpg
+  focal: { x: 0.53, y: 0.45 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 47, which has no text. 1632x1224. The slot name assumes Sri Swamiji; the page does not say so and the place is not named. Owner to supply a caption.
 
 - id: sri-swamiji-seated-portrait
-  subject: Sri swamiji seated portrait
+  subject: Sri Swamiji seated cross-legged in meditation on a carpet of yellow leaves under trees
+  source: photos:g162
+  caption: Sri Swamiji at the Ashram
+  focal: { x: 0.52, y: 0.35 }
+  status: draft
   page: 1
-  notes: Used by sri-swamiji.
+  notes: Used by sri-swamiji. The storyboard asks for the seated cut-out printed on p. 91 (p091-x488.png), which is only 540x550. g162 ('ji at ashram DSC07547.JPG', 3264x2448) is a different, much larger photograph of the same subject, identified by its filename. Owner to approve the substitution; the book image is the fallback.
 
 - id: sri-swamiji-terrace-prayer
-  subject: Sri swamiji terrace prayer
+  subject: A man in white standing in prayer at the edge of a terrace at dawn under a wide sky
+  source: pdf:p073-x414.jpg
+  focal: { x: 0.08, y: 0.4 }
+  status: draft
   page: 73
-  notes: Used by namadwaar.
+  notes: Used by namadwaar. 1845x1512, close to full-bleed quality. The figure stands at the far left edge, so only crops anchored left keep him. p. 73 has no text; the slot name assumes Sri Swamiji. Owner to supply a caption.
 
 - id: srirangam-vedashramam-group
-  subject: Srirangam vedashramam group
+  subject: Vidyarthis and adhyapaks of Sri Premika Vedashramam, Srirangam, grouped on a tiled terrace
+  source: photos:g218
+  caption: Sri Premika Vedashramam, Srirangam
+  focal: { x: 0.5, y: 0.6 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. p. 42 prints this group photograph as a crop of a poster (p042-x282.jpg) that also lists names, so the poster was not used. g218 ('patasala3.jpg', 4319x2879) is the same photograph without the poster; matched by eye to the page, the filename does not name the place.
 
 - id: sundara-anjaneya-swami-deity
-  subject: Sundara anjaneya swami deity
+  subject: Sri Sundara Anjaneya Swami in alankaram under a silver umbrella and golden arch
+  source: pdf:p027-x210.jpg
+  caption: Sri Sundara Anjaneya Swami
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
   page: 26
-  notes: Used by sri-sundara-anjaneya-swami-temple.
+  notes: Used by sri-sundara-anjaneya-swami-temple. Image is on p. 27. 500x750, portrait and small. Catalogue photo g103 (1361x2048) appears to show the same sanctum but its filename does not say so; owner to confirm before it replaces this.
 
 - id: sundara-anjaneya-temple-vimaanam
-  subject: Sundara anjaneya temple vimaanam
+  subject: Sri Sundara Anjaneya Swami Temple with its Oriya style vimaanam and gold-plated kalasam
+  source: pdf:p026-x205.png
+  caption: Sri Sundara Anjaneya Swami Temple, Bengaluru
+  focal: { x: 0.6, y: 0.4 }
+  status: draft
   page: 26
-  notes: Used by sri-sundara-anjaneya-swami-temple.
+  notes: Used by sri-sundara-anjaneya-swami-temple. 1286x1055 cut-out with a transparent sky, which the builder flattens to white (the book sets it on a sunset sky, p026-x204.jpg). Upscaled 1.5 times if shown full-bleed.
 
 - id: temple-gopuram-silhouette
-  subject: Temple gopuram silhouette
+  subject: A temple gopuram in silhouette against a sunset sky (background of the temple renovation spread)
   page: 49
-  notes: Used by temple-renovation.
+  notes: Used by temple-renovation. Placeholder, p049-x310.jpg looks like a stock photograph of an unnamed temple (2400x1600). Use an owner-supplied photo of one of the renovated temples, or approve this one.
 
 - id: thirunangur-patasala-building
-  subject: Thirunangur patasala building
+  subject: The patasala building at Thirunangur with its painted frieze and blue gates
+  source: pdf:p041-x278.jpg
+  caption: Swami Sri Periyavachan Pillai Thirumaligai, Thirunangur
+  focal: { x: 0.6, y: 0.45 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 41. 1287x855.
 
 - id: thirunangur-patasala-group
-  subject: Thirunangur patasala group
+  subject: Students and adhyapaks of the Dravida Veda Agama Patasala, Thirunangur, in a group
+  source: pdf:p041-x277.jpg
+  caption: Smt. Jayanthi Janakiraman Ninaivu Dravida Veda Agama Patasala, Thirunangur
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Image is on p. 41. 728x366, small. People unidentified.
 
 - id: udyog-speakers
-  subject: Udyog speakers
+  subject: Six speakers at Udyog career guidance workshops, shown in round frames
   page: 83
-  notes: Used by udyog.
+  notes: Used by udyog. Placeholder, p. 83 is a single flattened 1008 px image with the text baked in and these are six round tiles of about 160 px each. Needs the original photos. Speakers unidentified.
 
 - id: utsav-procession
-  subject: Utsav procession
+  subject: A crowded utsav procession with ceremonial umbrellas, fans and woven standards
+  source: pdf:p082-x445.jpg
+  caption: Utsavs and Satsangs
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 81
-  notes: Used by utsavs-and-satsangs.
+  notes: Used by utsavs-and-satsangs. Image is on p. 82. 2074x1383, full-bleed quality. People unidentified.
 
 - id: vanararajasimhan-hanuman-deity
-  subject: Vanararajasimhan hanuman deity
+  subject: The garlanded Hanumanji of Sri Vanararajasimhan Namadwaar with a man in white standing beside the sanctum
+  source: pdf:p031-x230.jpg
+  caption: Hanumanji, the presiding deity of Sri Vanararajasimhan Namadwaar
+  focal: { x: 0.4, y: 0.3 }
+  status: draft
   page: 31
-  notes: Used by sri-vanararajasimhan-namadwaar.
+  notes: Used by sri-vanararajasimhan-namadwaar. 440x640, small inset only. The man beside the deity is not named by the page.
 
 - id: vanararajasimhan-namadwaar-entrance
-  subject: Vanararajasimhan namadwaar entrance
+  subject: The entrance and compound wall of Sri Vanararajasimhan Namadwaar with the Mahamantra painted on it
+  source: pdf:p031-x229.png
+  caption: Sri Vanararajasimhan Namadwaar, Olapalayam, Kangeyam
+  focal: { x: 0.45, y: 0.55 }
+  status: draft
   page: 31
-  notes: Used by sri-vanararajasimhan-namadwaar.
+  notes: Used by sri-vanararajasimhan-namadwaar. 1280x960 cut-out with a transparent sky, which the builder flattens to white (the book sets it on a cloud photograph, p031-x228.jpg). Upscaled 1.5 times if shown full-bleed.
 
 - id: vedaranyam-vedashramam-building
-  subject: Vedaranyam vedashramam building
+  subject: The Sri Premika Vedashramam building at Vedaranyam, with its orange roof and striped compound wall
   page: 39
-  notes: Used by veda-patasalas.
+  notes: Used by veda-patasalas. Placeholder, the book image is too small (p043-x287.png, 453x413). Catalogue photo g247 ('VEDARANYAM.jpg', 1674x1274) shows a different, yellow building with a Premika Vedashramam board, a printed border and a pole across the frame; owner to say whether it is the same patasala before it is used.
 
 - id: yogiramsuratkumar-miniature-mountain-shrine
-  subject: Yogiramsuratkumar miniature mountain shrine
+  subject: A garlanded figure of Sri YogiRamsuratkumar set in a grass-covered miniature Tiruvannamalai mountain
+  source: pdf:p021-x181.jpg
+  caption: Sri YogiRamsuratkumar in front of a miniature Tiruvannamalai mountain, YogiRamsuratkumar Nama Ashram, Govindapuram
+  focal: { x: 0.5, y: 0.5 }
+  status: draft
   page: 21
-  notes: Used by yogiramsuratkumar-nama-ashram.
+  notes: Used by yogiramsuratkumar-nama-ashram. 1280x768, overexposed roof; upscaled 1.5 times if shown full-bleed.

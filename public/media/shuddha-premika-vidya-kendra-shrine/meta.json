@@ -1,0 +1,17 @@
+{
+ "width": 538,
+ "height": 717,
+ "variants": [
+  {
+   "width": 480,
+   "height": 640
+  },
+  {
+   "width": 538,
+   "height": 717
+  }
+ ],
+ "blur": "data:image/webp;base64,UklGRgYBAABXRUJQVlA4IPoAAADQBQCdASoSABgAPtFcpk6oJSMiKAqpABoJbACdMoAlrgxkarVO5ou5zk/GBndR5uE1gWetQBAAAP1PbczSUwNkvCkH3Jgn4ep1JMwZS4v9c0Dhe96fqq50OoLVy6bZeU2Nn14cIrvPLzNB7oX2VWCz7bskST8JBzvN9UfAotY5sd6FLX8ZKSf3XszadQcEi1zQi1CimzSfL/LPJ3cjREo3sI2Zh203r+2lZqlIjaFqZqK3nxGor0G25gw9COOmi3kKh0GwrEhKPFB4H8IMTzdjd2HC3T4Qf/OGYVU+ZsYsrUBDLPTpjfiY4MVX7d3d4jr8l1CL67dmAAAA",
+ "dominant": "#a79359",
+ "sourceHash": "61efcddbed8538b4"
+}

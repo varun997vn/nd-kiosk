@@ -1,0 +1,25 @@
+{
+ "width": 3264,
+ "height": 2448,
+ "variants": [
+  {
+   "width": 480,
+   "height": 360
+  },
+  {
+   "width": 960,
+   "height": 720
+  },
+  {
+   "width": 1920,
+   "height": 1440
+  },
+  {
+   "width": 2880,
+   "height": 2160
+  }
+ ],
+ "blur": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAAAQBgCdASoYABIAPtFepk6oJSOiKAqpABoJYgCABK/5dzrDAwVW4mr306/qXtNMvJNkqvCSdoZtFgAA/unwK1+Kd9sP0kp29c7st4DYhtpVCtibZtedNqtO2UKKByVS29+wz4xIvlhLMboDKcyQQ9kvkprNJ9/Pc0Boee9F6OYvI5IV5u7yN8W/HEDUHzKRH7Ub0lomyEl/DhrAxgGEepwa87Rj0kcGfmwvI5X93Vb5vn9FC81XFgNIq4Ln1BlNCsh5yEEfWNRu82winVsQta3wGJvIWRwfAAA=",
+ "dominant": "#716638",
+ "sourceHash": "decf6308fab1303b"
+}

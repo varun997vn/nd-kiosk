@@ -1,0 +1,21 @@
+{
+ "width": 1280,
+ "height": 622,
+ "variants": [
+  {
+   "width": 480,
+   "height": 233
+  },
+  {
+   "width": 960,
+   "height": 466
+  },
+  {
+   "width": 1280,
+   "height": 622
+  }
+ ],
+ "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoYAAwAPtFapEwoJSOiMAgBABoJZACdACHwV4bynA0XRgpgGeAA/vOGef/LKZ0qbM4krPBumF3N78sbL50I+Z2+ItRXC7du2aLFR2PrutNXfPM/1eYOKLPv7wbCQMWZbKD/uW+ttaXaHKgpH9ajsyurwFDAVtPoRtM1IFGBVsWKs/ytQ28FMFh3m0C575KF/ZMQvwzBP0nj3OiGUyE7nMgAAAA=",
+ "dominant": "#9b978d",
+ "sourceHash": "32783d82a903bf02"
+}
