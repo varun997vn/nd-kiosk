@@ -25,3 +25,15 @@ dist-ssr
 
 # Playwright output from scripts/shots.mjs
 shots/
+
+# Source material: never committed. Curated, optimised derivatives are
+# produced by scripts/assets/ and committed under public/media/.
+*.pdf
+guruji_photos/
+data-src/
+.cache/
+
+# Local Claude Code settings and secrets
+.claude/settings.local.json
+.env
+.env.*

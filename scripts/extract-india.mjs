@@ -15,7 +15,7 @@ import { dirname, resolve } from 'node:path';
 import { feature } from 'topojson-client';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SOURCE = resolve(here, '../public/countries-50m.json');
+const SOURCE = resolve(here, './data/countries-50m.json');
 const OUTPUT = resolve(here, '../src/assets/india.geo.json');
 const INDIA_ISO_NUMERIC = '356';
 
