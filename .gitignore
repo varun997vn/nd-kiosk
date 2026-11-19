@@ -46,3 +46,6 @@ __pycache__/
 # Local photo copies used by moodboards
 docs/moodboards/**/samples/
 src/content/assets.manifest.json
+
+# Edge profile created by kiosk/start-kiosk.ps1
+kiosk/profile/
