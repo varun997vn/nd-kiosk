@@ -24,8 +24,8 @@ import {
   fill,
   formatDate,
   formatNumber,
-  hasFeature,
   homeCountry,
+  link as linkOf,
   patasalas,
   publication,
   renovations,
@@ -122,6 +122,8 @@ function chapterOne(): Beat[] {
     },
     place('1.2', c.id, 'sri-swamiji', {
       hero: 'sri-swamiji-seated-portrait',
+      // The opening sentence is said once, on the attract screen and the Opener; here the doors lead.
+      standfirst: false,
       facts: [],
       panels: [
         {
@@ -341,10 +343,8 @@ function chapterThree(): Beat[] {
   const branchProps: Record<string, Omit<PlaceProps, 'record' | 'panels'> & { panels?: PanelSpec[] }> = {
     'sri-kalyanasrinivasa-perumal-temple': {
       facts: factRows(temple.id, 'Perumal faces', 'Theertham'),
-      panels: [
-        { kind: 'dayDial', since: { event: 0, label: need(temple.events[0], 'temple.events[0]').title } },
-        { kind: 'garland' },
-      ],
+      // The consecration date has its own panel: it is not a timing.
+      panels: [{ kind: 'date', event: 0 }, { kind: 'dayDial' }, { kind: 'garland' }],
     },
     'yogiramsuratkumar-nama-ashram': {
       facts: factRows('yogiramsuratkumar-nama-ashram', 'Unique feature', 'Daily routine'),
@@ -418,6 +418,8 @@ function chapterThree(): Beat[] {
     },
     place('3.4', c.id, 'kanyakumari-sri-jaya-hanuman', {
       facts: [],
+      // The rule runs from the feet to the crown of the figure in `jaya-hanuman-full-figure`.
+      measure: { stat: 0, top: 0.155, bottom: 0.745 },
       panels: [{ kind: 'counters', stats: [0, 1, 2] }, { kind: 'dayDial' }, { kind: 'garland' }],
     }),
     place('3.5', c.id, 'chaitanya-kuteeram', {
@@ -529,8 +531,12 @@ function chapterFour(): Beat[] {
         count: { value: patasalas.length, label: t('label.patasalas') },
         cap: veda.events.at(-1) && {
           media: need(veda.media[0], 'veda-patasalas.media[0]'),
-          line: `${formatDate(veda.events.at(-1)!.date)} · ${veda.events.at(-1)!.title}`,
+          date: formatDate(veda.events.at(-1)!.date),
+          caption: veda.events.at(-1)!.title,
         },
+        cue: t('timeline.touchPatasala'),
+        noStudents: copy(c.id, 'patasala-no-students').standfirst,
+        noDate: copy(c.id, 'patasala-no-date').standfirst,
         detail: { kind: 'feature', id: veda.id },
       },
     },
@@ -553,10 +559,12 @@ function chapterFour(): Beat[] {
     },
     place('4.5', c.id, welfare.id, {
       facts: [],
-      panels: [{ kind: 'counters', stats: [0, 1, 2], note: welfare.body[1] }],
+      panels: [{ kind: 'counters', stats: [0, 1, 2], note: welfare.body[1], rest: true }],
       links: [featurePlate('gokulam'), featurePlate('flora-and-fauna')],
     }),
     place('4.6', c.id, health.id, {
+      // A daylight picture leads; the three clinic buildings are the cards beneath, so none is shown twice.
+      hero: 'medical-camp-hall',
       facts: [],
       panels: [{ kind: 'cards', items: centreCards }, { kind: 'timeline' }],
     }),
@@ -596,7 +604,7 @@ function chapterFour(): Beat[] {
     branch('deiva-tamizh-isai-vizha', { facts: [0, 1], panels: [{ kind: 'date', event: 0 }, { kind: 'chips', section: 0 }] }),
     branch('flora-and-fauna', { facts: [], panels: [{ kind: 'columns', sections: [0, 1, 2] }] }),
     branch('educational-support', { facts: [], panels: [{ kind: 'chips', section: 0 }] }),
-    branch('sanitation-and-water', { facts: [], panels: [{ kind: 'columns', sections: [0, 1, 2, 3] }], links: [featurePlate(cleanUp.id)] }),
+    branch('sanitation-and-water', { facts: [], panels: [{ kind: 'tiles', sections: [0, 1, 2, 3] }], links: [featurePlate(cleanUp.id)] }),
     branch('annadhaanam', {
       facts: [],
       panels: [{ kind: 'chips', section: 0 }, { kind: 'gallery' }],
@@ -608,9 +616,9 @@ function chapterFour(): Beat[] {
 /* ==========================================================================
    5 Namadwaars
    The four guided stops. The globe itself is the Map scene, mounted outside
-   the scaled canvas; each stop offers it and also stands without it (the
-   storyboard's "without WebGL" reading: counters, India, the largest state,
-   overseas).
+   the scaled canvas; each stop shows a still of the map at its own view (the
+   globe, India, the largest state, overseas) as one large button that opens
+   the scene there, and also stands without it: figures, states, centres.
    ========================================================================== */
 
 function chapterFive(): Beat[] {
@@ -634,12 +642,12 @@ function chapterFive(): Beat[] {
       id: '5.1',
       chapter: c.id,
       title: c.title,
-      template: 'Counters',
+      template: 'MapStop',
       props: {
+        view: 'globe',
         kicker: namadwaar.subtitle,
         headline: c.title,
         standfirst: c.standfirst,
-        hero: namadwaar.media[0],
         derived: [
           { value: centres.length, label: t('attract.centres') },
           { value: countries.length, label: t('attract.countries') },
@@ -650,16 +658,15 @@ function chapterFive(): Beat[] {
           target: toBeat(country.name === home ? '5.2' : '5.4'),
         })),
         detail: { kind: 'feature', id: namadwaar.id },
-        map: true,
       },
     },
     {
       id: '5.2',
       chapter: c.id,
       title: home,
-      template: 'Index',
+      template: 'MapStop',
       props: {
-        layout: 'columns',
+        view: 'india',
         headline: home,
         count: { value: countries[0]!.count, label: t('label.centres') },
         standfirst: namadwaar.standfirst,
@@ -677,37 +684,35 @@ function chapterFive(): Beat[] {
             target: state.name === topState.name ? toBeat('5.3') : undefined,
           };
         }),
-        map: true,
       },
     },
     {
       id: '5.3',
       chapter: c.id,
       title: topState.name,
-      template: 'Index',
+      template: 'MapStop',
       props: {
-        layout: 'list',
+        // The map has a view of its own for the state the book lists most centres in.
+        view: topState.name === 'Tamil Nadu' ? 'tamil-nadu' : 'india',
         headline: topState.name,
         count: { value: topState.count, label: t('label.centres') },
         standfirst: need(namadwaar.body[1], 'namadwaar.body[1]'),
         items: centres
           .filter((x) => x.country === home && x.state === topState.name)
           .map((x) => centreRow(x.id, x.name, undefined)),
-        map: true,
       },
     },
     {
       id: '5.4',
       chapter: c.id,
       title: around,
-      template: 'Index',
+      template: 'MapStop',
       props: {
-        layout: 'list',
+        view: 'overseas',
         headline: around,
         count: { value: centres.filter((x) => x.country !== home).length, label: t('label.centres') },
         standfirst: need(namadwaar.body[0], 'namadwaar.body[0]'),
         items: centres.filter((x) => x.country !== home).map((x) => centreRow(x.id, x.name, undefined, x.country)),
-        map: true,
       },
     },
   ];
@@ -721,22 +726,15 @@ function chapterSix(): Beat[] {
   const c = chapter(CH.path);
   const dharma = feature('bhagavata-dharma');
   const utsavs = feature('utsavs-and-satsangs');
-  const prayers = feature('mass-prayers');
+  // The programmes for students and children, Mass Prayers among them: one gallery beat, no pages of their own.
   const programmes = childrenOf(utsavs.id);
   const students = copy(c.id, 'for-students-and-children');
   // Where each strand of 6.2 leads: a beat where the journey has one, its own sentence otherwise.
   const strandTargets: (Target | undefined)[] = [undefined, toBeat('6.4'), undefined, toBeat('6.3')];
-
-  const branchProps: Record<string, Omit<PlaceProps, 'record' | 'panels'> & { panels?: PanelSpec[] }> = {
-    udyog: { facts: [0, 1] },
-    'motivational-workshops': { panels: [{ kind: 'chips', section: 0 }] },
-    'retreat-camps': { links: [featurePlate('gopa-kuteeram')] },
-    puranava: { panels: [{ kind: 'gallery' }] },
-    'gopa-kuteeram': {
-      panels: [{ kind: 'chips', section: 0 }],
-      links: [plate(chapter(CH.namadwaars).title, { to: 'chapter', id: CH.namadwaars })],
-    },
-  };
+  // The gallery opens on the programme the book says most about.
+  const weight = (f: (typeof programmes)[number]) =>
+    f.body.length + f.facts.length + f.stats.length + f.sections.reduce((n, x) => n + x.items.length, 0);
+  const richest = [...programmes].sort((x, y) => weight(y) - weight(x))[0];
 
   return [
     {
@@ -770,7 +768,7 @@ function chapterSix(): Beat[] {
         })),
       },
     },
-    place('6.3', c.id, 'kalpatharu-day', { facts: [1, 2], panels: [{ kind: 'plate', fact: 0 }] }),
+    place('6.3', c.id, 'kalpatharu-day', { facts: [], lead: 0, panels: [{ kind: 'plate', fact: 0 }, { kind: 'facts', facts: [1, 2] }] }),
     {
       id: '6.4',
       chapter: c.id,
@@ -787,30 +785,14 @@ function chapterSix(): Beat[] {
       id: '6.5',
       chapter: c.id,
       title: need(students.headline, 'copy for-students-and-children'),
-      template: 'Index',
+      template: 'Gallery',
       props: {
-        layout: 'grid',
         headline: students.headline!,
         standfirst: students.standfirst && fill(students.standfirst, { count: programmes.length }),
-        items: programmes.map((f) => ({ id: f.id, title: f.title, subtitle: f.subtitle, media: f.media[0], target: toFeature(f.id) })),
+        features: programmes.map((f) => f.id),
+        open: richest?.id,
       },
     },
-    {
-      id: '6.6',
-      chapter: c.id,
-      title: prayers.title,
-      template: 'Counters',
-      props: {
-        headline: prayers.title,
-        subtitle: prayers.subtitle,
-        standfirst: prayers.standfirst,
-        hero: prayers.media[0],
-        feature: prayers.id,
-        stats: [0],
-        detail: { kind: 'feature', id: prayers.id },
-      },
-    },
-    ...programmes.filter((f) => f.id !== prayers.id).map((f) => place(f.id, c.id, f.id, branchProps[f.id] ?? {}, '6.5')),
   ];
 }
 
@@ -830,7 +812,13 @@ function chapterSeven(): Beat[] {
     .map((v) => v.trim())
     .filter(Boolean);
   const doors: Target[] = [toBeat('7.2'), { to: 'qr', link: 'youtube' }, { to: 'map' }, toBeat('7.4')];
-  const tags = [...new Set(connect.trusts.flatMap((trust) => trust.tags))];
+  // Where each verb leads, in the destination's own existing title.
+  const trustsTitle = need(copy(c.id, 'registered-trusts').headline, 'copy registered-trusts');
+  const destinations = [journal.title, linkOf('youtube').label, chapter(CH.namadwaars).title, trustsTitle];
+  const mantra = need(
+    feature('mahamantra-and-nama-kirtan').sections.find((x) => x.items.length === 4),
+    'the four lines of the Mahamantra',
+  );
 
   return [
     {
@@ -842,48 +830,34 @@ function chapterSeven(): Beat[] {
         headline: c.title,
         standfirst: c.standfirst,
         hero: c.media[0],
-        doors: verbs.length === doors.length ? verbs.map((v, i) => plate(v, doors[i]!)) : undefined,
+        doors: verbs.length === doors.length ? verbs.map((v, i) => ({ ...plate(v, doors[i]!), note: destinations[i] })) : undefined,
       },
     },
     {
       id: '7.2',
       chapter: c.id,
       title: journal.title,
-      template: 'Place',
-      props: {
-        record: { type: 'publication', id: journal.id },
-        facts: [1],
-        panels: [
-          { kind: 'plate', fact: 0 },
-          { kind: 'qr', links: ['magazine-english', 'magazine-tamil'] },
-        ],
-      },
+      template: 'Publication',
+      // Each cover stands above the code that subscribes to it.
+      props: { id: journal.id, covers: journal.media, links: ['magazine-tamil', 'magazine-english'], facts: [1], plate: 0 },
     },
     {
       id: '7.3',
       chapter: c.id,
       title: stores.title,
-      template: 'Place',
-      props: { record: { type: 'publication', id: stores.id }, facts: [0, 1], panels: [{ kind: 'qr', links: ['store'] }] },
+      template: 'Publication',
+      props: { id: stores.id, links: ['store'], facts: [0], codeFact: 1 },
     },
     {
       id: '7.4',
       chapter: c.id,
-      title: need(copy(c.id, 'registered-trusts').headline, 'copy registered-trusts'),
-      template: 'Index',
+      title: trustsTitle,
+      template: 'Trusts',
       props: {
-        layout: 'grid',
-        headline: copy(c.id, 'registered-trusts').headline!,
+        headline: trustsTitle,
         standfirst: connect.trustsIntro,
-        count: { value: connect.trusts.length, label: t('label.trusts') },
-        items: connect.trusts.map((trust, index) => ({
-          id: `trust-${index}`,
-          title: trust.name,
-          tags: trust.tags,
-          target: { to: 'detail', ref: { kind: 'trust', index } },
-        })),
-        filters: tags.map((tag) => ({ tag, label: t(`tag.${tag}`) })),
         qr: 'website',
+        items: connect.trusts.map((trust) => ({ name: trust.name, tags: trust.tags })),
       },
     },
     {
@@ -893,9 +867,22 @@ function chapterSeven(): Beat[] {
       template: 'QRWall',
       props: {
         headline: copy(c.id, 'connect-with-us').headline!,
-        links: connect.links.map((l) => l.id),
-        media: hasFeature('global-organisation-for-divinity') ? feature('global-organisation-for-divinity').media[0] : undefined,
+        lead: 'website',
+        // Grouped under the opener's own verbs; the two "follow us" codes stand together.
+        groups: [
+          { label: need(verbs[0], 'the verb "read"'), links: ['magazine-english', 'magazine-tamil', 'store'] },
+          { label: need(verbs[1], 'the verb "listen"'), links: ['youtube'] },
+          { label: t('qr.follow'), links: ['facebook', 'instagram'] },
+        ],
       },
+    },
+    {
+      // The journey ends where it began at 1.3: the Name, and one way to carry on.
+      id: '7.6',
+      chapter: c.id,
+      title: mantra.heading,
+      template: 'Statement',
+      props: { headline: mantra.heading, lines: mantra.items, voice: 'mantra', qr: 'website' },
     },
   ];
 }
@@ -929,12 +916,14 @@ for (const [featureId, beatId] of [
   ['model-villages', '4.8'],
   ['bhagavata-dharma', '6.2'],
   ['utsavs-and-satsangs', '6.4'],
-  ['mass-prayers', '6.6'],
   ['madhurapuri-ashram', '2.3'],
   ['namadwaar', '5.1'],
 ] as const) {
   if (byId.has(beatId)) pageOfFeature.set(featureId, beatId);
 }
+
+// The programmes of the 6.5 gallery are told there; a jump to one selects its row (store: `focus`).
+if (byId.has('6.5')) for (const f of childrenOf('utsavs-and-satsangs')) pageOfFeature.set(f.id, '6.5');
 
 // On the ashram plan a place without a page is a card only: no "Step inside".
 for (const b of built) {
@@ -970,14 +959,21 @@ export type Step = {
   title: string;
 };
 
-/** Where Next and a swipe forward lead (storyboard 00, rules 3.1 and 3.3). */
-export function nextStep(from: Beat): Step {
+/**
+ * Where Next and a swipe forward lead (storyboard 00, rules 3.1 and 3.3).
+ * `cameFrom` is the beat of the return record: a branch page entered from a
+ * later beat of its chapter than its Index carries on from there after its
+ * last sibling, so a side door never sends the visitor backwards.
+ */
+export function nextStep(from: Beat, cameFrom?: string): Step {
   if (from.branchOf) {
     const siblings = branchesOf(from.branchOf);
     const next = siblings[siblings.findIndex((b) => b.id === from.id) + 1];
     if (next) return { beatId: next.id, kind: 'place', title: next.title };
-    // After the last sibling: the spine beat that follows the Index.
-    const after = spine[spine.findIndex((b) => b.id === from.branchOf) + 1];
+    // After the last sibling: the spine beat that follows the Index, or the one that follows where the visitor came from.
+    const origin = cameFrom ? byId.get(cameFrom) : undefined;
+    const anchor = origin && !origin.branchOf && origin.chapter === from.chapter ? origin.id : from.branchOf;
+    const after = spine[spine.findIndex((b) => b.id === anchor) + 1];
     if (after) return { beatId: after.id, kind: after.chapter === from.chapter ? 'beat' : 'chapter', title: after.title };
   } else {
     const next = spine[spine.findIndex((b) => b.id === from.id) + 1];

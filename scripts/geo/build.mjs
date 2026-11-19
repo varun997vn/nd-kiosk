@@ -25,7 +25,12 @@
  *   india-states.json      states and union territories: name, lgd
  *   tn-districts.json      Tamil Nadu districts: name
  *   country-borders.json   borders between countries (lines)
- *   india-outline.json     India's boundary and coast (line)
+ *   india-outline.json     India's boundary and coast (lines): the exact SOI geometry,
+ *                          filed as two features, part "mainland" and part "island"
+ *   india-glow.json        the mainland's outer ring only, heavily simplified: a soft
+ *                          line to draw a glow from. Never drawn as the boundary.
+ *   places.json            label points and frames computed from the layers above:
+ *                          India, each state, each Tamil Nadu district, each country
  *   state-borders.json     borders between states (lines)
  *   tn-district-borders.json
  *
@@ -187,6 +192,175 @@ await mapshaper.runCommands(
   ].join(' '),
 );
 
+/* --- Derived layers -------------------------------------------------------
+   Nothing below moves a vertex of the boundary. The outline is re-filed into
+   two features with its coordinates untouched; the glow line is a subset of
+   the mainland ring's own vertices; places.json holds points and boxes
+   computed from the shapes, for labels and camera frames. */
+
+const readGeo = (f) => JSON.parse(readFileSync(join(out, f), 'utf8'));
+const geometriesOf = (data) => (data.type === 'GeometryCollection' ? data.geometries : data.features.map((f) => f.geometry));
+const polygonsOf = (geometry) => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates);
+const round = (n, places = 4) => Math.round(n * 10 ** places) / 10 ** places;
+
+/** Planar area of a ring in square degrees, narrowed by latitude. */
+function ringArea(ring) {
+  let sum = 0;
+  let lat = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    sum += (ring[j][0] - ring[i][0]) * (ring[j][1] + ring[i][1]);
+    lat += ring[i][1];
+  }
+  return Math.abs(sum / 2) * Math.cos(((lat / ring.length) * Math.PI) / 180);
+}
+
+/** Polygons largest first, each with the shift that brings it within 180 degrees of the largest one. */
+function parts(geometry) {
+  const sorted = polygonsOf(geometry)
+    .map((rings) => ({ rings, area: ringArea(rings[0]), shift: 0 }))
+    .sort((a, b) => b.area - a.area);
+  const ref = sorted[0].rings[0][0][0];
+  for (const part of sorted) {
+    const lon = part.rings[0][0][0];
+    part.shift = lon - ref > 180 ? -360 : lon - ref < -180 ? 360 : 0;
+  }
+  return sorted;
+}
+
+function boxOf(partsList) {
+  let w = Infinity;
+  let s = Infinity;
+  let e = -Infinity;
+  let n = -Infinity;
+  for (const part of partsList) {
+    for (const [lon, lat] of part.rings[0]) {
+      w = Math.min(w, lon + part.shift);
+      e = Math.max(e, lon + part.shift);
+      s = Math.min(s, lat);
+      n = Math.max(n, lat);
+    }
+  }
+  return [round(w, 3), round(s, 3), round(e, 3), round(n, 3)];
+}
+
+/**
+ * A point well inside a polygon, for its name: on the parallel through the
+ * middle of its height, the middle of the widest stretch that is inside.
+ */
+function innerPoint(rings) {
+  const lats = rings[0].map((c) => c[1]);
+  const lat = (Math.min(...lats) + Math.max(...lats)) / 2 + 1e-7;
+  const crossings = [];
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > lat !== yj > lat) crossings.push(((xj - xi) * (lat - yi)) / (yj - yi) + xi);
+    }
+  }
+  crossings.sort((a, b) => a - b);
+  let best = [crossings[0], crossings[1]];
+  for (let i = 0; i + 1 < crossings.length; i += 2) {
+    if (crossings[i + 1] - crossings[i] > best[1] - best[0]) best = [crossings[i], crossings[i + 1]];
+  }
+  return [round((best[0] + best[1]) / 2, 3), round(lat, 3)];
+}
+
+/** Douglas-Peucker: keeps a subset of the line's own vertices, so no point is invented. */
+function simplify(points, tolerance) {
+  const keep = new Uint8Array(points.length);
+  keep[0] = keep[points.length - 1] = 1;
+  const stack = [[0, points.length - 1]];
+  while (stack.length) {
+    const [a, b] = stack.pop();
+    const [ax, ay] = points[a];
+    const [bx, by] = points[b];
+    const len = Math.hypot(bx - ax, by - ay) || 1e-12;
+    let worst = 0;
+    let at = -1;
+    for (let i = a + 1; i < b; i += 1) {
+      const d = Math.abs((by - ay) * points[i][0] - (bx - ax) * points[i][1] + bx * ay - by * ax) / len;
+      if (d > worst) {
+        worst = d;
+        at = i;
+      }
+    }
+    if (worst > tolerance && at > 0) {
+      keep[at] = 1;
+      stack.push([a, at], [at, b]);
+    }
+  }
+  return points.filter((_, i) => keep[i]);
+}
+
+const indiaParts = parts(geometriesOf(readGeo('india.json'))[0]);
+const mainland = indiaParts[0];
+
+// The outline, re-filed: which of its lines belong to the mainland and which to islands.
+{
+  const mainlandVertices = new Set(mainland.rings.flatMap((ring) => ring.map((c) => c.join(','))));
+  const lines = geometriesOf(readGeo('india-outline.json')).flatMap((g) =>
+    g.type === 'LineString' ? [g.coordinates] : g.coordinates,
+  );
+  const isMainland = (line) => line.every((c) => mainlandVertices.has(c.join(',')));
+  const feature = (part, coordinates) => ({
+    type: 'Feature',
+    properties: { part },
+    geometry: { type: 'MultiLineString', coordinates },
+  });
+  const main = lines.filter(isMainland);
+  const islands = lines.filter((line) => !isMainland(line));
+  if (!main.length || !islands.length) throw new Error('india-outline: could not tell the mainland from the islands');
+  writeFileSync(join(out, 'india-outline.json'), collection([feature('mainland', main), feature('island', islands)]));
+  console.log(`india-outline: ${main.length} mainland line(s), ${islands.length} island lines, coordinates untouched`);
+}
+
+// The glow line: the mainland's outer ring at a tolerance of 0.05 degrees. One closed line, no islands, no holes.
+{
+  const TOLERANCE = 0.05;
+  const ring = mainland.rings[0];
+  // In two halves, because a closed ring has no chord to measure from.
+  const half = Math.floor(ring.length / 2);
+  const glow = [...simplify(ring.slice(0, half + 1), TOLERANCE), ...simplify(ring.slice(half), TOLERANCE).slice(1)];
+  writeFileSync(
+    join(out, 'india-glow.json'),
+    collection([
+      {
+        type: 'Feature',
+        properties: { use: 'glow only, not the boundary' },
+        geometry: { type: 'LineString', coordinates: glow },
+      },
+    ]),
+  );
+  console.log(`india-glow: ${ring.length} -> ${glow.length} vertices`);
+}
+
+// Label points and frames.
+{
+  /** A part counts towards a country's frame when it is at least this share of its largest part. */
+  const MAJOR = 0.25;
+  const major = (list) => list.filter((p) => p.area >= list[0].area * MAJOR);
+  const places = {
+    // `box` is the mainland; `extent` takes in Lakshadweep and the Andaman and Nicobar Islands.
+    india: { box: boxOf([mainland]), extent: boxOf(indiaParts), point: innerPoint(mainland.rings) },
+    states: readGeo('india-states.json').features.map((f) => {
+      const list = parts(f.geometry);
+      return { name: f.properties.name, box: boxOf(major(list)), point: innerPoint(list[0].rings) };
+    }),
+    districts: readGeo('tn-districts.json').features.map((f) => {
+      const list = parts(f.geometry);
+      return { name: f.properties.name, point: innerPoint(list[0].rings) };
+    }),
+    countries: Object.fromEntries(
+      readGeo('world.json').features.map((f) => {
+        const list = parts(f.geometry);
+        return [f.properties.iso, { name: f.properties.name, box: boxOf(major(list)), point: innerPoint(list[0].rings) }];
+      }),
+    ),
+  };
+  writeFileSync(join(out, 'places.json'), JSON.stringify(places));
+}
+
 const sizes = readdirSync(out)
   .filter((f) => f.endsWith('.json'))
   .map((f) => [f, statSync(join(out, f)).size]);
@@ -208,6 +382,8 @@ Built by \`scripts/geo/build.mjs\`. Do not edit these files by hand.
 | India, states and union territories, Tamil Nadu districts | Survey of India, Online Maps Portal, as redistributed by github.com/ramSeraph/indian_admin_boundaries (and DataMeet) | Published by the redistributor as CC0 1.0 with a request to attribute DataMeet and the original government source. Survey of India's own terms should be read by the owner before public release. |
 
 India's external boundary, states and districts follow the Survey of India depiction. The Natural Earth India polygon is not used.
+
+Derived files (no further source): \`india-glow.json\` is a subset of the vertices of the mainland ring of \`india.json\`, used only to draw a soft glow and never as the boundary; \`india-outline.json\` carries the exact outline filed as two features (mainland, islands); \`places.json\` holds label points and frames computed from the shapes.
 
 Known limit: the district file dates from 2023 and has 37 districts for Tamil Nadu; Mayiladuthurai (formed in 2020) is not yet separate from Nagapattinam in it.
 `,

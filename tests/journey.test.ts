@@ -32,13 +32,14 @@ const mediaOf = (b: Beat): string[] => {
 };
 
 describe('the spine', () => {
-  it('has the storyboards\' beats per chapter: 5, 5, 5, 8, 4, 6, 5', () => {
-    expect(chapters.map((c) => spineOf(c.id).length)).toEqual([5, 5, 5, 8, 4, 6, 5]);
+  // Chapter 6's eight programmes are one gallery beat (6.5) and chapter 7 ends on a closing beat (UX review, 2026-11-19).
+  it('has the beats per chapter: 5, 5, 5, 8, 4, 5, 6', () => {
+    expect(chapters.map((c) => spineOf(c.id).length)).toEqual([5, 5, 5, 8, 4, 5, 6]);
     expect(spine).toHaveLength(38);
   });
 
-  it('opens every chapter with an Opener, except the map chapter, whose first stop is the counters of the globe', () => {
-    for (const c of chapters) expect(openerOf(c.id).template, c.id).toBe(c.id === 'namadwaars' ? 'Counters' : 'Opener');
+  it('opens every chapter with an Opener, except the map chapter, whose first stop is the globe', () => {
+    for (const c of chapters) expect(openerOf(c.id).template, c.id).toBe(c.id === 'namadwaars' ? 'MapStop' : 'Opener');
   });
 
   it('walks from 1.1 to the last beat with Next, then begins again', () => {
@@ -66,12 +67,12 @@ describe('the spine', () => {
 describe('branch pages', () => {
   const branches = beats.filter((b) => b.branchOf);
 
-  it('hang off an Index beat of their own chapter: 2, 8, 5 and 7 places', () => {
+  it('hang off an Index beat of their own chapter: 2, 8 and 5 places', () => {
     expect(branchesOf('2.3')).toHaveLength(2);
     expect(branchesOf('3.2')).toHaveLength(8);
     expect(branchesOf('4.2')).toHaveLength(5);
-    expect(branchesOf('6.5')).toHaveLength(7);
-    expect(branches).toHaveLength(22);
+    expect(branchesOf('6.5')).toHaveLength(0);
+    expect(branches).toHaveLength(15);
     for (const b of branches) {
       const index = beat(b.branchOf!);
       expect(index.template, b.id).toBe('Index');
@@ -80,7 +81,7 @@ describe('branch pages', () => {
   });
 
   it('return to the spine beat after their Index when the last sibling is passed', () => {
-    for (const indexId of ['2.3', '3.2', '4.2', '6.5']) {
+    for (const indexId of ['2.3', '3.2', '4.2']) {
       const last = branchesOf(indexId).at(-1)!;
       const after = spine[spine.findIndex((b) => b.id === indexId) + 1]!;
       expect(nextStep(last).beatId, indexId).toBe(after.id);
@@ -197,6 +198,6 @@ describe('derived counts', () => {
     const schools = beat('4.3');
     expect(schools.template === 'Timeline' && schools.props.count?.value).toBe(patasalas.length);
     const globe = beat('5.1');
-    expect(globe.template === 'Counters' && globe.props.derived?.map((d) => d.value)).toEqual([rows.length, new Set(rows.map((c) => c.country)).size]);
+    expect(globe.template === 'MapStop' && globe.props.derived?.map((d) => d.value)).toEqual([rows.length, new Set(rows.map((c) => c.country)).size]);
   });
 });

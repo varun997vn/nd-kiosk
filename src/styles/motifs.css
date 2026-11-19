@@ -133,6 +133,20 @@
   }
 }
 
+/* --- Cut-out photograph ----------------------------------------------------
+   A photograph with transparency is not matted: it stands in a lit niche, the
+   lightest surface with a pool of lamp light low behind the subject, so the
+   box reads as a place for the object and never as a picture that failed. */
+@utility niche-lit {
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 50% 70%,
+      color-mix(in srgb, var(--color-accent) calc(26% * var(--glow-opacity)), transparent),
+      transparent 78%
+    ),
+    var(--color-surface-tint);
+}
+
 /* --- Media placeholder ----------------------------------------------------
    An unlit niche: stone, a faint weave of diagonal lines, a dashed brass
    edge. Unmistakably "not yet", and still part of the room. */

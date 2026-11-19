@@ -49,10 +49,13 @@ function checkProvenance(
 const fact = z.strictObject({ label: text, value: text, page });
 const timing = z.strictObject({ label: text, hours: text, page });
 const festival = z.strictObject({ name: text, detail: text.optional(), page });
-const event = z.strictObject({ date: partialDate, title: text, page });
+/** `label` is a short form of `title` for a lamp on a timeline: a cut of the same printed words, never new ones. */
+const event = z.strictObject({ date: partialDate, title: text, label: text.optional(), page });
 const stat = z.strictObject({
   value: z.number(),
   label: text,
+  /** A short form of `label` for a counter on a page: a cut of the same printed words. */
+  short: text.optional(),
   approx: z.boolean().default(false),
   asOf: text.optional(),
   page,
@@ -261,6 +264,19 @@ export const mediaSlot = z
     credit: text.optional(),
     /** Point that must survive any crop, 0 to 1 from the top left. */
     focal: z.strictObject({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).default({ x: 0.5, y: 0.5 }),
+    /**
+     * Fractions of the built image to cut from each edge wherever it is shown:
+     * a title band printed into a slide, the empty margin of a cut-out. The
+     * derivative is not rebuilt; <Media> shows only the remaining box.
+     */
+    trim: z
+      .strictObject({
+        top: z.number().min(0).max(0.8).default(0),
+        right: z.number().min(0).max(0.8).default(0),
+        bottom: z.number().min(0).max(0.8).default(0),
+        left: z.number().min(0).max(0.8).default(0),
+      })
+      .optional(),
     status: z.enum(['placeholder', 'draft', 'approved']).default('placeholder'),
     approvedBy: text.optional(),
     notes: text.optional(),

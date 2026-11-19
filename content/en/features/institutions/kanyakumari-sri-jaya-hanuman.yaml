@@ -48,9 +48,11 @@ stats:
     page: 15
   - value: 24000
     label: slokas of Valmiki Ramayana, symbolized by Hanumanji's height
+    short: slokas of Valmiki Ramayana
     page: 15
   - value: 7
     label: consecutive weeks of darshan on a specific day of the week
+    short: consecutive weeks of darshan
     page: 15
 media:
   - jaya-hanuman-full-figure

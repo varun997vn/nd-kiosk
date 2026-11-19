@@ -73,6 +73,15 @@
     - id: other-works
       headline: Other works
       needsReview: true
+    # Beat 4.3: printed where a patasala's page gives no figure or no date. Statements about the book only.
+    - id: patasala-no-students
+      standfirst: The book gives no student figure for this patasala.
+      pages: [43]
+      needsReview: true
+    - id: patasala-no-date
+      standfirst: The book gives no founding date.
+      pages: [44]
+      needsReview: true
 
 - id: namadwaars
   order: 5

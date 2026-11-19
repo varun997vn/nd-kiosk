@@ -1,14 +1,17 @@
 /**
- * Overlay O1, the Detail sheet: rises from the foot of the stage to 80 % of
- * it and holds the rest of one record. Closes with its close plate, a touch
- * on the dimmed stage, or a downward drag on its header.
+ * Overlay O1, the Detail sheet: rises from the foot of the stage, as tall as
+ * its content needs (between 45 % and 80 % of the stage), and holds the rest
+ * of one record. Closes with the Close plate at its foot, the close button
+ * in its header, a touch on the dimmed stage, or a downward drag on its
+ * header: the sheet follows the finger and the release is heard wherever it
+ * happens, because the pointer is captured on the press.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChevronRight, MapPin, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { animate, motion, useMotionValue } from 'framer-motion';
 import { FlameMark, LampRule } from '../../components/motifs/index.ts';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
-import { buttonIcon, label as labelRecipe } from '../../theme/recipes.ts';
+import { buttonIcon, buttonSecondary, label as labelRecipe } from '../../theme/recipes.ts';
 import { formatDate, t } from '../content.ts';
 import { sheetModel } from '../detail.ts';
 import { motionTokens } from '../motion.ts';
@@ -31,7 +34,8 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
   const m = motionTokens();
   const model = sheetModel(detail);
   const close = () => dispatch({ type: 'closeOverlay' });
-  const drag = useRef<number | null>(null);
+  const drag = useRef<{ y: number; time: number; scale: number } | null>(null);
+  const pull = useMotionValue(0);
   const openAt = useRef<HTMLElement | null>(null);
   const filled = model.media.filter(isFilled);
   const aside = model.facts.length + model.timings.length + model.festivals.length + model.events.length + model.tags.length > 0 || !!model.note;
@@ -39,6 +43,34 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
   useEffect(() => {
     openAt.current?.scrollIntoView({ block: 'start' });
   }, []);
+
+  // The header is the handle. The canvas is scaled to the panel, so finger travel is divided by that scale.
+  const travel = (e: ReactPointerEvent<HTMLElement>) => (drag.current ? Math.max(0, (e.clientY - drag.current.y) / drag.current.scale) : 0);
+  const handle = {
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
+      if ((e.target as HTMLElement).closest('button')) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      const box = e.currentTarget.getBoundingClientRect();
+      drag.current = { y: e.clientY, time: e.timeStamp, scale: box.width / e.currentTarget.offsetWidth || 1 };
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
+      if (drag.current) pull.set(travel(e));
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLElement>) => {
+      if (!drag.current) return;
+      const dy = travel(e);
+      const fling = dy / Math.max(1, e.timeStamp - drag.current.time) > 0.6 && dy > 30;
+      drag.current = null;
+      if (dy > 80 || fling) close();
+      else animate(pull, 0, { duration: m.fast, ease: m.standard });
+    },
+    onPointerCancel: () => {
+      drag.current = null;
+      animate(pull, 0, { duration: m.fast, ease: m.standard });
+    },
+  };
+  // A list of rows carries its page chips on the rows themselves.
+  const pages = model.rows.length > 0 ? [] : model.pages;
 
   return (
     <div className="absolute inset-0 z-30" data-no-swipe>
@@ -55,20 +87,19 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
       <motion.section
         role="dialog"
         aria-label={model.title}
-        className="absolute inset-x-0 bottom-0 flex h-[80%] flex-col rounded-t-lg border border-line border-t-2 border-t-line-strong bg-surface-raised shadow-3"
+        className="absolute inset-x-0 bottom-0 flex max-h-[80%] min-h-[45%] flex-col"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 12 }}
         transition={{ duration: m.base, ease: m.emphasis }}
       >
-        <header
-          className="flex shrink-0 touch-none items-start justify-between gap-8 border-b border-line px-12 pt-7 pb-5"
-          onPointerDown={(e) => (drag.current = e.clientY)}
-          onPointerUp={(e) => {
-            if (drag.current !== null && e.clientY - drag.current > 80) close();
-            drag.current = null;
-          }}
-        >
+       <motion.div
+        style={{ y: pull }}
+        className="flex min-h-0 flex-1 flex-col rounded-t-lg border border-line border-t-2 border-t-line-strong bg-surface-raised shadow-3"
+       >
+        <header className="relative flex shrink-0 touch-none items-start justify-between gap-8 border-b border-line px-12 pt-8 pb-5" {...handle}>
+          {/* the grab handle: the header can be drawn down to close */}
+          <span aria-hidden="true" className="absolute top-2.5 left-1/2 h-1.5 w-16 -translate-x-1/2 rounded-full bg-accent" />
           <div className="min-w-0">
             {model.kicker && <Kicker className="mb-1">{model.kicker}</Kicker>}
             <h2 className="text-headline text-ink">{model.title}</h2>
@@ -86,7 +117,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
           </div>
         </header>
 
-        <Scroller className="flex-1">
+        <Scroller fit className="min-h-0 flex-1">
           <div className="flex gap-14 px-12 pt-7 pb-10">
             <div className="flex min-w-0 flex-1 flex-col gap-6">
               {model.paragraphs.length > 0 && (
@@ -159,12 +190,6 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                   ))}
                 </div>
               )}
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {model.pages.map((page) => (
-                  <PageChip key={page} page={page} />
-                ))}
-              </div>
             </div>
 
             {aside && (
@@ -213,6 +238,19 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
             )}
           </div>
         </Scroller>
+        {/* the way back where every other way back is: the foot, on the left */}
+        <footer className="flex shrink-0 items-center justify-between gap-6 border-t border-line px-12 py-3">
+          <button type="button" className={buttonSecondary} onClick={close}>
+            <X size={24} aria-hidden="true" />
+            {t('action.close')}
+          </button>
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            {pages.map((page) => (
+              <PageChip key={page} page={page} />
+            ))}
+          </div>
+        </footer>
+       </motion.div>
       </motion.section>
     </div>
   );

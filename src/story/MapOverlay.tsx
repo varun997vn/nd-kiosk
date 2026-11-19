@@ -6,6 +6,10 @@
  * soft. The story beneath stays mounted and untouched, so leaving the map
  * returns the visitor to exactly where they were: the same beat, the same
  * open sheet, the same scroll position.
+ *
+ * The request that opened it (`state.map`) says where it opens (a centre, or
+ * the view of one of chapter 5's stops) and what its way back is called. The
+ * map covers the top bar, so Home and Contrast are handed to it as well.
  */
 import { Suspense } from 'react';
 import { createPortal } from 'react-dom';
@@ -19,7 +23,14 @@ export function MapOverlay() {
   return createPortal(
     <div className="lamp-raise fixed inset-0 z-50 bg-[var(--map-ocean)]" data-map-overlay>
       <Suspense fallback={<p className="grid h-full place-items-center text-body-lg text-ink-muted">{t('map.loading')}</p>}>
-        <MapScene onExit={() => dispatch({ type: 'closeMap' })} focusCentreId={state.map.centreId} />
+        <MapScene
+          onExit={() => dispatch({ type: 'closeMap' })}
+          focusCentreId={state.map.centreId}
+          initialView={state.map.view}
+          returnLabel={state.map.returnLabel ?? t('map.backToJourney')}
+          onHome={() => dispatch({ type: 'home' })}
+          onToggleContrast={() => dispatch({ type: 'toggleContrast' })}
+        />
       </Suspense>
     </div>,
     document.body,

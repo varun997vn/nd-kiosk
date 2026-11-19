@@ -9,4 +9,6 @@ Built by `scripts/geo/build.mjs`. Do not edit these files by hand.
 
 India's external boundary, states and districts follow the Survey of India depiction. The Natural Earth India polygon is not used.
 
+Derived files (no further source): `india-glow.json` is a subset of the vertices of the mainland ring of `india.json`, used only to draw a soft glow and never as the boundary; `india-outline.json` carries the exact outline filed as two features (mainland, islands); `places.json` holds label points and frames computed from the shapes.
+
 Known limit: the district file dates from 2023 and has 37 districts for Tamil Nadu; Mayiladuthurai (formed in 2020) is not yet separate from Nagapattinam in it.

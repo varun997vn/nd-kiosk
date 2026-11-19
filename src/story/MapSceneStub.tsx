@@ -9,9 +9,9 @@ import { StandingLamp } from '../components/motifs/index.ts';
 import { buttonSecondary, label as labelRecipe } from '../theme/recipes.ts';
 import { centres, chapter, t } from './content.ts';
 
-export type MapSceneProps = { onExit(): void; focusCentreId?: string };
+import type { MapSceneProps } from './mapScene.ts';
 
-export function MapScene({ onExit, focusCentreId }: MapSceneProps) {
+export function MapScene({ onExit, focusCentreId, returnLabel }: MapSceneProps) {
   const focus = centres.find((c) => c.id === focusCentreId);
   return (
     <div className="sanctum flex h-full w-full flex-col items-center justify-center gap-6 text-center [--lamp-x:50%] [--lamp-y:40%]">
@@ -21,7 +21,7 @@ export function MapScene({ onExit, focusCentreId }: MapSceneProps) {
       <p className="text-body-lg text-ink-muted">{t('map.unavailable')}</p>
       <button type="button" className={buttonSecondary} onClick={onExit}>
         <ArrowLeft size={24} aria-hidden="true" />
-        {t('map.backToJourney')}
+        {returnLabel ?? t('map.backToJourney')}
       </button>
     </div>
   );

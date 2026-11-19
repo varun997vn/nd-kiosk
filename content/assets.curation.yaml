@@ -294,7 +294,7 @@
   subject: The 24 feet tall Kanyakumari Sri Jaya Hanuman, garlanded, inside scaffolding
   source: pdf:p015-x159.jpg
   caption: Kanyakumari Sri Jaya Hanuman
-  focal: { x: 0.5, y: 0.4 }
+  focal: { x: 0.5, y: 0.2 }
   status: draft
   page: 15
   notes: Used by kanyakumari-sri-jaya-hanuman. 600x800, portrait and small.
@@ -417,7 +417,7 @@
   subject: A garlanded man in white seated on the stone steps of the Madhuvanam veranda beside a basket of grapes
   source: pdf:p011-x139.jpg
   caption: Madhuvanam, Sri Swamiji's kutir
-  focal: { x: 0.5, y: 0.4 }
+  focal: { x: 0.5, y: 0.3 }
   status: draft
   page: 9
   notes: Used by madhuvanam. Image is on p. 11. 897x1350, portrait. The caption names the place as the page does; the person is not captioned by the page.

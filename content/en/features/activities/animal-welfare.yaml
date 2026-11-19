@@ -26,12 +26,15 @@ sections:
 stats:
   - value: 3
     label: Goshalas in rural parts of Tamil Nadu
+    short: Goshalas
     page: 56
   - value: 82
     label: cows and calves at Sri Gokulam Goshala, Madhurapuri Ashram
+    short: cows and calves
     page: 56
   - value: 57
     label: cows and calves at Mahatma Sri Sri Krishnapremi Swamigal Pasumadam, Senganoor
+    short: cows and calves
     page: 56
 media:
   - goshala-herd

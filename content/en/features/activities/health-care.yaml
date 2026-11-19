@@ -40,15 +40,19 @@ facts:
 events:
   - date: "1996"
     title: Medical camps, Eye screening camps, awareness lectures, blood donation camps, vaccination programs regularly conducted since this year
+    label: Medical camps regularly conducted
     page: 62
   - date: 2013-04-20
     title: Sri Bhagavan Nama Bodhendral Oushadalaya, Govindapuram functional
+    label: Sri Bhagavan Nama Bodhendral Oushadalaya, Govindapuram
     page: 62
   - date: 2018-11-23
     title: Sri Premika Varadan Clinic blessed and inaugurated by His Holiness Sri Sri Muralidhara Swamiji
+    label: Sri Premika Varadan Clinic blessed and inaugurated
     page: 63
   - date: 2022-06
     title: Sri Premika Varadan Oushadalaya run by SRM Medical Institute since this month
+    label: Sri Premika Varadan Oushadalaya run by SRM Medical Institute
     page: 62
 media:
   - premika-varadan-clinic-building

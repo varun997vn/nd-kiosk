@@ -13,11 +13,25 @@ import { BeatHeader, ChipButton, Hero, LinkPlates, PageChip, Plate } from '../ui
 import { MantraWeave, StandingLamp } from '../../components/motifs/index.ts';
 import type { CountersProps } from '../types.ts';
 
-/** The figures of a feature's stats, worded as its own prose words them. */
-export function figuresOf(featureId: string, stats?: number[]): Figure[] {
+/** A figure on a page: its label may be the stat's short form, with the rest of the printed label kept apart. */
+export type PageFigure = Figure & { rest?: string };
+
+/**
+ * The figures of a feature's stats, worded as its own prose words them.
+ * With `short`, a stat that has a short label (a cut of the same printed
+ * words) shows that, and what the cut left off is returned as `rest`.
+ */
+export function figuresOf(featureId: string, stats?: number[], short = false): PageFigure[] {
   const record = feature(featureId);
   const prose = proseOf(record);
-  return (stats ?? record.stats.map((_, i) => i)).flatMap((i) => (record.stats[i] ? [figure(record.stats[i], prose)] : []));
+  return (stats ?? record.stats.map((_, i) => i)).flatMap((i) => {
+    const stat = record.stats[i];
+    if (!stat) return [];
+    const fig = figure(stat, prose);
+    if (!short || !stat.short) return [fig];
+    const rest = fig.label.startsWith(stat.short) ? fig.label.slice(stat.short.length).replace(/^[\s,]+/, '') : '';
+    return [{ ...fig, label: stat.short, rest: rest || undefined }];
+  });
 }
 
 const NUMERAL = {
@@ -25,12 +39,16 @@ const NUMERAL = {
   panel: 'text-display-lg',
 } as const;
 
-function Counter({ fig, size, playKey, delay }: { fig: Figure; size: 'stage' | 'panel'; playKey: string; delay: number }) {
+type CounterProps = { fig: PageFigure; size: 'stage' | 'panel'; playKey: string; delay: number; still: boolean; rest: boolean };
+
+function Counter({ fig, size, playKey, delay, still, rest }: CounterProps) {
   const { played } = useStore();
-  const shown = useCountUp(fig.value, playKey, played, delay);
+  const counted = useCountUp(fig.value, playKey, played, delay);
+  // A figure that is only being re-read (in a Detail sheet) is never seen at a wrong value.
+  const shown = still ? fig.value : counted;
   const text = fig.decimals ? shown.toFixed(fig.decimals) : formatNumber(Math.round(shown));
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
+    <div className="flex min-w-0 flex-col">
       {/* the qualifier keeps its line even when absent, so numerals share a baseline */}
       <p className={`${labelRecipe} ${size === 'stage' ? 'h-8' : 'h-7'}`}>{fig.qualifier ?? ''}</p>
       <p className={`font-display font-[560] whitespace-nowrap text-accent-ink [font-feature-settings:'lnum','tnum'] ${NUMERAL[size]}`}>
@@ -38,18 +56,30 @@ function Counter({ fig, size, playKey, delay }: { fig: Figure; size: 'stage' | '
         {fig.unit && <span className={size === 'stage' ? 'ml-4 text-display-lg' : 'ml-2 text-title'}>{fig.unit}</span>}
       </p>
       <p className={`mt-1 text-ink ${size === 'stage' ? 'text-body-lg' : 'text-body leading-snug'}`}>{fig.label}</p>
+      {rest && fig.rest && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{fig.rest}</p>}
     </div>
   );
 }
 
-type RowProps = { figures: Figure[]; size: 'stage' | 'panel'; playKey: string };
+type RowProps = {
+  figures: PageFigure[];
+  size: 'stage' | 'panel';
+  playKey: string;
+  /** Show the final values at once (a Detail sheet re-reading a page's figures). */
+  still?: boolean;
+  /** Print what a short label left off as a second, quieter line. */
+  rest?: boolean;
+};
 
-/** A row of counters, at stage or panel size. */
-export function Counters({ figures, size, playKey }: RowProps) {
+/** A row of counters on equal columns, at stage or panel size. */
+export function Counters({ figures, size, playKey, still = false, rest = false }: RowProps) {
   return (
-    <div className={`flex items-start ${size === 'stage' ? 'gap-16' : 'gap-8'}`}>
+    <div
+      className={`grid items-start ${size === 'stage' ? 'gap-16' : 'gap-8'}`}
+      style={{ gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))` }}
+    >
       {figures.map((fig, i) => (
-        <Counter key={fig.label} fig={fig} size={size} playKey={`${playKey}:${i}`} delay={i * 0.25} />
+        <Counter key={fig.label + i} fig={fig} size={size} playKey={`${playKey}:${i}`} delay={i * 0.25} still={still} rest={rest} />
       ))}
     </div>
   );
@@ -101,7 +131,12 @@ export function CountersBeat({ props, beatId }: { props: CountersProps; beatId: 
               {t('action.openMap')}
             </Plate>
           )}
-          <LinkPlates links={props.links} />
+          {!!props.links?.length && (
+            <div>
+              <p className={`${labelRecipe} mb-2`}>{t('label.seeAlso')}</p>
+              <LinkPlates links={props.links} />
+            </div>
+          )}
         </div>
       </div>
     </div>

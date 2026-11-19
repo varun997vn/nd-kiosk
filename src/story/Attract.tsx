@@ -17,7 +17,7 @@ import { enterKioskMode } from '../lib/kioskRuntime.js';
 import { centreCountries, centres, chapters, feature, formatNumber, t } from './content.ts';
 import { motionTokens, STILL } from './motion.ts';
 import { useStore } from './store.tsx';
-import { fitBox } from './ui.tsx';
+import { fitBox, frameOf } from './ui.tsx';
 
 const CARD_SECONDS = 8;
 /** Burn-in: the invitation and the title shift by up to 12 px between loops. */
@@ -30,15 +30,16 @@ const SHIFTS: [number, number][] = [
 ];
 
 function Plate({ id, maxWidth, maxHeight }: { id: string; maxWidth: number; maxHeight: number }) {
-  const box = fitBox(id, maxWidth, maxHeight);
+  const frame = frameOf(id);
+  const box = fitBox(id, maxWidth - frame.pad, maxHeight - frame.pad);
   return (
-    <div className="shrine shrink-0" style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as CSSProperties}>
-      <Media id={id} displayWidth={box.width} decorative className="block h-[var(--h)] w-[var(--w)]" />
+    <div className={`${frame.className} shrink-0`} style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as CSSProperties}>
+      <Media id={id} displayWidth={box.width} displayHeight={box.height} decorative className="block h-[var(--h)] w-[var(--w)]" />
     </div>
   );
 }
 
-type Card = { id: string; needs: string[]; render: () => ReactNode };
+type Card = { id: string; needs: string[]; show?: boolean; render: () => ReactNode };
 
 function cards(): Card[] {
   const swamiji = feature('sri-swamiji');
@@ -46,7 +47,8 @@ function cards(): Card[] {
   const lines = mantra.sections.find((s) => s.items.length === 4)?.items ?? [];
   const hall = feature('bhagavata-bhavanam');
   const activities = feature('activities-overview');
-  const tiles = activities.media.filter((m) => m.startsWith('activities-grid-'));
+  // Only finished photographs go in the shop window: six of them, or the card is left out.
+  const tiles = activities.media.filter((m) => m.startsWith('activities-grid-') && isFilled(m)).slice(0, 6);
   const cover = swamiji.media[0]!;
 
   return [
@@ -54,17 +56,16 @@ function cards(): Card[] {
       id: 'cover',
       needs: [cover],
       render: () => (
-        <div className="flex h-full items-center justify-between gap-16 px-28 pb-36">
-          <div className="max-w-[820px]">
-            <p className={`${labelRecipe} flex items-center gap-3`}>
-              <FlameMark size={24} />
-              {chapters[0]!.title}
-            </p>
-            <h1 className="mt-4 text-[length:calc(var(--text-display-xl)*1.45)] leading-[1.05] text-ink">{t('app.title')}</h1>
+        // The portrait ends well above the invitation, and the one sentence that says what this is can be read from across the hall.
+        <div className="flex h-full items-center justify-between gap-16 px-28 pb-56">
+          <div className="max-w-[900px]">
+            <h1 className="text-[length:calc(var(--text-display-xl)*1.45)] leading-[1.05] text-ink">{t('app.title')}</h1>
             <LampRule align="start" className="mt-7 max-w-[520px]" />
-            <p className="mt-7 text-body-lg text-ink">{chapters[0]!.standfirst}</p>
+            <p className="mt-7 font-body text-[length:var(--text-headline)] leading-[var(--text-headline--line-height)] font-normal text-ink">
+              {chapters[0]!.standfirst}
+            </p>
           </div>
-          <Plate id={cover} maxWidth={620} maxHeight={800} />
+          <Plate id={cover} maxWidth={560} maxHeight={700} />
         </div>
       ),
     },
@@ -78,9 +79,11 @@ function cards(): Card[] {
             <motion.p
               key={line}
               className="font-accent text-display-xl leading-[1.35] font-[560] tracking-[0.12em] whitespace-nowrap text-accent-ink uppercase"
-              initial={STILL ? false : { opacity: 0.12 }}
+              // The shape of the four lines is readable from the first frame; the first line lights
+              // as the card arrives and the whole mantra then holds for about five seconds.
+              initial={STILL ? false : { opacity: 0.35 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: motionTokens().slow, delay: STILL ? 0 : 0.6 + i * 1.5 }}
+              transition={{ duration: motionTokens().slow, delay: STILL ? 0 : i * 1.0 }}
             >
               {line}
             </motion.p>
@@ -133,7 +136,8 @@ function cards(): Card[] {
     },
     {
       id: 'activities',
-      needs: tiles.slice(0, 3),
+      needs: tiles,
+      show: tiles.length === 6,
       render: () => (
         <div className="flex h-full items-center justify-center gap-20 px-28 pb-36">
           <div className="max-w-[620px]">
@@ -146,7 +150,7 @@ function cards(): Card[] {
           <div className="grid grid-cols-3 gap-3">
             {tiles.map((id) => (
               <div key={id} className="rounded-sm border border-line-strong p-1.5 shadow-2">
-                <Media id={id} displayWidth={240} decorative className="h-[212px] w-[236px] rounded-sm" />
+                <Media id={id} displayWidth={280} displayHeight={250} fit="cover" decorative className="h-[250px] w-[280px] rounded-sm" />
               </div>
             ))}
           </div>
@@ -159,7 +163,7 @@ function cards(): Card[] {
 export function Attract() {
   const { dispatch } = useStore();
   const m = motionTokens();
-  const [deck] = useState(() => cards().filter((card) => card.needs.every(isFilled)));
+  const [deck] = useState(() => cards().filter((card) => card.show !== false && card.needs.every(isFilled)));
   const [tick, setTick] = useState(0);
   const card = deck[tick % deck.length]!;
   const [dx, dy] = SHIFTS[Math.floor(tick / deck.length) % SHIFTS.length]!;

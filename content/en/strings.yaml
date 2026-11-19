@@ -133,3 +133,37 @@ map.place.bayOfBengal: Bay of Bengal
 map.place.indianOcean: Indian Ocean
 map.legend.one: One centre. Touch it for the address.
 map.legend.many: Several close together. Touch to open them out.
+
+# Timelines
+timeline.touchPatasala: Touch a patasala
+timeline.show: Show
+timeline.worksBy: works by the end of {year}
+timeline.kindBy: "{kind} by the end of {year}"
+
+# Chapters 6 and 7
+qr.follow: Follow
+qr.enlargeHint: Touch a code to enlarge it
+label.programmeOf: "{n} of {total}"
+
+# Map stops and the ashram plan
+plan.entrance: Entrance
+
+# Place pages
+label.seeAlso: See also
+label.andMore: and {n} more
+
+# The frame, after the first UX review (2026-11-19). New copy: awaiting the owner.
+nav.contrastStandard: "Contrast: standard"
+nav.contrastHigh: "Contrast: high"
+nav.allPlaces: All {n} places
+nav.allActivities: All activities
+action.touchPhoto: Touch a photograph
+label.leadsTo: Leads to
+label.seeAtWork: See these at work
+
+# Map scene, second pass (UX review of 2026-11-19). New copy: awaiting the owner's review.
+map.nearest: "Nearest light: {name}"
+map.chips.countries: Countries
+map.chips.states: States
+map.place.southPacific: South Pacific Ocean
+map.static.view: Map of the centres, a still picture

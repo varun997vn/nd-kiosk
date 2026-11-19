@@ -116,6 +116,7 @@ const manifest = Object.fromEntries(
         caption: slot.caption ?? null,
         credit: slot.credit ?? null,
         focal: slot.focal,
+        trim: slot.trim ?? null,
         status: built ? slot.status : 'placeholder',
         kind: slot.source?.split(':')[0] ?? null,
         ...(built ?? {}),

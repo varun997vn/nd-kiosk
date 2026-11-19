@@ -65,7 +65,8 @@ export function DayDial({ timings, size, since, playKey }: Props) {
                     {spans.map((span) => (
                       <motion.span
                         key={span.start}
-                        className={`absolute inset-y-0 origin-left rounded-full ${row === 0 ? 'bg-accent' : 'bg-highlight'}`}
+                        // every bar is brass: the kumkum colour means "selected" and nothing here is
+                        className="absolute inset-y-0 origin-left rounded-full bg-accent"
                         style={{ left: `${(span.start / DAY) * 100}%`, width: `${((span.end - span.start) / DAY) * 100}%` }}
                         initial={animate ? { scaleX: 0 } : false}
                         animate={{ scaleX: 1 }}

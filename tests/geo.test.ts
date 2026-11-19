@@ -112,3 +112,64 @@ describe('administrative layers', () => {
     expect(districts).toHaveLength(37);
   });
 });
+
+/* --- Derived files: the glow line, the outline's two parts, label points ---- */
+
+type Line = number[][];
+const readJson = (name: string) => JSON.parse(readFileSync(new URL(`../public/geo/${name}.json`, import.meta.url), 'utf8'));
+
+describe('derived geodata never moves the boundary', () => {
+  const polygons = (india[0]!.geometry as { coordinates: Ring[][] }).coordinates;
+  const mainland = polygons.reduce((a, b) => ((b[0]?.length ?? 0) > (a[0]?.length ?? 0) ? b : a));
+  const mainlandVertices = new Set(mainland.flatMap((ring) => ring.map((c) => c.join(','))));
+  const allVertices = new Set(polygons.flatMap((rings) => rings.flatMap((ring) => ring.map((c) => c.join(',')))));
+
+  it('the outline holds every ring of India exactly, filed as mainland and islands', () => {
+    const outline = readJson('india-outline').features as { properties: { part: string }; geometry: { coordinates: Line[] } }[];
+    expect(outline.map((f) => f.properties.part).sort()).toEqual(['island', 'mainland']);
+    const lines = outline.flatMap((f) => f.geometry.coordinates);
+    expect(lines).toHaveLength(polygons.reduce((n, rings) => n + rings.length, 0));
+    const outlineVertices = new Set(lines.flatMap((line) => line.map((c) => c.join(','))));
+    expect(outlineVertices.size).toBe(allVertices.size);
+    for (const v of outlineVertices) expect(allVertices.has(v)).toBe(true);
+    const main = outline.find((f) => f.properties.part === 'mainland')!.geometry.coordinates;
+    for (const line of main) for (const c of line) expect(mainlandVertices.has(c.join(','))).toBe(true);
+  });
+
+  it('the glow line is one closed line made only of mainland vertices, with no islands', () => {
+    const glow = readJson('india-glow').features as { geometry: { type: string; coordinates: Line } }[];
+    expect(glow).toHaveLength(1);
+    expect(glow[0]!.geometry.type).toBe('LineString');
+    const line = glow[0]!.geometry.coordinates;
+    expect(line[0]).toEqual(line[line.length - 1]);
+    expect(line.length).toBeGreaterThan(200);
+    expect(line.length).toBeLessThan(1500);
+    for (const c of line) expect(mainlandVertices.has(c.join(','))).toBe(true);
+    // Nothing near Lakshadweep or the Andaman and Nicobar Islands.
+    for (const [lon = 0, lat = 0] of line) {
+      expect(Math.hypot(lon - 72.64, lat - 10.565)).toBeGreaterThan(1.5);
+      expect(lon > 91.5 && lat < 14.5).toBe(false);
+    }
+    // It still goes round the whole mainland: the far north, the south and the north-east.
+    expect(Math.max(...line.map((c) => c[1] ?? 0))).toBeGreaterThan(36.5);
+    expect(Math.min(...line.map((c) => c[1] ?? 0))).toBeLessThan(8.2);
+    expect(Math.max(...line.map((c) => c[0] ?? 0))).toBeGreaterThan(97);
+  });
+
+  it('label points fall inside the shapes they name', () => {
+    const places = readJson('places') as {
+      india: { point: [number, number] };
+      states: { name: string; point: [number, number] }[];
+      districts: { name: string; point: [number, number] }[];
+    };
+    expect(india.some((f) => contains(f, places.india.point))).toBe(true);
+    expect(places.states).toHaveLength(36);
+    for (const s of places.states) {
+      expect(states.find((f) => f.properties?.name === s.name && contains(f, s.point)), s.name).toBeTruthy();
+    }
+    expect(places.districts).toHaveLength(37);
+    for (const d of places.districts) {
+      expect(districts.find((f) => f.properties?.name === d.name && contains(f, d.point)), d.name).toBeTruthy();
+    }
+  });
+});

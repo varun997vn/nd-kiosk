@@ -24,7 +24,10 @@ export type Target =
   | { to: 'detail'; ref: DetailRef }
   | { to: 'lightbox'; media: string[]; index?: number }
   | { to: 'qr'; link: string }
-  | { to: 'map'; centreId?: string };
+  | { to: 'map'; centreId?: string; view?: MapView; returnLabel?: string };
+
+/** Where the map opens: the turning globe, or one of the three guided stops of chapter 5. */
+export type MapView = 'globe' | 'india' | 'tamil-nadu' | 'overseas';
 
 export type LinkPlate = { label: string; target: Target };
 
@@ -38,6 +41,14 @@ export type IndexItem = {
   keyPhrase?: string;
   /** A derived figure on a card: "7 patasalas", "Since 2007". */
   figure?: string;
+  /** Derived figures set as the hero of a column: a large numeral over its noun (beat 1.5). */
+  stats?: { value: string; label: string }[];
+  /** Things that are only read, set as a plain bulleted list (beat 4.8). */
+  list?: string[];
+  /** The name of where the item leads, printed beside its chevron so the touch is a promise. */
+  leadsTo?: string;
+  /** False when the key phrase stands for the title and the title is kept for the Detail sheet (beat 2.2). */
+  showTitle?: boolean;
   media?: string;
   chips?: { label: string; target?: Target }[];
   tags?: string[];
@@ -53,11 +64,22 @@ export type PanelSpec =
   | { kind: 'dayDial'; title?: string; since?: { event: number; label: string } }
   | { kind: 'garland'; title?: string }
   /** Figures from a feature's stats (the record's own unless `feature` is given). */
-  | { kind: 'counters'; feature?: string; stats?: number[]; note?: string; link?: LinkPlate }
+  | {
+      kind: 'counters';
+      feature?: string;
+      stats?: number[];
+      note?: string;
+      /** With `feature`: the panel is one tile that names that feature and leads to it. */
+      link?: LinkPlate;
+      /** Print what a stat's short label left off as a second, quieter line. */
+      rest?: boolean;
+    }
   /** The record's dated events as a strip of lamps; `skip` names dates to leave off. */
   | { kind: 'timeline'; title?: string; skip?: string[] }
   /** One date set large: an event of the record. */
   | { kind: 'date'; event: number; label?: string }
+  /** Sections as tiles: heading, first line, and how many more there are (the lists stay in the Detail sheet). */
+  | { kind: 'tiles'; sections: number[] }
   /** One fact set large as a plate, with its label. */
   | { kind: 'plate'; fact: number }
   | { kind: 'facts'; facts: number[]; targets?: (Target | undefined)[] }
@@ -75,19 +97,26 @@ type BeatBase = {
   title: string;
   /** For a branch page: the Index beat it hangs off. */
   branchOf?: string;
+  /** For an Index with branch pages: the short label of their way back ("All 10 places"), so the plate never truncates. */
+  returnLabel?: string;
+  /** For an Index with branch pages: what they are. Only places are counted as "Place n of N". */
+  noun?: 'place' | 'item';
 };
 
 export type OpenerProps = {
   kicker?: string;
   headline: string;
-  standfirst: string;
+  /** Absent on 1.1: the opening sentence is said once, on the attract screen. */
+  standfirst?: string;
   /** Hero slot; absent when the chapter has none (the lamp and the weave carry it). */
   hero?: string;
+  /** Hold the hero in a frame, whole, even where it could bleed: for a picture too soft to fill the stage. */
+  framed?: boolean;
   /** The one Opener built from a grid of photographs (chapter 4). */
   mosaic?: string[];
   lightbox?: string[];
-  /** Chapter 7: the standfirst's own words as doors. */
-  doors?: LinkPlate[];
+  /** Chapter 7: the standfirst's own words as doors; `note` names where each leads. */
+  doors?: (LinkPlate & { note?: string })[];
 };
 
 export type StatementProps = {
@@ -102,14 +131,20 @@ export type StatementProps = {
   media?: string;
   action?: LinkPlate;
   detail?: DetailRef;
+  /** The closing beat: one code beneath the lines (a `connect.links` id). */
+  qr?: string;
 };
 
 export type PlaceProps = {
   record: { type: 'feature' | 'publication'; id: string };
   hero?: string;
   kicker?: string;
-  /** Replaces the stored standfirst (a reviewed short form). */
-  standfirst?: string;
+  /** Replaces the stored standfirst (a reviewed short form); `false` prints none. */
+  standfirst?: string | false;
+  /** A paragraph of the record's body printed under the standfirst, quieter. */
+  lead?: number;
+  /** A rule beside a tall photograph from `bottom` to `top` (fractions of its height), headed by stat `stat`. */
+  measure?: { stat: number; top: number; bottom: number };
   /** Indices of the fact rows shown beside the title (at most two). */
   facts?: number[];
   panels: PanelSpec[];
@@ -117,7 +152,7 @@ export type PlaceProps = {
 };
 
 export type IndexProps = {
-  layout: 'grid' | 'columns' | 'plan' | 'list';
+  layout: 'grid' | 'columns' | 'plan';
   kicker?: string;
   headline: string;
   subtitle?: string;
@@ -126,16 +161,14 @@ export type IndexProps = {
   count?: { value: number; label: string };
   items: IndexItem[];
   media?: string;
-  /** grid: filter plates over `items[].tags`. */
-  filters?: { tag: string; label: string }[];
-  /** grid: one QR tile beside the cards. */
-  qr?: string;
+  /** grid: a rule over the first `span` cards with the heading the book groups them under (beat 4.2). */
+  bracket?: { span: number; label: string };
+  /** columns: a row of lamps on a thread above the cards, one a chapter (beat 1.5). */
+  lamps?: boolean;
   /** plan: the caption that says what the drawing may claim. */
   caption?: string;
   detail?: DetailRef;
   links?: LinkPlate[];
-  /** Offers the map as this beat's main picture (chapter 5). */
-  map?: boolean;
 };
 
 export type TimelineProps = {
@@ -147,8 +180,13 @@ export type TimelineProps = {
   /** events: features whose dated events are plotted; `skip` leaves "featureId:date" off the axis. */
   features?: string[];
   skip?: string[];
-  /** patasalas: the end cap. */
-  cap?: { media: string; line: string };
+  /** patasalas: the photograph of the gathering, with its date and printed caption. */
+  cap?: { media: string; date: string; caption: string };
+  /** patasalas: the line that says the cards open. */
+  cue?: string;
+  /** patasalas: printed where the book gives no student figure, and no founding date. */
+  noStudents?: string;
+  noDate?: string;
   /** works: legend labels. */
   legend?: { primary: string; other: string };
   detail?: DetailRef;
@@ -189,8 +227,58 @@ export type DayDialProps = {
 
 export type QRWallProps = {
   headline: string;
+  /** The one code set large. */
+  lead: string;
+  /** The other codes, grouped under the opener's verbs. */
+  groups: { label: string; links: string[] }[];
+};
+
+/** Beat 6.5: the programmes as a master-detail gallery (list left, selected programme right). */
+export type GalleryProps = {
+  kicker?: string;
+  headline: string;
+  standfirst?: string;
+  /** Feature ids, in the order listed. */
+  features: string[];
+  /** The feature the list opens on. */
+  open?: string;
+};
+
+/** Beats 7.2 and 7.3: a publication with the code that leads to it. */
+export type PublicationProps = {
+  id: string;
+  /** `connect.links` ids, paired by index with `covers` where both are given. */
   links: string[];
-  media?: string;
+  /** Cover slots, each shown above its own code. */
+  covers?: string[];
+  /** Indices of the fact rows shown beside the title. */
+  facts?: number[];
+  /** A fact whose date is set large. */
+  plate?: number;
+  /** The fact the single code belongs to (7.3: "Online"). */
+  codeFact?: number;
+};
+
+/** Beat 7.4: the website code as the lead, the registered trusts as a quiet list. */
+export type TrustsProps = {
+  headline: string;
+  standfirst?: string;
+  qr: string;
+  items: { name: string; tags: string[] }[];
+};
+
+/** Chapter 5: a guided stop whose main picture is the map. */
+export type MapStopProps = {
+  view: MapView;
+  kicker?: string;
+  headline: string;
+  standfirst?: string;
+  count?: { value: number; label: string };
+  /** Derived figures (5.1). */
+  derived?: { value: number; label: string }[];
+  chips?: { label: string; count?: number; target?: Target }[];
+  items?: IndexItem[];
+  detail?: DetailRef;
 };
 
 export type Beat = BeatBase &
@@ -204,6 +292,10 @@ export type Beat = BeatBase &
     | { template: 'DayDial'; props: DayDialProps }
     | { template: 'FestivalGarland'; props: GarlandProps }
     | { template: 'QRWall'; props: QRWallProps }
+    | { template: 'Gallery'; props: GalleryProps }
+    | { template: 'Publication'; props: PublicationProps }
+    | { template: 'Trusts'; props: TrustsProps }
+    | { template: 'MapStop'; props: MapStopProps }
   );
 
 export type TemplateName = Beat['template'];

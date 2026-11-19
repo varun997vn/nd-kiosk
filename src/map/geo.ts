@@ -68,9 +68,10 @@ export function arcCollection(arcs: { from: LonLat; to: LonLat }[]): FeatureColl
   return {
     type: 'FeatureCollection',
     features: arcs.map(
-      ({ from, to }): Feature<LineString> => ({
+      ({ from, to }, id): Feature<LineString> => ({
         type: 'Feature',
-        properties: {},
+        // The index is the feature's id, so each arc can be shown or hidden by itself.
+        properties: { id },
         geometry: { type: 'LineString', coordinates: greatCircle(from, to) },
       }),
     ),

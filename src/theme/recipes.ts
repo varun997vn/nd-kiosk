@@ -16,7 +16,7 @@ const buttonBase =
   'after:pointer-events-none after:absolute after:inset-[5px] after:rounded-sm after:border';
 
 /** The one main action on a screen: a brass plate. */
-export const buttonPrimary = `${buttonBase} bg-accent-strong text-on-accent shadow-2 after:border-on-accent/45`;
+export const buttonPrimary = `${buttonBase} bg-accent-strong text-on-accent shadow-2 after:border-on-accent/45 active:bg-accent`;
 
 /** Every other action: a brass outline on maroon wood. */
 export const buttonSecondary =

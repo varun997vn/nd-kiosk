@@ -9,20 +9,24 @@
  * its zooms, lamps and labels by it.
  *
  * State lives here (layer, breadcrumb scope, selection, tour); the camera
- * lives in MapStage and is driven through its handle.
+ * lives in MapStage and is driven through its handle. Two rules keep the
+ * two in step:
+ *
+ *   - `scope` is the one source of truth for the panel. Selecting a centre
+ *     by any route sets it to that centre's country and state; "Whole
+ *     globe" and rolling up to the globe reset it; a move by hand that
+ *     leaves the scope's region steps it up one level (`reconcile`).
+ *   - `padding()` is the one description of the room the furniture takes.
+ *     Every camera move uses it, and it changes when the card opens or
+ *     closes.
+ *
+ * Furniture (design px): the left panel; a 96 px foot strip with the way
+ * back at its far left, as on every other screen; the camera controls in a
+ * column at the right edge at mid-height; the detail card beside them.
  */
-import { ArrowLeft, ArrowRight, ChevronRight, Globe as GlobeIcon, LayoutGrid, List, Minus, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Contrast, Globe as GlobeIcon, Home, LayoutGrid, List, Minus, Plus, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FlameMark } from '../components/motifs/index.ts';
 import {
   buttonIcon,
@@ -33,15 +37,15 @@ import {
   sourcePill,
 } from '../theme/recipes.ts';
 import type { LonLat } from './geo.ts';
-import { buildPlaceLabels, COUNTRY_BOUNDS, COUNTRY_ISO } from './labels.ts';
-import { MapStage, type MapStageHandle, type StageContent, type StagePadding } from './MapStage.tsx';
+import { buildPlaceLabels, COUNTRY_ISO } from './labels.ts';
+import { MapStage, type MapStageHandle, type StageContent, type StagePadding, type StageStart, type StageView } from './MapStage.tsx';
 import {
   buildLayers,
   countries,
   eastwardFrom,
   GLOBE,
   inScope,
-  regionLine,
+  MAJOR_CITIES,
   scopeName,
   statesOf,
   t,
@@ -51,8 +55,9 @@ import {
   type MapLayer,
   type Scope,
 } from './model.ts';
+import { loadPlaces, placesNow, type Places } from './places.ts';
 import { StaticMap } from './StaticMap.tsx';
-import { prefersReducedMotion, readDuration, readToken } from './tokens.ts';
+import { prefersReducedMotion, readToken } from './tokens.ts';
 import './map.css';
 
 /** The panel recipe is `relative`; panels over the map are placed absolutely on the design canvas. */
@@ -61,13 +66,29 @@ const panel = panelRecipe.replace('relative ', '');
 const CANVAS_W = 1920;
 const CANVAS_H = 1080;
 
-/** Layout of the design canvas, in its own px (storyboard 05, "Layout of the scene"). */
+/** Layout of the design canvas, in its own px. */
 const EDGE = 48;
+const GAP = 24;
 const PANEL_W = 408;
 const CARD_W = 468;
-const CONTROL_H = 72;
-const TOP = EDGE + CONTROL_H + 16;
-const FOOT = EDGE + 56 + 8;
+const CONTROL = 72;
+/** The foot strip, as on every other screen of the kiosk (--nav-height). */
+const FOOT_H = 96;
+const HINT_H = 56;
+const LAYERS_H = 74;
+/** The card stands beside the camera controls, which never move. */
+const CARD_RIGHT = EDGE + CONTROL + GAP;
+
+/**
+ * The room the furniture takes from the map, in design px: the one padding
+ * object behind every fit and every ease.
+ */
+const designPadding = (card: boolean, layerSwitch: boolean) => ({
+  left: EDGE + PANEL_W + EDGE,
+  right: card ? CARD_RIGHT + CARD_W + EDGE : EDGE + CONTROL + 32,
+  top: EDGE + (layerSwitch ? LAYERS_H + GAP : 0),
+  bottom: FOOT_H + GAP + HINT_H + GAP,
+});
 
 /** M7: the map tours itself after this long without a touch. `?maptour=<ms>` overrides it for testing. */
 const IDLE_MS = 10_000;
@@ -75,11 +96,25 @@ const IDLE_MS = 10_000;
 const IDLE_READING_MS = 25_000;
 const TOUR_REST_MS = 6000;
 
+export type MapView = 'globe' | 'india' | 'tamil-nadu' | 'overseas';
+
 export type MapSceneProps = {
-  /** Leave the map. */
+  /** Leave the map: the "Back" plate at the far left of the foot strip. */
   onExit(): void;
-  /** Open with this centre selected and in view. */
+  /** Open with this centre selected and in view. Takes precedence over `initialView`. */
   focusCentreId?: string;
+  /**
+   * The opening camera and panel: the home globe (default); the home country fitted, with its
+   * state chips; the state with the most centres fitted, with its directory showing; or the globe
+   * at rest with the centres abroad and their arcs facing front.
+   */
+  initialView?: MapView;
+  /** Where "Back" returns to: the plate reads "Back to <returnLabel>". Without it, plain "Back". */
+  returnLabel?: string;
+  /** Shown as "Home" beside the way back when given. */
+  onHome?(): void;
+  /** Shown as "Contrast" beside the way back when given. The scene follows `data-contrast` on <html>. */
+  onToggleContrast?(): void;
   /** For harnesses and tests. The kiosk builds its layers from content. */
   layers?: MapLayer[];
 };
@@ -103,25 +138,40 @@ function webgl2Available(): boolean {
   }
 }
 
-/** A numeral that runs up once when first shown. Under reduced motion it is simply there. */
-function CountUp({ value, run }: { value: number; run: boolean }) {
-  const [shown, setShown] = useState(prefersReducedMotion() ? value : 0);
+const highContrast = () => document.documentElement.dataset.contrast === 'high';
+
+/** The counters run up once in a session. After that, and on the still map, the numbers are simply there. */
+let countersPlayed = false;
+
+/**
+ * A numeral that runs up once. It is never shown at nought: it is held out of sight until the map
+ * has drawn, and then counts from part of the way.
+ */
+function CountUp({ value, run, still }: { value: number; run: boolean; still: boolean }) {
+  const settled = still || countersPlayed || prefersReducedMotion();
+  const [shown, setShown] = useState<number | null>(settled ? value : null);
   useEffect(() => {
-    if (!run || prefersReducedMotion()) {
-      if (run) setShown(value);
+    if (settled || !run) {
+      if (settled) setShown(value);
       return;
     }
     let frame = 0;
+    const from = Math.max(1, Math.round(value * 0.4));
     const start = performance.now();
     const step = (now: number) => {
       const p = Math.min((now - start) / 1100, 1);
-      setShown(Math.round(value * (1 - (1 - p) ** 3)));
+      setShown(Math.round(from + (value - from) * (1 - (1 - p) ** 3)));
       if (p < 1) frame = requestAnimationFrame(step);
+      else countersPlayed = true;
     };
     frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [value, run]);
-  return <>{shown}</>;
+    return () => {
+      cancelAnimationFrame(frame);
+      countersPlayed = true;
+    };
+  }, [value, run, settled]);
+  // The final value holds the box while the numeral is out of sight, so nothing shifts when it appears.
+  return <span style={{ visibility: shown === null ? 'hidden' : undefined }}>{shown ?? value}</span>;
 }
 
 const chip =
@@ -146,7 +196,7 @@ function Chips({ groups, selected, onChoose }: { groups: Group[]; selected: stri
           {selected === g.name && <span className="absolute inset-y-0 left-0 w-[5px] bg-highlight" />}
           <span className="min-w-0 truncate text-[20px] font-semibold leading-tight text-ink">{g.name}</span>
           <span
-            className="font-display text-[26px] font-[560] leading-none text-accent-ink"
+            className="shrink-0 pl-1 font-display text-[26px] font-[560] leading-none text-accent-ink"
             style={{ fontFeatureSettings: '"lnum", "tnum"' }}
           >
             {g.count}
@@ -168,6 +218,7 @@ function Directory({
 }) {
   const list = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<{ top: number; height: number } | null>(null);
+  const [at, setAt] = useState<'all' | 'top' | 'mid' | 'end'>('top');
 
   // Grouped by country and, where a country has states, by state; inside a group the book's printed order.
   const groups = useMemo(() => {
@@ -186,16 +237,24 @@ function Directory({
     if (loose.length) out.push({ title: '', items: loose });
     return out;
   }, [items]);
+  const headed = groups.length > 1;
 
-  const syncThumb = useCallback(() => {
+  const sync = useCallback(() => {
     const el = list.current;
-    if (!el || el.scrollHeight <= el.clientHeight + 1) return setThumb(null);
+    if (!el || el.scrollHeight <= el.clientHeight + 1) {
+      setThumb(null);
+      setAt('all');
+      return;
+    }
     const height = Math.max((el.clientHeight / el.scrollHeight) * el.clientHeight, 48);
     const top = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * (el.clientHeight - height);
     setThumb({ top, height });
-  }, []);
+    const end = el.scrollTop >= el.scrollHeight - el.clientHeight - 4;
+    // Under a sticky group heading the head of the list is already closed off; only the foot fades.
+    setAt(el.scrollTop < 4 || headed ? (end ? 'all' : 'top') : end ? 'end' : 'mid');
+  }, [headed]);
 
-  useLayoutEffect(syncThumb, [syncThumb, groups]);
+  useLayoutEffect(sync, [sync, groups]);
 
   // Two-way sync: a lamp chosen on the map brings its row into view.
   useEffect(() => {
@@ -207,19 +266,20 @@ function Directory({
     const top = row.getBoundingClientRect().top - el.getBoundingClientRect().top;
     const scale = el.getBoundingClientRect().height / el.clientHeight || 1;
     const offset = top / scale + el.scrollTop;
-    const head = 56;
+    const head = headed ? 56 : 36;
+    const foot = 36;
     let to = el.scrollTop;
     if (offset < el.scrollTop + head) to = offset - head;
-    else if (offset + row.offsetHeight > el.scrollTop + el.clientHeight) to = offset + row.offsetHeight - el.clientHeight;
+    else if (offset + row.offsetHeight > el.scrollTop + el.clientHeight - foot) to = offset + row.offsetHeight - el.clientHeight + foot;
     if (to !== el.scrollTop) el.scrollTo({ top: to, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }, [selectedId, groups]);
+  }, [selectedId, groups, headed]);
 
   return (
     <div className="relative min-h-0 flex-1">
-      <div ref={list} className="map-scroll h-full pr-3" onScroll={syncThumb} data-testid="map-directory">
+      <div ref={list} className="map-scroll map-scroll-fade h-full pr-3" data-at={at} onScroll={sync} data-testid="map-directory">
         {groups.map((group) => (
           <section key={group.title}>
-            {groups.length > 1 && (
+            {headed && (
               <h3
                 className={`${labelRecipe} sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface-raised py-2.5`}
               >
@@ -238,17 +298,18 @@ function Directory({
                       aria-current={selected || undefined}
                       onClick={() => onPick(item.id)}
                       className={
-                        'relative flex min-h-[72px] w-full items-center gap-2 py-2 pl-4 pr-1 text-left ' +
+                        'relative flex min-h-16 w-full items-center gap-2 py-2 pl-4 pr-1 text-left ' +
                         'transition-colors duration-fast ease-standard active:bg-surface-tint ' +
                         (selected ? 'bg-surface-tint' : '')
                       }
                     >
                       {selected && <span className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-body font-semibold leading-[28px] text-ink">{item.name}</span>
-                        <span className="block truncate text-[19px] leading-[24px] text-ink-muted">
-                          {item.distinction ?? regionLine(item)}
-                        </span>
+                        {/* The whole name, on two lines if it needs them. The place is in the heading above, not on every row. */}
+                        <span className="block text-body font-semibold leading-[27px] text-ink">{item.name}</span>
+                        {item.distinction && (
+                          <span className="block truncate text-[19px] leading-[24px] text-ink-muted">{item.distinction}</span>
+                        )}
                       </span>
                       <ChevronRight aria-hidden className="shrink-0 text-accent-ink" size={24} />
                     </button>
@@ -281,9 +342,10 @@ function DetailCard({
   return (
     <aside
       className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-8 shadow-3`}
-      style={{ right: EDGE, top: TOP, width: CARD_W }}
+      style={{ right: CARD_RIGHT, top: EDGE, width: CARD_W }}
       data-testid="map-card"
       data-centre={item.id}
+      data-map-obstacle=""
     >
       <div className="flex items-start justify-between">
         <span className="inline-flex h-9 items-center rounded-full bg-highlight px-4 text-label font-semibold uppercase text-on-accent">
@@ -293,9 +355,12 @@ function DetailCard({
           <X aria-hidden size={30} />
         </button>
       </div>
+      {/* The name exactly as stored. The breadcrumb already names the country, so only the state is added. */}
       <h2 className="mt-1 text-headline text-ink">{item.name}</h2>
-      {regionLine(item) && regionLine(item) !== item.name && (
-        <p className="mt-1 font-display text-title text-accent-ink">{regionLine(item)}</p>
+      {item.state && item.state !== item.name && (
+        <p className="mt-1 font-display text-title text-accent-ink" data-testid="map-card-region">
+          {item.state}
+        </p>
       )}
 
       <p className={`${labelRecipe} mt-6`}>{t('label.address')}</p>
@@ -332,26 +397,62 @@ function DetailCard({
   );
 }
 
-export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapSceneProps) {
+export function MapScene({
+  onExit,
+  focusCentreId,
+  initialView = 'globe',
+  returnLabel,
+  onHome,
+  onToggleContrast,
+  layers: layersProp,
+}: MapSceneProps) {
   const layers = useMemo(() => layersProp ?? buildLayers(), [layersProp]);
   const [layerId, setLayerId] = useState(layers[0]?.id ?? '');
   const layer = layers.find((l) => l.id === layerId) ?? layers[0];
+  const multi = layers.length > 1;
+
+  /** How the scene opens: worked out once, from the props it was mounted with. */
+  const opening = useMemo(() => {
+    const first = layers[0];
+    const focusItem = focusCentreId ? first?.items.find((i) => i.id === focusCentreId) : undefined;
+    const home = first?.home ?? null;
+    const topState = home && first ? statesOf(first.items, home)[0]?.name : undefined;
+    let scope: Scope = GLOBE;
+    if (focusItem) scope = { country: focusItem.country || null, state: focusItem.state };
+    else if (initialView === 'india' && home) scope = { country: home, state: null };
+    else if (initialView === 'tamil-nadu' && home) scope = { country: home, state: topState ?? null };
+    return {
+      scope,
+      selectedId: focusItem?.id ?? null,
+      mode: (!focusItem && initialView === 'tamil-nadu' && scope.state ? 'directory' : 'overview') as 'overview' | 'directory',
+      overseas: !focusItem && initialView === 'overseas',
+    };
+    // The opening is read once: later changes of these props do not re-open the scene.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [fit, setFit] = useState(measure);
-  const [scope, setScope] = useState<Scope>(GLOBE);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [mode, setMode] = useState<'overview' | 'directory'>('overview');
-  const [globe, setGlobe] = useState(true);
+  const [scope, setScope] = useState<Scope>(opening.scope);
+  const [selectedId, setSelectedId] = useState<string | null>(opening.selectedId);
+  const [mode, setMode] = useState<'overview' | 'directory'>(opening.mode);
+  const [globe, setGlobe] = useState(!opening.scope.country);
+  const [view, setView] = useState<StageView>({ atMin: !opening.scope.country, atMax: false });
+  const [nearestId, setNearestId] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [touring, setTouring] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [contrast, setContrast] = useState(highContrast);
   const [crowd, setCrowd] = useState<MapItem[] | null>(null);
   const [mapKey, setMapKey] = useState(0);
   const [fallback, setFallback] = useState(() => !webgl2Available());
+  const [places, setPlaces] = useState<Places | null | undefined>(() => placesNow() ?? undefined);
 
   const stage = useRef<MapStageHandle>(null);
   const lastTouch = useRef(performance.now());
   const tour = useRef({ run: 0, centre: -1, country: -1 });
   const losses = useRef<number[]>([]);
+  /** True while the globe is held at rest on the centres abroad (the `overseas` opening), until the scope changes. */
+  const overseasRest = useRef(opening.overseas);
 
   const items = useMemo(() => layer?.items ?? [], [layer]);
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
@@ -359,10 +460,18 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
   const scoped = useMemo(() => items.filter((i) => inScope(i, scope)), [items, scope]);
 
   // The latest values, for callbacks that outlive a render (the tour, the map's events).
-  const live = useRef({ scope, selectedId, mode, items, layer, fit, touring });
+  const live = useRef({ scope, selectedId, mode, items, layer, fit, touring, multi });
   useEffect(() => {
-    live.current = { scope, selectedId, mode, items, layer, fit, touring };
+    live.current = { scope, selectedId, mode, items, layer, fit, touring, multi };
   });
+
+  useEffect(() => {
+    let alive = true;
+    void loadPlaces().then((loaded) => alive && setPlaces(loaded));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     let timer = 0;
@@ -380,70 +489,75 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
   // The map style is built from the theme's tokens when the map is made, so a change of
   // contrast (data-contrast on <html>) rebuilds it; the DOM labels follow the tokens by themselves.
   useEffect(() => {
-    const observer = new MutationObserver(() => setMapKey((key) => key + 1));
+    const observer = new MutationObserver(() => {
+      setContrast(highContrast());
+      setMapKey((key) => key + 1);
+    });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-contrast'] });
     return () => observer.disconnect();
   }, []);
 
-  /** Room the panels take from the map, in real px: the camera keeps what it shows inside what is left. */
-  const padding = useCallback(
-    (card: boolean): StagePadding => {
-      const { k, offX, offY } = live.current.fit;
-      return {
-        left: offX + (EDGE + PANEL_W + 32) * k,
-        right: offX + (card ? EDGE + CARD_W + 32 : EDGE) * k,
-        top: offY + TOP * k,
-        bottom: offY + FOOT * k,
-      };
-    },
-    [],
-  );
+  /** Room the furniture takes from the map, in real px: the camera keeps what it shows inside what is left. */
+  const padding = useCallback((card: boolean): StagePadding => {
+    const { k, offX, offY } = live.current.fit;
+    const design = designPadding(card, live.current.multi);
+    return {
+      left: offX + design.left * k,
+      right: offX + design.right * k,
+      top: offY + design.top * k,
+      bottom: offY + design.bottom * k,
+    };
+  }, []);
+
+  /** The centres abroad, and the point of the globe that puts them and their arcs in front. */
+  const abroad = useMemo(() => {
+    if (!layer?.arcOrigin) return null;
+    const away = layer.items.filter((i) => i.country !== layer.home);
+    // India at the left limb, the Pacific centres across the face.
+    const front: LonLat = [layer.arcOrigin[0] + 58, -8];
+    return { ids: away.map((i) => i.id), front };
+  }, [layer]);
 
   const content = useMemo<StageContent | null>(() => {
-    if (!layer) return null;
-    const front: LonLat = layer.arcOrigin ?? layer.items[0]?.coords ?? [78, 14];
+    if (!layer || places === undefined) return null;
+    const origin = layer.arcOrigin;
     return {
       items: layer.items,
-      arcs: layer.arcOrigin
-        ? layer.items.filter((i) => i.country !== layer.home).map((i) => ({ from: layer.arcOrigin!, to: i.coords }))
-        : [],
-      labels: buildPlaceLabels(layer),
+      arcOrigin: origin,
+      home: layer.home,
+      labels: buildPlaceLabels(layer, places),
       litCountries: countries(layer.items).flatMap((g) => COUNTRY_ISO[g.name] ?? []),
-      // India faces front a little west of the origin, so the south, where the lamps are, sits clear of the limb.
-      front: [front[0] - 4, Math.max(front[1], 8) + 3],
+      // The home globe rests a little east of India, so India sits left of centre and the arcs to
+      // south-east Asia and the Pacific cross the face. The turn brings the Americas round.
+      front: origin ? [origin[0] + 21.5, 8] : (layer.items[0]?.coords ?? [78, 14]),
+      cities: layer.id === 'namadwaars' ? MAJOR_CITIES : [],
+      places,
     };
-  }, [layer]);
+  }, [layer, places]);
 
   /* --- Actions ------------------------------------------------------------ */
 
-  const frameScope = useCallback((next: Scope) => {
-    const s = stage.current;
-    const { layer: current } = live.current;
-    if (!s || !current) return;
-    s.setFocusState(next.state);
-    if (!next.country) return s.world();
-    const own = current.items.filter((i) => inScope(i, next));
-    const bounds = !next.state ? COUNTRY_BOUNDS[next.country] : undefined;
-    if (bounds) s.fit(bounds, { margin: 0, duration: 2800 });
-    else if (next.state) s.fit(own.map((i) => i.coords), { maxZoom: 7.2, margin: 110, duration: 1800 });
-    else s.fit(own.map((i) => i.coords), { maxZoom: 6, margin: 130 });
-  }, []);
-
   const select = useCallback(
-    (id: string | null, options: { move?: boolean; keepScope?: boolean } = {}) => {
+    (id: string | null, options: { move?: boolean } = {}) => {
       const { items: all, scope: current } = live.current;
       const item = id ? all.find((i) => i.id === id) : undefined;
+      const s = stage.current;
       setCrowd(null);
       setSelectedId(item?.id ?? null);
-      stage.current?.setPadding(padding(!!item));
-      stage.current?.setSelected(item?.id ?? null, { move: options.move ?? true });
-      stage.current?.setSpin(!item && !current.country);
-      if (item && !options.keepScope && !inScope(item, current)) {
-        // The breadcrumb follows the selection, so the directory always holds the selected row.
-        const next = { country: item.country || null, state: current.state ? item.state : null };
+      let next = current;
+      if (item) {
+        // The breadcrumb follows the selection, whichever way it was made: lamp, list, card or tour.
+        next = { country: item.country || null, state: item.state };
         setScope(next);
-        stage.current?.setFocusState(next.state);
+        overseasRest.current = false;
+        s?.setFocus(next);
+        s?.setHighlight(null);
       }
+      s?.setPadding(padding(!!item));
+      s?.setSelected(item?.id ?? null, { move: options.move ?? true });
+      // The card has gone: let the picture settle into the room it left.
+      if (!item) s?.refit();
+      s?.setSpin(!item && !next.country && !overseasRest.current);
     },
     [padding],
   );
@@ -451,29 +565,33 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
   const goScope = useCallback(
     (next: Scope, options: { byTour?: boolean } = {}) => {
       const { layer: current } = live.current;
+      const s = stage.current;
       if (!current) return;
+      overseasRest.current = false;
       setCrowd(null);
       setScope(next);
       const own = current.items.filter((i) => inScope(i, next));
-      stage.current?.setHighlight(null);
+      s?.setHighlight(null);
+      s?.setFocus(next);
       if (next.country && own.length === 1 && !options.byTour) {
-        // A country with one centre flies to it and opens its card (M2).
+        // A country with one centre flies to it, shows its land round it, and opens its card (M2).
         setSelectedId(own[0]!.id);
-        stage.current?.setFocusState(next.state);
-        stage.current?.setPadding(padding(true));
-        stage.current?.setSelected(own[0]!.id, { move: true });
-        stage.current?.setSpin(false);
+        setMode('overview');
+        s?.setPadding(padding(true));
+        s?.setSelected(own[0]!.id, { move: true, within: next });
+        s?.setSpin(false);
         return;
       }
       setSelectedId(null);
-      stage.current?.setPadding(padding(false));
-      stage.current?.setSelected(null);
-      stage.current?.setSpin(!next.country);
-      frameScope(next);
+      s?.setPadding(padding(false));
+      s?.setSelected(null);
+      s?.setSpin(!next.country);
+      if (!next.country) s?.world();
+      else s?.frame(next, { duration: next.state ? 1800 : next.country === current.home ? 2800 : undefined });
       // A state opens its directory; the tour never opens the directory (M7).
       if (!options.byTour) setMode(next.state ? 'directory' : 'overview');
     },
-    [frameScope, padding],
+    [padding],
   );
 
   const chooseCountry = (name: string) =>
@@ -488,39 +606,77 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     if (following) select(following.id);
   };
 
-  const showAll = () => {
-    if (!selected) return;
-    const target: Scope = { country: selected.country || null, state: selected.state };
-    setScope(target);
-    stage.current?.setFocusState(target.state);
-    setMode('directory');
-  };
-
   const switchLayer = (id: string) => {
     if (id === layerId) return;
     stopTour();
+    overseasRest.current = false;
     setLayerId(id);
     setScope(GLOBE);
     setSelectedId(null);
     setCrowd(null);
     setMode('overview');
     stage.current?.setPadding(padding(false));
-    stage.current?.setFocusState(null);
+    stage.current?.setFocus(GLOBE);
     stage.current?.world();
     stage.current?.setSpin(true);
   };
+
+  /**
+   * After a move by the visitor's own hand: make the panel say what the camera now shows.
+   * A selection always decides the breadcrumb, so with a card open only rolling up to the globe
+   * changes anything.
+   */
+  const reconcile = useCallback(() => {
+    const now = live.current;
+    const s = stage.current;
+    const camera = s?.debug();
+    if (!s || !camera || now.touring) return;
+    if (camera.globe) {
+      if (!now.scope.country && !now.selectedId) return;
+      // Rolled up into the globe: the breadcrumb is the globe again, and nothing is selected.
+      setScope(GLOBE);
+      setSelectedId(null);
+      setCrowd(null);
+      setMode('overview');
+      s.setFocus(GLOBE);
+      s.setPadding(padding(false));
+      s.setSelected(null);
+      s.refit();
+      s.setSpin(true);
+      return;
+    }
+    if (now.selectedId) return;
+    let scopeNow = now.scope;
+    // Left the state, then perhaps the country: step up a level at a time.
+    if (scopeNow.state && !s.regionInView(scopeNow)) scopeNow = { country: scopeNow.country, state: null };
+    if (scopeNow.country && !scopeNow.state && !s.regionInView(scopeNow)) scopeNow = GLOBE;
+    if (!scopeNow.country) {
+      // On the flat map with no country named: name the one whose light is nearest, if it is in the frame.
+      const near = now.items.find((i) => i.id === s.nearestLamp());
+      const guess: Scope | null = near?.country ? { country: near.country, state: null } : null;
+      if (guess && s.regionInView(guess)) scopeNow = guess;
+    }
+    if (scopeNow.country === now.scope.country && scopeNow.state === now.scope.state) return;
+    setScope(scopeNow);
+    s.setFocus(scopeNow);
+    if (!scopeNow.state && now.mode === 'directory' && now.scope.state) setMode('overview');
+  }, [padding]);
 
   /* --- The idle tour (M7) -------------------------------------------------- */
 
   const stopTour = useCallback(() => {
     lastTouch.current = performance.now();
-    if (!live.current.touring) return;
+    if (!live.current.touring) return false;
     tour.current.run += 1;
+    live.current.touring = false;
     setTouring(false);
     // Stops where it is: the camera stays, and so does whatever the tour was showing.
     stage.current?.stop();
     stage.current?.setHighlight(null);
-  }, []);
+    // Stopped in mid-flight, the camera may be somewhere the panel does not describe.
+    window.setTimeout(reconcile, 60);
+    return true;
+  }, [reconcile]);
 
   const startTour = useCallback(() => {
     const current = live.current.layer;
@@ -531,6 +687,9 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     const alive = () => tour.current.run === run;
     const wait = (ms: number) => new Promise<boolean>((resolve) => window.setTimeout(() => resolve(alive()), ms));
     const quick = prefersReducedMotion();
+    const params = new URLSearchParams(window.location.search);
+    // Harness only: start the tour's centre stops at this centre, whatever its coordinates.
+    const forced = params.has('spike') ? params.get('tourcentre') : null;
     const loop = async () => {
       while (alive()) {
         const home = current.home;
@@ -542,23 +701,30 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
         if (home && topState) {
           goScope({ country: home, state: topState.name }, { byTour: true });
           if (!(await wait(quick ? 600 : 2400))) return;
-          const pool = current.items.filter((i) => i.state === topState.name);
-          tour.current.centre = (tour.current.centre + 1) % pool.length;
-          const centre = pool[tour.current.centre];
-          if (centre) select(centre.id, { keepScope: true });
+          // Until the coordinates are surveyed, several centres are stored at one rounded point. The
+          // tour passes over those, so the stop it shows is a single clear lamp.
+          const shared = (item: MapItem) =>
+            current.items.some((o) => o !== item && o.coords[0] === item.coords[0] && o.coords[1] === item.coords[1]);
+          const pool = current.items.filter((i) => i.state === topState.name && !shared(i));
+          const forcedItem = tour.current.centre < 0 && forced ? current.items.find((i) => i.id === forced) : undefined;
+          tour.current.centre = (tour.current.centre + 1) % Math.max(pool.length, 1);
+          const centre = forcedItem ?? pool[tour.current.centre];
+          // The same call a row of the directory makes: breadcrumb, fan-out, ring, plate and card all follow.
+          if (centre) select(centre.id);
           if (!(await wait((quick ? 0 : 1600) + TOUR_REST_MS))) return;
         }
         goScope(GLOBE, { byTour: true });
         stage.current?.setSpin(false);
         if (!(await wait(quick ? 600 : 3600))) return;
-        const abroad = eastwardFrom(current);
-        if (abroad.length) {
-          tour.current.country = (tour.current.country + 1) % abroad.length;
-          const name = abroad[tour.current.country]!;
+        const away = eastwardFrom(current);
+        if (away.length) {
+          tour.current.country = (tour.current.country + 1) % away.length;
+          const name = away[tour.current.country]!;
           const own = current.items.filter((i) => i.country === name);
+          // The panel changes as the camera sets off, not when it arrives.
           setScope({ country: name, state: null });
           // Turn the globe to the country without leaving the globe, and name its lamps.
-          stage.current?.fit(own.map((i) => i.coords), { maxZoom: 2.75, minZoom: 2.75, duration: 2600 });
+          stage.current?.face(own.map((i) => i.coords), { duration: 2600 });
           stage.current?.setHighlight(own.map((i) => i.id));
           if (!(await wait((quick ? 0 : 2600) + TOUR_REST_MS))) return;
           stage.current?.setHighlight(null);
@@ -593,14 +759,19 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     const now = live.current;
     const s = stage.current;
     if (!s) return;
-    // After a remount (lost context, resize) put the visitor back where they were, without a flight.
+    // The map was made already looking at the right place (its `start`); this sets what is lit on it.
+    // After a remount (lost context, contrast, resize) it puts the visitor back where they were, without a flight.
+    s.setFocus(now.scope);
     if (now.selectedId) {
+      const sole = now.items.filter((i) => inScope(i, now.scope)).length === 1 && !now.scope.state;
       s.setPadding(padding(true));
-      s.setFocusState(now.scope.state);
-      s.setSelected(now.selectedId, { move: true });
-    } else if (now.scope.country) frameScope(now.scope);
-    else s.setSpin(true);
-  }, [frameScope, padding]);
+      s.setSelected(now.selectedId, { move: true, instant: true, within: sole ? now.scope : undefined });
+    } else if (now.scope.country) s.frame(now.scope, { instant: true });
+    else if (overseasRest.current && abroad) {
+      s.setHighlight(abroad.ids);
+      s.setSpin(false);
+    } else s.setSpin(true);
+  }, [padding, abroad]);
 
   const onContextLost = useCallback(() => {
     const now = performance.now();
@@ -622,7 +793,8 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     };
   }, []);
 
-  const focused = useRef<string | undefined>(undefined);
+  // A later change of `focusCentreId` (the scene was already open) selects that centre.
+  const focused = useRef<string | undefined>(opening.selectedId ?? undefined);
   useEffect(() => {
     if (!focusCentreId || focused.current === focusCentreId || !byId.has(focusCentreId)) return;
     if (!ready && !fallback) return;
@@ -630,7 +802,7 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     select(focusCentreId);
   }, [focusCentreId, ready, fallback, byId, select]);
 
-  if (!layer || !content) return null;
+  if (!layer) return null;
 
   /* --- What the panel says at this scope ------------------------------------ */
 
@@ -640,11 +812,13 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
   const place = scopeName(scope);
   const standfirst = !scope.country
     ? layer.standfirst
-    : scope.state
-      ? (layer.scopeStandfirst.state ?? layer.standfirst)
-      : scope.country === home
-        ? (layer.scopeStandfirst.home ?? layer.standfirst)
-        : (layer.scopeStandfirst.abroad ?? layer.standfirst);
+    : scoped.length === 1
+      ? ''
+      : scope.state
+        ? (layer.scopeStandfirst.state ?? layer.standfirst)
+        : scope.country === home
+          ? (layer.scopeStandfirst.home ?? layer.standfirst)
+          : (layer.scopeStandfirst.abroad ?? layer.standfirst);
   const crumbs: { label: string; scope: Scope }[] = [
     { label: t('map.crumb.globe'), scope: GLOBE },
     ...(scope.country ? [{ label: scope.country, scope: { country: scope.country, state: null } }] : []),
@@ -654,9 +828,52 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
     ? items.filter((i) => (selected.state ? i.state === selected.state : i.country === selected.country)).length
     : 0;
   const website = websiteLink();
+  const showStates = !!scope.country && stateGroups.length > 0;
   const hint = touring ? t('map.hint.tour') : fallback ? t('map.hint.still') : globe ? t('map.hint.globe') : t('map.hint.flat');
+  const nearest = nearestId && !touring && !fallback && ready && !selected ? (byId.get(nearestId) ?? null) : null;
+  // The hint is for the visitor who has not yet touched the map; after the first touch it steps back.
+  const hintOn = !nearest && (touring || fallback || !touched);
+  const design = designPadding(selected !== null || (crowd !== null && !fallback), multi);
+  const freeMiddle = design.left + (CANVAS_W - design.left - design.right) / 2;
+  const start: StageStart = selectedId
+    ? { kind: 'centre', id: selectedId }
+    : scope.country
+      ? { kind: 'region', scope }
+      : { kind: 'world', center: overseasRest.current ? abroad?.front : undefined };
 
-  const section = (children: ReactNode) => <div className="border-t border-line pt-5">{children}</div>;
+  const section = (children: ReactNode) => <div className="border-t border-line pt-4">{children}</div>;
+
+  /** The plate that switches the list and the chips sits directly above what it switches. */
+  const switcher = (
+    <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
+      <p className={labelRecipe}>
+        {mode === 'directory' ? t('map.directory') : showStates ? t('map.chips.states') : t('map.chips.countries')}
+      </p>
+      <button
+        type="button"
+        className={`${buttonSecondary} !min-h-16 !px-5`}
+        aria-pressed={mode === 'directory'}
+        onClick={() => setMode(mode === 'directory' ? 'overview' : 'directory')}
+        data-testid="map-mode"
+      >
+        {mode === 'directory' ? <LayoutGrid aria-hidden size={24} /> : <List aria-hidden size={24} />}
+        {mode === 'directory' ? t('map.overview') : t('map.directory')}
+      </button>
+    </div>
+  );
+
+  const zoomButton = (delta: 1 | -1, off: boolean) => (
+    <button
+      type="button"
+      className={`${buttonIcon} map-control !h-[72px] !w-[72px]`}
+      aria-label={delta > 0 ? t('map.zoomIn') : t('map.zoomOut')}
+      aria-disabled={off || undefined}
+      onClick={() => !off && stage.current?.zoomBy(delta)}
+      data-testid={delta > 0 ? 'map-zoom-in' : 'map-zoom-out'}
+    >
+      {delta > 0 ? <Plus aria-hidden size={30} /> : <Minus aria-hidden size={30} />}
+    </button>
+  );
 
   return (
     <div
@@ -665,19 +882,27 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
       data-ready={ready || fallback}
       data-regime={fallback ? 'still' : globe ? 'globe' : 'flat'}
       data-touring={touring}
-      onPointerDownCapture={() => {
+      onPointerDownCapture={(e) => {
         lastTouch.current = performance.now();
+        if (!touched) setTouched(true);
+        // A touch stops the tour. On the bare map that is all it does; on a control it also presses the control.
+        if (stopTour() && (e.target as Element).closest?.('.map-gl')) stage.current?.swallowTap();
       }}
     >
-      {!fallback && (
+      {!fallback && content && (
         <MapStage
           key={`${fit.k.toFixed(3)}:${mapKey}`}
           ref={stage}
           k={fit.k}
           content={content}
           padding={padding(selectedId !== null)}
+          start={start}
           onPick={(id) => select(id)}
+          onRegion={(region) => goScope(region)}
           onRegime={setGlobe}
+          onView={setView}
+          onNearest={setNearestId}
+          onSettle={reconcile}
           onGesture={() => {
             lastTouch.current = performance.now();
           }}
@@ -696,6 +921,7 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
               items={items}
               scope={scope}
               selectedId={selectedId}
+              home={home}
               onPick={(id) => select(id)}
               onScope={(s) => goScope(s)}
               onCrowd={setCrowd}
@@ -704,28 +930,12 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
 
           {/* Left panel: where you are, what it is, and the ways in. */}
           <section
-            className={`${panel} pointer-events-auto absolute flex flex-col gap-4 p-7 shadow-3`}
-            style={{ left: EDGE, top: EDGE, width: PANEL_W, height: CANVAS_H - 2 * EDGE }}
+            className={`${panel} pointer-events-auto absolute flex flex-col gap-3.5 px-7 pb-6 pt-5 shadow-3`}
+            style={{ left: EDGE, top: EDGE, width: PANEL_W, height: CANVAS_H - EDGE - FOOT_H - GAP }}
             data-testid="map-panel"
+            data-map-obstacle=""
           >
-            <div className="flex items-center justify-between gap-3">
-              <button type="button" className={`${buttonSecondary} !min-h-16 !px-5`} onClick={onExit} data-testid="map-exit">
-                <ArrowLeft aria-hidden size={24} />
-                {t('nav.back')}
-              </button>
-              <button
-                type="button"
-                className={`${buttonSecondary} !min-h-16 !px-5`}
-                aria-pressed={mode === 'directory'}
-                onClick={() => setMode(mode === 'directory' ? 'overview' : 'directory')}
-                data-testid="map-mode"
-              >
-                {mode === 'directory' ? <LayoutGrid aria-hidden size={24} /> : <List aria-hidden size={24} />}
-                {mode === 'directory' ? t('map.overview') : t('map.directory')}
-              </button>
-            </div>
-
-            <nav className="-my-1 flex min-h-16 flex-wrap items-center" aria-label={t('map.crumb.label')} data-testid="map-crumbs">
+            <nav className="-mb-1.5 flex min-h-16 flex-wrap items-center" aria-label={t('map.crumb.label')} data-testid="map-crumbs">
               <FlameMark size={22} className="mr-2.5" />
               {crumbs.map((crumb, i) => {
                 const current = i === crumbs.length - 1;
@@ -751,7 +961,7 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
             </nav>
 
             <header>
-              <h1 className="flex items-baseline gap-4 text-headline text-ink">
+              <h1 className="flex items-baseline gap-4 text-headline text-ink" data-testid="map-headline">
                 <span className="min-w-0">{place ?? layer.headline}</span>
                 {place && (
                   <span className="font-display text-accent-ink" style={{ fontFeatureSettings: '"lnum", "tnum"' }} data-testid="map-count">
@@ -759,83 +969,69 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
                   </span>
                 )}
               </h1>
-              {mode === 'overview' && standfirst && <p className="mt-2.5 text-body text-ink">{standfirst}</p>}
+              {mode === 'overview' && standfirst && <p className="mt-2 text-body text-ink">{standfirst}</p>}
             </header>
 
             {mode === 'overview' ? (
               <>
                 {!scope.country &&
                   section(
-                    <dl className="flex divide-x divide-line">
+                    <dl className="flex divide-x divide-line" data-testid="map-counters">
                       {layer.counters.map((counter, i) => (
                         <div key={counter.label} className={i === 0 ? 'flex-1 pr-5' : 'flex-1 pl-5'}>
                           <dd
-                            className="font-display text-[68px] font-[560] leading-[72px] text-accent-ink"
+                            className="font-display text-[60px] font-[560] leading-[62px] text-accent-ink"
                             style={{ fontFeatureSettings: '"lnum", "tnum"' }}
                           >
-                            <CountUp value={counter.value} run={ready || fallback} />
+                            <CountUp value={counter.value} run={ready} still={fallback} />
                           </dd>
-                          <dt className="mt-1 text-[19px] leading-[25px] text-ink-muted">{counter.label}</dt>
+                          <dt className="mt-1 text-[19px] leading-[24px] text-ink-muted">{counter.label}</dt>
                         </div>
                       ))}
                     </dl>,
                   )}
-                {section(
-                  scope.country && stateGroups.length ? (
-                    <Chips groups={stateGroups} selected={scope.state} onChoose={chooseState} />
-                  ) : (
-                    <Chips groups={countryGroups} selected={scope.country} onChoose={chooseCountry} />
-                  ),
-                )}
-                {scope.country && !fallback && (
-                  <ul className="flex flex-col gap-3 border-t border-line pt-5 text-[19px] leading-[25px] text-ink-muted">
-                    <li className="flex items-center gap-4">
-                      <span className="grid w-11 shrink-0 place-items-center">
-                        <span className="h-[18px] w-[18px] rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)] shadow-[0_0_10px_var(--map-pin-glow)]" />
-                      </span>
-                      {t('map.legend.one')}
-                    </li>
-                    <li className="flex items-center gap-4">
-                      <span
-                        className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)] font-display text-[21px] font-[620] leading-none text-on-accent"
-                        style={{ fontFeatureSettings: '"lnum", "tnum"' }}
-                      >
-                        9
-                      </span>
-                      {t('map.legend.many')}
-                    </li>
-                  </ul>
+                {switcher}
+                {showStates ? (
+                  <Chips groups={stateGroups} selected={scope.state} onChoose={chooseState} />
+                ) : (
+                  <Chips groups={countryGroups} selected={scope.country} onChoose={chooseCountry} />
                 )}
                 <div className="flex-1" />
                 {website && (
-                  <div className="flex items-center gap-4 border-t border-line pt-5">
-                    <div className="shrink-0 rounded-sm border border-line-strong p-1.5" style={{ background: 'var(--color-ink)' }}>
+                  <div className="flex items-center gap-4 border-t border-line pt-4">
+                    <div className="map-qr shrink-0 rounded-sm p-1.5" data-testid="map-qr">
                       <QRCodeSVG
                         value={website.url}
-                        size={96}
+                        size={84}
                         level="M"
                         marginSize={1}
-                        bgColor={readToken('--color-ink')}
+                        bgColor={readToken('--color-ink-faint')}
                         fgColor={readToken('--color-on-accent')}
                         title={t('label.qrTitle', { title: website.label })}
+                        // Redrawn when the contrast changes: the tile takes its two tones from the tokens.
+                        key={String(contrast)}
                       />
                     </div>
-                    <p className="text-[19px] leading-[25px] text-ink-muted">{website.caption}</p>
+                    <p className="text-[19px] leading-[24px] text-ink-muted">{website.caption}</p>
                   </div>
                 )}
               </>
             ) : (
-              <Directory items={scoped} selectedId={selectedId} onPick={(id) => select(id)} />
+              <>
+                {switcher}
+                <Directory items={scoped} selectedId={selectedId} onPick={(id) => select(id)} />
+              </>
             )}
           </section>
 
-          {layers.length > 1 && (
+          {multi && (
             <div
               className={`${panel} pointer-events-auto absolute flex gap-1 p-1 shadow-2`}
-              style={{ left: EDGE + PANEL_W + 32, top: EDGE }}
+              style={{ left: EDGE + PANEL_W + EDGE, top: EDGE }}
               role="radiogroup"
               aria-label={t('map.layers')}
               data-testid="map-layers"
+              data-map-obstacle=""
             >
               {layers.map((l) => (
                 <button
@@ -858,42 +1054,45 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
             </div>
           )}
 
+          {/* The camera: a column at the right edge at mid-height, where a standing visitor's hand is. It never moves. */}
           {!fallback && (
-            <div className="pointer-events-auto absolute flex items-center gap-3" style={{ right: EDGE, top: EDGE }}>
-              <button type="button" className={buttonSecondary} onClick={() => goScope(GLOBE)} data-testid="map-reset">
-                <GlobeIcon aria-hidden size={26} />
-                {t('map.wholeGlobe')}
-              </button>
+            <div
+              className="pointer-events-auto absolute flex flex-col items-center gap-3"
+              style={{ right: EDGE, top: (CANVAS_H - FOOT_H) / 2 - (3 * CONTROL + 24) / 2 }}
+              data-testid="map-controls"
+              data-map-obstacle=""
+            >
+              {zoomButton(1, view.atMax)}
+              {zoomButton(-1, view.atMin)}
               <button
                 type="button"
-                className={`${buttonIcon} !h-[72px] !w-[72px]`}
-                aria-label={t('map.zoomOut')}
-                onClick={() => stage.current?.zoomBy(-1)}
-                data-testid="map-zoom-out"
+                className={`${buttonIcon} map-control !h-[72px] !w-[72px]`}
+                aria-label={t('map.wholeGlobe')}
+                onClick={() => goScope(GLOBE)}
+                data-testid="map-reset"
               >
-                <Minus aria-hidden size={30} />
-              </button>
-              <button
-                type="button"
-                className={`${buttonIcon} !h-[72px] !w-[72px]`}
-                aria-label={t('map.zoomIn')}
-                onClick={() => stage.current?.zoomBy(1)}
-                data-testid="map-zoom-in"
-              >
-                <Plus aria-hidden size={30} />
+                <GlobeIcon aria-hidden size={30} />
               </button>
             </div>
           )}
 
           {selected && (
-            <DetailCard key={selected.id} item={selected} groupCount={groupCount} onClose={() => select(null)} onAll={showAll} onNext={next} />
+            <DetailCard
+              key={selected.id}
+              item={selected}
+              groupCount={groupCount}
+              onClose={() => select(null)}
+              onAll={() => setMode('directory')}
+              onNext={next}
+            />
           )}
 
           {crowd && !selected && (
             <aside
               className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-7 shadow-3`}
-              style={{ right: EDGE, top: fallback ? EDGE : TOP, width: CARD_W, maxHeight: CANVAS_H - TOP - FOOT - 24 }}
+              style={{ right: fallback ? EDGE : CARD_RIGHT, top: EDGE, width: CARD_W, maxHeight: CANVAS_H - EDGE - FOOT_H - GAP - EDGE }}
               data-testid="map-crowd"
+              data-map-obstacle=""
             >
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-title text-ink">{t('map.crowd.title', { n: crowd.length })}</h2>
@@ -905,19 +1104,89 @@ export function MapScene({ onExit, focusCentreId, layers: layersProp }: MapScene
             </aside>
           )}
 
+          {/* How to touch, in the middle of the free map area. It steps back after the first touch. */}
           <p
-            className="absolute flex h-14 items-center gap-3 rounded-full border border-line-strong bg-surface-raised px-6 text-body text-ink shadow-2"
-            style={{ right: EDGE, bottom: EDGE } as CSSProperties}
+            className={
+              'map-fade absolute flex -translate-x-1/2 items-center gap-3 rounded-full border border-line-strong ' +
+              'bg-surface-raised px-7 whitespace-nowrap text-ink shadow-2 ' +
+              (globe && !fallback ? 'text-body-lg' : 'text-body')
+            }
+            style={{ left: freeMiddle, bottom: FOOT_H + GAP, height: HINT_H }}
+            data-on={hintOn}
             data-testid="map-hint"
+            data-map-obstacle={hintOn ? '' : undefined}
           >
             <FlameMark size={22} />
             {hint}
           </p>
+
+          {/* No light in view: the way back to the nearest one. */}
+          {nearest && (
+            <button
+              type="button"
+              className={`${buttonSecondary} map-arrive pointer-events-auto absolute !min-h-16 -translate-x-1/2 !rounded-full !px-7`}
+              style={{ left: freeMiddle, bottom: FOOT_H + GAP - 4 }}
+              onClick={() => stage.current?.goTo(nearest.id)}
+              data-testid="map-nearest"
+              data-map-obstacle=""
+            >
+              <FlameMark size={22} />
+              {t('map.nearest', { name: nearest.name })}
+              <ArrowRight aria-hidden size={24} />
+            </button>
+          )}
+
+          {/* The foot strip: the way back where it is on every other screen, with Home and Contrast beside it. */}
+          <footer
+            className="pointer-events-auto absolute inset-x-0 bottom-0 flex items-center gap-4 border-t border-line-strong bg-surface-sunk px-12"
+            style={{ height: FOOT_H }}
+            data-testid="map-foot"
+            data-map-obstacle=""
+          >
+            <button type="button" className={`${buttonSecondary} max-w-[560px] !px-6`} onClick={onExit} data-testid="map-exit">
+              <ArrowLeft aria-hidden size={24} className="shrink-0" />
+              <span className="truncate py-1">{returnLabel ? t('nav.backTo', { title: returnLabel }) : t('nav.back')}</span>
+            </button>
+            {onHome && (
+              <button type="button" className={`${buttonSecondary} !px-6`} onClick={onHome} data-testid="map-home">
+                <Home aria-hidden size={24} />
+                {t('nav.home')}
+              </button>
+            )}
+            {onToggleContrast && (
+              <button
+                type="button"
+                className={`${buttonSecondary} !px-6`}
+                aria-pressed={contrast}
+                onClick={onToggleContrast}
+                data-testid="map-contrast"
+              >
+                <Contrast aria-hidden size={24} />
+                {t('nav.contrast')}
+              </button>
+            )}
+            <div className="flex-1" />
+            {!fallback && (
+              // What the marks mean. Read, not touched: drawn small and flat, with no brass edge.
+              <ul className="flex items-center gap-8 text-[19px] leading-[24px] text-ink-muted" data-testid="map-legend">
+                <li className="flex items-center gap-3">
+                  <span className="h-[22px] w-[22px] shrink-0 rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)]" />
+                  {t('map.legend.one')}
+                </li>
+                <li className="flex items-center gap-3">
+                  <span
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)] font-display text-[19px] font-[620] leading-none text-on-accent opacity-60"
+                    style={{ fontFeatureSettings: '"lnum", "tnum"' }}
+                  >
+                    9
+                  </span>
+                  {t('map.legend.many')}
+                </li>
+              </ul>
+            )}
+          </footer>
         </div>
       </div>
-
-      {/* While the map tours itself the first touch only stops it: it is consumed here and presses nothing. */}
-      {touring && <div className="absolute inset-0 z-10" data-testid="map-tour-catcher" onPointerDown={stopTour} />}
     </div>
   );
 }

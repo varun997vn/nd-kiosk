@@ -1,23 +1,28 @@
 /**
  * Overlay O2, the Lightbox: one photograph at full frame with its caption
- * and credit, paged by arrows or a swipe; and the same frame for an enlarged
- * QR code with its caption and its address in text. Covers the whole frame.
+ * and credit, paged by the arrows beneath it or a swipe; and the same frame
+ * for an enlarged QR code with its caption and its address in text. Covers
+ * the whole frame.
  *
- * A photograph is never enlarged beyond 1.3x its original width, so a small
- * picture stays a sharp plate in the middle rather than a soft full bleed.
+ * Every control is in one row at the foot of the frame, where the foot strip
+ * is on every other screen: previous, position, next and a Close plate. A
+ * touch outside the picture also closes.
+ *
+ * Only a reviewed caption is printed. A slot's `subject` describes the
+ * picture for someone who cannot see it and is never shown to a visitor.
  */
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Media, mediaMeta } from '../../components/ui/Media.tsx';
-import { buttonIcon, label as labelRecipe } from '../../theme/recipes.ts';
+import { buttonIcon, buttonSecondary, label as labelRecipe } from '../../theme/recipes.ts';
 import { link as linkOf, t } from '../content.ts';
 import { motionTokens } from '../motion.ts';
 import { useStore } from '../store.tsx';
-import { fitBox } from '../ui.tsx';
+import { fitBox, frameOf } from '../ui.tsx';
 import { QRCode } from './QRWall.tsx';
 
-function Frame({ children, label }: { children: React.ReactNode; label: string }) {
+function Frame({ children, label, controls }: { children: React.ReactNode; label: string; controls?: React.ReactNode }) {
   const { dispatch } = useStore();
   const m = motionTokens();
   const close = () => dispatch({ type: 'closeOverlay' });
@@ -25,7 +30,7 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
     <motion.div
       role="dialog"
       aria-label={label}
-      className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-surface"
+      className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-surface pb-28"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -34,9 +39,14 @@ function Frame({ children, label }: { children: React.ReactNode; label: string }
       {/* a touch outside the picture closes */}
       <button type="button" aria-label={t('action.close')} onClick={close} className="absolute inset-0 h-full w-full cursor-default" />
       {children}
-      <button type="button" className={`${buttonIcon} absolute top-8 right-10 h-[72px] w-[72px]`} aria-label={t('action.close')} onClick={close}>
-        <X size={30} aria-hidden="true" />
-      </button>
+      {/* the way back, within reach: one row where the foot strip is */}
+      <div className="absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-5">
+        {controls}
+        <button type="button" className={buttonSecondary} onClick={close}>
+          <X size={26} aria-hidden="true" />
+          {t('action.close')}
+        </button>
+      </div>
     </motion.div>
   );
 }
@@ -46,12 +56,32 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
   const start = useRef<number | null>(null);
   const id = media[index] ?? media[0]!;
   const meta = mediaMeta(id);
-  const box = fitBox(id, 1560, 800);
+  const frame = frameOf(id);
+  // A photograph with enough pixels fills the frame; a small one stays a sharp plate.
+  const large = Math.max(meta.width ?? 0, meta.height ?? 0) >= 1000;
+  const box = fitBox(id, 1500 - frame.pad, 800 - frame.pad, 1.5, large ? 1.5 : 1.3);
   const page = (step: number) => dispatch({ type: 'lightboxPage', index: (index + step + media.length) % media.length });
   const many = media.length > 1;
 
   return (
-    <Frame label={meta.caption ?? meta.subject}>
+    <Frame
+      label={meta.caption ?? meta.subject}
+      controls={
+        many && (
+          <>
+            <button type="button" className={`${buttonIcon} h-[72px] w-[72px]`} aria-label={t('action.previousPhoto')} onClick={() => page(-1)}>
+              <ChevronLeft size={32} aria-hidden="true" />
+            </button>
+            <span className={`${labelRecipe} min-w-[230px] text-center [font-feature-settings:'lnum','tnum']`}>
+              {t('label.photoOf', { n: index + 1, total: media.length })}
+            </span>
+            <button type="button" className={`${buttonIcon} mr-6 h-[72px] w-[72px]`} aria-label={t('action.nextPhoto')} onClick={() => page(1)}>
+              <ChevronRight size={32} aria-hidden="true" />
+            </button>
+          </>
+        )
+      }
+    >
       <figure
         className="relative z-10 flex flex-col items-center"
         onPointerDown={(e) => (start.current = e.clientX)}
@@ -61,43 +91,37 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
           if (many && Math.abs(dx) > 80) page(dx < 0 ? 1 : -1);
         }}
       >
-        <div className="shrine" style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as React.CSSProperties}>
-          <Media key={id} id={id} displayWidth={box.width} className="lamp-raise block h-[var(--h)] w-[var(--w)]" />
+        <div className={frame.className} style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as React.CSSProperties}>
+          <Media key={id} id={id} displayWidth={box.width} displayHeight={box.height} className="lamp-raise block h-[var(--h)] w-[var(--w)]" />
         </div>
-        <figcaption className="mt-6 flex max-w-[1200px] flex-col items-center gap-1 text-center">
-          <span className="text-body-lg text-ink">{meta.caption ?? meta.subject}</span>
-          {meta.credit && <span className="text-[length:var(--text-label)] text-ink-muted">{meta.credit}</span>}
-          {many && <span className={labelRecipe}>{t('label.photoOf', { n: index + 1, total: media.length })}</span>}
-        </figcaption>
+        {(meta.caption || meta.credit) && (
+          <figcaption className="mt-5 flex max-w-[1200px] flex-col items-center gap-1 text-center">
+            {meta.caption && <span className="text-body-lg text-ink">{meta.caption}</span>}
+            {meta.credit && <span className="text-[length:var(--text-label)] text-ink-muted">{meta.credit}</span>}
+          </figcaption>
+        )}
       </figure>
-      {many && (
-        <>
-          <button type="button" className={`${buttonIcon} absolute top-1/2 left-10 z-10 h-[76px] w-[76px] -translate-y-1/2`} aria-label={t('action.previousPhoto')} onClick={() => page(-1)}>
-            <ChevronLeft size={34} aria-hidden="true" />
-          </button>
-          <button type="button" className={`${buttonIcon} absolute top-1/2 right-10 z-10 h-[76px] w-[76px] -translate-y-1/2`} aria-label={t('action.nextPhoto')} onClick={() => page(1)}>
-            <ChevronRight size={34} aria-hidden="true" />
-          </button>
-        </>
-      )}
     </Frame>
   );
 }
+
+/** An address that may break only after a slash or a full stop, so it can be read off and typed. */
+const breakable = (address: string) => address.replace(/([/.])(?=.)/g, '$1​');
 
 /** An enlarged code: 640 px, its caption, and the address in text so it can be typed. */
 export function QRLightbox({ linkId }: { linkId: string }) {
   const link = linkOf(linkId);
   return (
     <Frame label={link.label}>
-      <div className="relative z-10 flex items-center gap-16">
-        <div className="shrine">
+      <div className="relative z-10 flex items-center justify-center gap-16 px-16">
+        <div className="shrine shrink-0">
           <QRCode linkId={linkId} size={640} />
         </div>
-        <div className="flex max-w-[520px] flex-col gap-4">
+        <div className="flex w-[560px] flex-col gap-4">
           <p className={labelRecipe}>{t('label.scan')}</p>
           <h2 className="text-display-lg text-ink">{link.label}</h2>
           <p className="text-body-lg text-ink">{link.caption}</p>
-          <p className="text-body-lg font-semibold break-all text-accent-ink">{link.url}</p>
+          <p className="text-body-lg font-semibold text-accent-ink">{breakable(link.url)}</p>
         </div>
       </div>
     </Frame>

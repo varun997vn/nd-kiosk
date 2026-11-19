@@ -62,7 +62,7 @@ export interface MapLayer {
   items: MapItem[];
   /** The country most items are in: arcs start here and the tour comes back here. */
   home: string | null;
-  /** Arcs run from here to every item outside `home`. Null draws none. */
+  /** Arcs run from this one point (the middle of the home country's items) to every item outside `home`. Null draws none. */
   arcOrigin: LonLat | null;
 }
 
@@ -143,11 +143,18 @@ function finishLayer(
   const { counterLabels, ...layer } = base;
   const groups = countries(layer.items);
   const home = groups[0]?.name ?? null;
-  const first = layer.items.find((i) => i.country === home);
+  const own = layer.items.filter((i) => i.country === home);
+  // One shared origin for every arc: the middle of the home country's centres. A point to draw from, not a centre.
+  const origin: LonLat | null = own.length
+    ? [
+        Math.round((own.reduce((a, i) => a + i.coords[0], 0) / own.length) * 100) / 100,
+        Math.round((own.reduce((a, i) => a + i.coords[1], 0) / own.length) * 100) / 100,
+      ]
+    : null;
   return {
     ...layer,
     home,
-    arcOrigin: groups.length > 1 && first ? first.coords : null,
+    arcOrigin: groups.length > 1 ? origin : null,
     counters: [
       { value: layer.items.length, label: counterLabels[0] },
       ...(groups.length > 1 ? [{ value: groups.length, label: counterLabels[1] }] : []),
@@ -217,6 +224,26 @@ export function buildLayers(): MapLayer[] {
   ];
   return layers.filter((layer) => layer.items.length > 0);
 }
+
+/**
+ * Centres that stand in a major city and are named after it. When such a
+ * centre's own label is not shown (its lamp is set aside because another
+ * state is the subject), its name is drawn quietly as a place name, so the
+ * map keeps its bearings. The position is the centre's own stored one;
+ * no city is placed that the content does not already place.
+ */
+export const MAJOR_CITIES = [
+  'madurai',
+  'trichy',
+  'salem',
+  'thanjavur',
+  'tirunelveli',
+  'tuticorin',
+  'cuddalore',
+  'bengaluru',
+  'hubbali',
+  'ernakulam',
+];
 
 /* --- Scope: where in the breadcrumb the visitor is ------------------------ */
 

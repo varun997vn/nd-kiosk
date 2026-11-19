@@ -14,6 +14,7 @@ import type { FeatureCollection } from 'geojson';
 import type {
   DataDrivenPropertyValueSpecification,
   ExpressionSpecification,
+  LayerSpecification,
   StyleSpecification,
 } from 'maplibre-gl';
 import { graticule } from './geo.ts';
@@ -27,6 +28,14 @@ import { withAlpha, type MapTokens } from './tokens.ts';
  */
 export const GLOBE_UNTIL_ZOOM = 2.9;
 export const FLAT_FROM_ZOOM = 4.1;
+/** Numbered discs replace merged lamps from here: the last moments of the fly-in to India. */
+export const DISCS_FROM_ZOOM = 3.85;
+/** Where India has more than filled the frame and a state is the subject. The India glow is half as wide by here. */
+export const STATE_LEVEL_ZOOM = 5.3;
+
+/** The home globe's zoom, where lamps are at their smallest. */
+export const WORLD_ZOOM = 2.55;
+const WORLD_LAMPS_ZOOM = WORLD_ZOOM;
 
 export const LAMPS_SOURCE = 'lamps';
 export const ARCS_SOURCE = 'arcs';
@@ -34,7 +43,7 @@ export const LAMP_LAYER = 'lamp-core';
 /** Three glow layers, one per breathing phase, so the globe glitters out of step. */
 export const GLOW_LAYERS = ['lamp-glow-0', 'lamp-glow-1', 'lamp-glow-2'] as const;
 export const ARC_LAYERS = ['arcs-glow', 'arcs'] as const;
-export const STATE_FOCUS_LAYER = 'state-focus';
+export const STATE_FOCUS_LAYERS = ['state-focus', 'state-focus-border'] as const;
 
 const geo = (file: string) => new URL(`geo/${file}`, document.baseURI).href;
 
@@ -45,6 +54,8 @@ export type StyleInput = {
   arcs: FeatureCollection;
   /** ISO codes of countries (other than the home country) to light a little. */
   litCountries: string[];
+  /** The theme's glow multiplier (--glow-opacity). 0 in high contrast: no glow is drawn anywhere on the map. */
+  glow: number;
 };
 
 type Num = DataDrivenPropertyValueSpecification<number>;
@@ -53,38 +64,59 @@ const lit: ExpressionSpecification = ['boolean', ['feature-state', 'lit'], true]
 const clustered: ExpressionSpecification = ['boolean', ['feature-state', 'clustered'], false];
 const active: ExpressionSpecification = ['boolean', ['feature-state', 'active'], false];
 const bright: ExpressionSpecification = ['boolean', ['feature-state', 'bright'], false];
+const dim: ExpressionSpecification = ['boolean', ['feature-state', 'dim'], false];
+const abroad: ExpressionSpecification = ['boolean', ['get', 'abroad'], false];
 
-/** Opacity of a lamp: unlit and merged lamps are not drawn at all. */
+/** How strongly a lamp outside the chosen state, or one that has slid under a panel, is drawn. */
+export const DIM = 0.35;
+
+/** Opacity of a lamp's disc: unlit and merged lamps are not drawn at all, set-aside ones are drawn faintly. */
 export const lampOpacity = (base: number): ExpressionSpecification => [
   'case',
   clustered,
   0,
   ['!', lit],
   0,
+  ['all', dim, ['!', active]],
+  base * DIM,
   base,
 ];
 
+/** Opacity of a lamp's halo. A set-aside lamp has none: it must not compete with the lamps that are the subject. */
+export const haloOpacity = (base: number): ExpressionSpecification => [
+  'case',
+  clustered,
+  0,
+  ['!', lit],
+  0,
+  ['all', dim, ['!', active]],
+  0,
+  base,
+];
+
+/** The far end of an arc is drawn at this strength; the Indian end at none. */
+const ARC_HEAD = 0.7;
+/** Up to here along its length an arc is not drawn at all, so nothing crosses India. */
+const ARC_CLEAR_UNTIL = 0.16;
+
 /**
- * The arcs' gradient at draw-in progress `p` (0 to 1). Each arc is faint
- * where it leaves India, so the country's outline is not crossed out, and
- * brightest at its head.
+ * An arc's gradient at draw-in progress `p` (0 to 1). Each arc is clear
+ * where it leaves India and strengthens steadily to its far end, so it reads
+ * as arriving at a centre, not as a ray leaving India. `from` moves the
+ * clear stretch further out (the wide glow layer starts well out at sea).
  */
-export function arcGradient(color: string, p: number): ExpressionSpecification {
+export function arcGradient(color: string, p: number, from = ARC_CLEAR_UNTIL, strength = ARC_HEAD): ExpressionSpecification {
   const clear = withAlpha(color, 0);
-  if (p <= 0.001) return ['interpolate', ['linear'], ['line-progress'], 0, clear, 1, clear];
+  if (p <= from + 0.02) return ['interpolate', ['linear'], ['line-progress'], 0, clear, 1, clear];
   const head = Math.min(p, 1);
-  const stops: (number | string)[] = [0, clear];
-  const lead = Math.min(0.07, head * 0.5);
-  stops.push(lead, withAlpha(color, 0.28));
-  if (head < 0.985) {
-    stops.push(head, withAlpha(color, 0.95), Math.min(head + 0.012, 0.999), clear, 1, clear);
-  } else {
-    stops.push(1, withAlpha(color, 0.9));
-  }
+  const at = withAlpha(color, strength * ((head - from) / (1 - from)));
+  const stops: (number | string)[] = [0, clear, from, clear];
+  if (head < 0.985) stops.push(head, at, Math.min(head + 0.012, 0.999), clear, 1, clear);
+  else stops.push(1, withAlpha(color, strength));
   return ['interpolate', ['linear'], ['line-progress'], ...stops] as ExpressionSpecification;
 }
 
-export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries }: StyleInput): StyleSpecification {
+export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries, glow }: StyleInput): StyleSpecification {
   const shift = Math.log2(k);
   const z = (design: number) => design + shift;
 
@@ -92,13 +124,20 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries }: 
   const byZoom = (stops: [number, number][], scale = k): ExpressionSpecification =>
     ['interpolate', ['linear'], ['zoom'], ...stops.flatMap(([zoom, v]) => [z(zoom), v * scale])] as ExpressionSpecification;
 
-  /** As byZoom, with each stop multiplied by a per-lamp factor (zoom must stay the outer expression). */
-  const lampSize = (stops: [number, number][], grow: number): Num =>
+  /**
+   * A lamp's radius by zoom, in design px (zoom must stay the outer expression). On the globe a
+   * lamp abroad is drawn a little larger than one at home, so a single centre in Fiji is as easy
+   * to find as the crowd in southern India; on the flat map every lamp is the same size.
+   */
+  const lampSize = (stops: [number, number, number][], grow: number): Num =>
     [
       'interpolate',
       ['linear'],
       ['zoom'],
-      ...stops.flatMap(([zoom, v]) => [z(zoom), ['*', ['case', active, grow, bright, (grow + 1) / 2, 1], v * k]]),
+      ...stops.flatMap(([zoom, home, away]) => [
+        z(zoom),
+        ['*', ['case', active, grow, bright, (grow + 1) / 2, 1], ['case', abroad, away * k, home * k]],
+      ]),
     ] as ExpressionSpecification;
 
   const globeOnly = byZoom(
@@ -108,6 +147,261 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries }: 
     ],
     1,
   );
+
+  /**
+   * India's glow: three soft lines stacked on the simplified mainland line (india-glow.json),
+   * round-joined, each blurred by less than half its width so no corner can throw a spike.
+   * Widths are for the India level; they are narrower on the globe and half as wide by the
+   * state level. The islands have no glow at all: on this map a point of light is a centre.
+   */
+  const glowLine = (id: string, width: number, opacity: number): LayerSpecification => ({
+    id,
+    type: 'line',
+    source: 'india-glow',
+    layout: { 'line-join': 'round', 'line-cap': 'round' },
+    paint: {
+      'line-color': tokens['india-outline'],
+      'line-width': byZoom([
+        [2.4, width * 0.4],
+        [FLAT_FROM_ZOOM, width],
+        [STATE_LEVEL_ZOOM + 1, width * 0.5],
+      ]),
+      'line-blur': byZoom([
+        [2.4, width * 0.4 * 0.45],
+        [FLAT_FROM_ZOOM, width * 0.45],
+        [STATE_LEVEL_ZOOM + 1, width * 0.5 * 0.45],
+      ]),
+      'line-opacity': opacity * glow,
+    },
+  });
+
+  /** An arc is shown only while its far end faces the viewer (`vis`, set by MapStage as the globe turns). */
+  const arcOpacity = (strength: number): ExpressionSpecification =>
+    [
+      'interpolate',
+      ['linear'],
+      ['zoom'],
+      z(GLOBE_UNTIL_ZOOM),
+      ['*', ['number', ['feature-state', 'vis'], 0], strength],
+      z(FLAT_FROM_ZOOM - 0.2),
+      0,
+    ] as ExpressionSpecification;
+
+  const layers: LayerSpecification[] = [
+    { id: 'ocean', type: 'background', paint: { 'background-color': tokens.ocean } },
+    {
+      id: 'graticule',
+      type: 'line',
+      source: 'graticule',
+      maxzoom: z(FLAT_FROM_ZOOM),
+      paint: { 'line-color': tokens.graticule, 'line-width': 1 * k, 'line-opacity': globeOnly },
+    },
+    {
+      id: 'land',
+      type: 'fill',
+      source: 'land',
+      paint: { 'fill-color': tokens.land, 'fill-outline-color': withAlpha(tokens.border, 0.55) },
+    },
+    {
+      // Countries that have centres stand a little nearer the lamp than the rest.
+      id: 'countries-lit',
+      type: 'fill',
+      source: 'world',
+      filter: ['in', ['get', 'iso'], ['literal', litCountries]],
+      paint: { 'fill-color': tokens.india, 'fill-opacity': 0.32, 'fill-antialias': false },
+    },
+    { id: 'india', type: 'fill', source: 'india', paint: { 'fill-color': tokens.india } },
+    {
+      // The chosen state, lit.
+      id: STATE_FOCUS_LAYERS[0],
+      type: 'fill',
+      source: 'states',
+      filter: ['==', ['get', 'name'], ''],
+      paint: { 'fill-color': tokens.region, 'fill-antialias': false },
+    },
+    {
+      id: 'country-borders',
+      type: 'line',
+      source: 'country-borders',
+      paint: {
+        'line-color': tokens.border,
+        'line-width': byZoom([
+          [1, 0.5],
+          [6, 1.2],
+        ]),
+        'line-opacity': glow > 0 ? 0.6 : 1,
+      },
+    },
+    {
+      id: 'district-borders',
+      type: 'line',
+      source: 'district-borders',
+      minzoom: z(5.6),
+      paint: {
+        'line-color': tokens['border-minor'],
+        'line-width': 0.8 * k,
+        'line-opacity': byZoom(
+          [
+            [5.6, 0],
+            [6.6, 0.34],
+          ],
+          1,
+        ),
+      },
+    },
+    {
+      id: 'state-borders',
+      type: 'line',
+      source: 'state-borders',
+      minzoom: z(3.1),
+      paint: {
+        'line-color': tokens['border-minor'],
+        'line-width': byZoom([
+          [3, 0.5],
+          [6, 1.3],
+        ]),
+        'line-opacity': byZoom(
+          [
+            [3.1, 0],
+            [4.2, 0.62],
+          ],
+          1,
+        ),
+      },
+    },
+    {
+      // The chosen state's own border, at full strength.
+      id: STATE_FOCUS_LAYERS[1],
+      type: 'line',
+      source: 'states',
+      filter: ['==', ['get', 'name'], ''],
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': tokens['border-minor'], 'line-width': 2 * k },
+    },
+    ...(glow > 0
+      ? [glowLine('india-glow-wide', 22, 0.08), glowLine('india-glow-mid', 12, 0.18), glowLine('india-glow-near', 6, 0.35)]
+      : []),
+    {
+      // Island coasts: the exact outline, drawn quietly so that no atoll can be mistaken for a lamp.
+      id: 'india-outline-islands',
+      type: 'line',
+      source: 'india-outline',
+      filter: ['==', ['get', 'part'], 'island'],
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': tokens['india-outline'],
+        'line-width': byZoom([
+          [2, 0.6],
+          [FLAT_FROM_ZOOM, 1],
+          [6, 1.5],
+        ]),
+        'line-opacity': 0.6,
+      },
+    },
+    {
+      // India's boundary and coast: the exact Survey of India line, crisp, the brightest line on the map.
+      id: 'india-outline',
+      type: 'line',
+      source: 'india-outline',
+      filter: ['==', ['get', 'part'], 'mainland'],
+      layout: { 'line-join': 'round' },
+      paint: {
+        'line-color': tokens['india-outline'],
+        'line-width': byZoom([
+          [2, 0.9],
+          [FLAT_FROM_ZOOM, 2],
+        ]),
+      },
+    },
+
+    // Arcs to the centres abroad: ornament for the globe, gone once it is flat. All start from one
+    // point. The fine line is drawn along the whole visible length; the soft one only far out.
+    {
+      id: ARC_LAYERS[0],
+      type: 'line',
+      source: ARCS_SOURCE,
+      maxzoom: z(FLAT_FROM_ZOOM),
+      layout: { 'line-cap': 'round' },
+      paint: {
+        'line-width': 4 * k,
+        'line-blur': 3 * k,
+        'line-opacity': arcOpacity(glow),
+        'line-gradient': arcGradient(tokens.arc, 0),
+      },
+    },
+    {
+      id: ARC_LAYERS[1],
+      type: 'line',
+      source: ARCS_SOURCE,
+      maxzoom: z(FLAT_FROM_ZOOM),
+      layout: { 'line-cap': 'round' },
+      paint: {
+        'line-width': 1 * k,
+        'line-opacity': arcOpacity(1),
+        'line-gradient': arcGradient(tokens.arc, 0),
+      },
+    },
+
+    // Centres: a soft halo, then a bright disc with a dark keyline. On the globe they are small
+    // points of light; on the flat map each is a 28 px lamp in a 48 px halo, in every country.
+    ...GLOW_LAYERS.map(
+      (id, phase): LayerSpecification => ({
+        id,
+        type: 'circle',
+        source: LAMPS_SOURCE,
+        filter: ['==', ['get', 'phase'], phase],
+        paint: {
+          'circle-color': tokens['pin-glow'],
+          'circle-radius': lampSize(
+            [
+              [WORLD_LAMPS_ZOOM, 9, 11],
+              [DISCS_FROM_ZOOM, 13, 14],
+              [FLAT_FROM_ZOOM, 27, 27],
+            ],
+            1.45,
+          ),
+          'circle-blur': 0.85,
+          'circle-opacity': haloOpacity(0.9 * glow),
+        },
+      }),
+    ),
+    {
+      id: LAMP_LAYER,
+      type: 'circle',
+      source: LAMPS_SOURCE,
+      paint: {
+        'circle-color': ['case', active, tokens['pin-active'], tokens.pin],
+        'circle-radius': lampSize(
+          [
+            [WORLD_LAMPS_ZOOM, 3, 4],
+            [DISCS_FROM_ZOOM, 5, 6],
+            [FLAT_FROM_ZOOM, 14, 14],
+          ],
+          17 / 14,
+        ),
+        'circle-opacity': lampOpacity(1),
+        'circle-stroke-color': tokens['label-halo'],
+        'circle-stroke-width': byZoom([
+          [WORLD_LAMPS_ZOOM, 0.6],
+          [DISCS_FROM_ZOOM, 1],
+          [FLAT_FROM_ZOOM, 2],
+        ]),
+        'circle-stroke-opacity': lampOpacity(1),
+      },
+    },
+  ];
+
+  if (glow <= 0) {
+    // High contrast: the coast is a line of its own, since land against sea alone is too close to call.
+    const at = layers.findIndex((layer) => layer.id === 'countries-lit');
+    layers.splice(at, 0, {
+      id: 'coast',
+      type: 'line',
+      source: 'land',
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': tokens.border, 'line-width': 1.4 * k },
+    });
+  }
 
   return {
     version: 8,
@@ -132,251 +426,10 @@ export function buildStyle(tokens: MapTokens, { k, lamps, arcs, litCountries }: 
       'state-borders': { type: 'geojson', data: geo('state-borders.json') },
       'district-borders': { type: 'geojson', data: geo('tn-district-borders.json') },
       'india-outline': { type: 'geojson', data: geo('india-outline.json') },
-      [ARCS_SOURCE]: { type: 'geojson', data: arcs, lineMetrics: true },
+      'india-glow': { type: 'geojson', data: geo('india-glow.json') },
+      [ARCS_SOURCE]: { type: 'geojson', data: arcs, lineMetrics: true, promoteId: 'id' },
       [LAMPS_SOURCE]: { type: 'geojson', data: lamps, promoteId: 'id' },
     },
-    layers: [
-      { id: 'ocean', type: 'background', paint: { 'background-color': tokens.ocean } },
-      {
-        id: 'graticule',
-        type: 'line',
-        source: 'graticule',
-        maxzoom: z(FLAT_FROM_ZOOM),
-        paint: { 'line-color': tokens.graticule, 'line-width': 1 * k, 'line-opacity': globeOnly },
-      },
-      {
-        id: 'land',
-        type: 'fill',
-        source: 'land',
-        paint: { 'fill-color': tokens.land, 'fill-outline-color': withAlpha(tokens.border, 0.55) },
-      },
-      {
-        // Countries that have centres stand a little nearer the lamp than the rest.
-        id: 'countries-lit',
-        type: 'fill',
-        source: 'world',
-        filter: ['in', ['get', 'iso'], ['literal', litCountries]],
-        paint: { 'fill-color': tokens.india, 'fill-opacity': 0.32, 'fill-antialias': false },
-      },
-      { id: 'india', type: 'fill', source: 'india', paint: { 'fill-color': tokens.india } },
-      {
-        // Relief: the bronze lightens towards the boundary, so India is not a flat fill.
-        id: 'india-relief',
-        type: 'line',
-        source: 'india-outline',
-        // Round joins, and a blur well under the width: otherwise every headland and islet throws spikes.
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-          'line-color': tokens.region,
-          'line-width': byZoom([
-            [2, 5],
-            [4.2, 26],
-            [7, 70],
-          ]),
-          'line-blur': byZoom([
-            [2, 3.0],
-            [4.2, 15.6],
-            [7, 42.0],
-          ]),
-          'line-opacity': 0.42,
-        },
-      },
-      {
-        id: STATE_FOCUS_LAYER,
-        type: 'fill',
-        source: 'states',
-        filter: ['==', ['get', 'name'], ''],
-        paint: { 'fill-color': tokens.region, 'fill-opacity': 0.6, 'fill-antialias': false },
-      },
-      {
-        id: 'country-borders',
-        type: 'line',
-        source: 'country-borders',
-        paint: {
-          'line-color': tokens.border,
-          'line-width': byZoom([
-            [1, 0.5],
-            [6, 1.2],
-          ]),
-          'line-opacity': 0.6,
-        },
-      },
-      {
-        id: 'district-borders',
-        type: 'line',
-        source: 'district-borders',
-        minzoom: z(5.6),
-        paint: {
-          'line-color': tokens['border-minor'],
-          'line-width': 0.8 * k,
-          'line-opacity': byZoom(
-            [
-              [5.6, 0],
-              [6.6, 0.38],
-            ],
-            1,
-          ),
-        },
-      },
-      {
-        id: 'state-borders',
-        type: 'line',
-        source: 'state-borders',
-        minzoom: z(3.1),
-        paint: {
-          'line-color': tokens['border-minor'],
-          'line-width': byZoom([
-            [3, 0.5],
-            [6, 1.3],
-          ]),
-          'line-opacity': byZoom(
-            [
-              [3.1, 0],
-              [4.2, 0.62],
-            ],
-            1,
-          ),
-        },
-      },
-      {
-        id: 'india-outline-bloom',
-        type: 'line',
-        source: 'india-outline',
-        // Round joins, and a blur well under the width: otherwise every headland and islet throws spikes.
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-          'line-color': tokens['pin-glow'],
-          'line-width': byZoom([
-            [2, 7],
-            [4.2, 18],
-            [7, 30],
-          ]),
-          'line-blur': byZoom([
-            [2, 4.2],
-            [4.2, 10.8],
-            [7, 18.0],
-          ]),
-          'line-opacity': 0.4,
-        },
-      },
-      {
-        id: 'india-outline-glow',
-        type: 'line',
-        source: 'india-outline',
-        // Round joins, and a blur well under the width: otherwise every headland and islet throws spikes.
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-          'line-color': tokens['india-outline'],
-          'line-width': byZoom([
-            [2, 2.5],
-            [6, 6],
-          ]),
-          'line-blur': byZoom([
-            [2, 1.4],
-            [6, 3],
-          ]),
-          'line-opacity': 0.55,
-        },
-      },
-      {
-        id: 'india-outline',
-        type: 'line',
-        source: 'india-outline',
-        layout: { 'line-join': 'round' },
-        paint: {
-          'line-color': tokens['india-outline'],
-          'line-width': byZoom([
-            [2, 0.9],
-            [6, 2],
-          ]),
-        },
-      },
-
-      // Arcs from India to the centres abroad: ornament for the globe, gone once it is flat.
-      {
-        id: ARC_LAYERS[0],
-        type: 'line',
-        source: ARCS_SOURCE,
-        maxzoom: z(FLAT_FROM_ZOOM),
-        layout: { 'line-cap': 'round' },
-        paint: {
-          'line-width': 6 * k,
-          'line-blur': 5 * k,
-          'line-opacity': byZoom(
-            [
-              [GLOBE_UNTIL_ZOOM, 0.3],
-              [FLAT_FROM_ZOOM - 0.2, 0],
-            ],
-            1,
-          ),
-          'line-gradient': arcGradient(tokens.arc, 0),
-        },
-      },
-      {
-        id: ARC_LAYERS[1],
-        type: 'line',
-        source: ARCS_SOURCE,
-        maxzoom: z(FLAT_FROM_ZOOM),
-        layout: { 'line-cap': 'round' },
-        paint: {
-          'line-width': 1.3 * k,
-          'line-opacity': byZoom(
-            [
-              [GLOBE_UNTIL_ZOOM, 0.85],
-              [FLAT_FROM_ZOOM - 0.2, 0],
-            ],
-            1,
-          ),
-          'line-gradient': arcGradient(tokens.arc, 0),
-        },
-      },
-
-      // Centres: a soft halo, then a bright core. On the globe they are bare
-      // points of light; on the flat map each gains a dark ring so it reads
-      // as a thing to touch.
-      ...GLOW_LAYERS.map((id, phase) => ({
-        id,
-        type: 'circle' as const,
-        source: LAMPS_SOURCE,
-        filter: ['==', ['get', 'phase'], phase] as ExpressionSpecification,
-        paint: {
-          'circle-color': tokens['pin-glow'],
-          'circle-radius': lampSize(
-            [
-              [2.2, 9],
-              [4.2, 19],
-              [7, 25],
-            ],
-            1.5,
-          ),
-          'circle-blur': 1,
-          'circle-opacity': lampOpacity(0.9),
-        },
-      })),
-      {
-        id: LAMP_LAYER,
-        type: 'circle',
-        source: LAMPS_SOURCE,
-        paint: {
-          'circle-color': ['case', active, tokens['pin-active'], tokens.pin],
-          'circle-radius': lampSize(
-            [
-              [2.2, 2.4],
-              [4.2, 6.5],
-              [7, 9],
-            ],
-            1.3,
-          ),
-          'circle-opacity': lampOpacity(1),
-          'circle-stroke-color': tokens['label-halo'],
-          // The dark ring arrives with the numbered discs, at the end of the fly-in; until then lamps are bare light.
-          'circle-stroke-width': byZoom([
-            [3.85, 0],
-            [4.5, 2.2],
-          ]),
-          'circle-stroke-opacity': lampOpacity(1),
-        },
-      },
-    ],
+    layers,
   };
 }

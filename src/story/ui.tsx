@@ -90,10 +90,10 @@ export function FactRow({ label, value, className = '' }: { label: string; value
   );
 }
 
-/** A small tag that is only read: cream outline, no brass. */
+/** A small tag that is only read: a square cream outline, no brass, so it is not mistaken for a round touchable chip. */
 export function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <span className={`inline-flex min-h-11 items-center rounded-full border border-line bg-surface-sunk px-4 py-1.5 text-body text-ink ${className}`}>
+    <span className={`inline-flex min-h-11 items-center rounded-sm border border-line bg-surface-sunk px-4 py-1.5 text-body text-ink ${className}`}>
       {children}
     </span>
   );
@@ -138,8 +138,10 @@ const MAX_UPSCALE = 1.3;
  * The box a slot should be shown in: as large as the space allows, in the
  * picture's own proportion, and never upscaled beyond 1.3x. A placeholder
  * takes the fallback proportion so the layout is the same before and after.
+ * This is how a layout learns that a small original cannot fill its space:
+ * the box comes back smaller, and nothing is stretched behind its back.
  */
-export function fitBox(id: string, maxWidth: number, maxHeight: number, fallbackAspect = 1.5) {
+export function fitBox(id: string, maxWidth: number, maxHeight: number, fallbackAspect = 1.5, maxUpscale = MAX_UPSCALE) {
   const meta = mediaMeta(id);
   const natural = meta.filled && meta.width && meta.height ? meta.width / meta.height : fallbackAspect;
   const aspect = Math.min(2.4, Math.max(0.62, natural));
@@ -149,11 +151,23 @@ export function fitBox(id: string, maxWidth: number, maxHeight: number, fallback
     height = maxHeight;
     width = height * aspect;
   }
-  if (meta.filled && meta.width && width > meta.width * MAX_UPSCALE) {
-    width = meta.width * MAX_UPSCALE;
+  if (meta.filled && meta.width && width > meta.width * maxUpscale) {
+    width = meta.width * maxUpscale;
     height = width / aspect;
   }
   return { width: Math.round(width), height: Math.round(height), aspect, portrait: aspect < 0.9 };
+}
+
+/**
+ * The frame of a photograph: the shrine (brass rule, mat, inner hairline) for
+ * a photograph; for a cut-out no mat and no inner frame, only the niche's own
+ * edge and the brass plinth line it stands on. `pad` is what the frame adds
+ * to the picture's width and height.
+ */
+export function frameOf(id: string) {
+  return mediaMeta(id).alpha
+    ? { className: 'relative block overflow-hidden rounded-sm border border-line-strong border-b-2 border-b-accent shadow-3', pad: 3 }
+    : { className: 'shrine relative block', pad: 24 };
 }
 
 type HeroProps = {
@@ -170,44 +184,48 @@ type HeroProps = {
   className?: string;
 };
 
-/** The framed photograph of a beat: a lit shrine, touched to enlarge, caption below. */
+/**
+ * The framed photograph of a beat: a lit shrine, touched to enlarge, caption
+ * below. The photograph and its caption row are one touch target, and the
+ * sign that it enlarges sits in the caption row: nothing is laid on the
+ * picture. A caption is printed whole, never cut with an ellipsis.
+ */
 export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption = true, page, fallbackAspect, className = '' }: HeroProps) {
   const { follow } = useStore();
   const meta = mediaMeta(id);
-  const box = fitBox(id, maxWidth - 24, maxHeight - 24, fallbackAspect);
+  const frame = frameOf(id);
+  const box = fitBox(id, maxWidth - frame.pad, maxHeight - frame.pad, fallbackAspect);
   const slots = (gallery?.length ? gallery : [id]).filter(hasMedia);
-  const frame = (
-    <button
-      type="button"
-      aria-label={t('action.enlargePhoto')}
-      disabled={!meta.filled}
-      onClick={() => follow({ to: 'lightbox', media: slots, index: Math.max(0, slots.indexOf(id)) })}
-      className="shrine relative block transition-transform duration-fast ease-standard enabled:active:scale-[0.99]"
-    >
-      <Media id={id} displayWidth={box.width} className="block h-[var(--h)] w-[var(--w)]" />
-      {meta.filled && (
-        <span
-          aria-hidden="true"
-          className="absolute right-5 bottom-5 z-10 grid h-14 w-14 place-items-center rounded-full border-2 border-line-strong bg-surface-raised text-accent-ink shadow-1"
-        >
-          <Maximize2 size={24} />
-        </span>
-      )}
-    </button>
+  const picture = (
+    <span className={`${frame.className} transition-transform duration-fast ease-standard group-enabled:group-active:scale-[0.99]`}>
+      <Media id={id} displayWidth={box.width} displayHeight={box.height} className="block h-[var(--h)] w-[var(--w)]" />
+    </span>
   );
+  const text = caption && meta.filled ? meta.caption : null;
   return (
-    <figure className={`shrink-0 ${className}`} style={{ width: box.width + 24 }}>
-      <div style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as CSSProperties}>
-        {plinth ? <PlinthFrame size={54}>{frame}</PlinthFrame> : frame}
-      </div>
-      {caption && (meta.caption || page) && (
-        <figcaption className="mt-7 flex items-start justify-between gap-4">
-          <span className="line-clamp-2 text-[length:var(--text-label)] leading-[var(--text-label--line-height)] text-ink-muted">
-            {meta.filled ? meta.caption : ''}
+    <figure className={`shrink-0 ${className}`} style={{ width: box.width + frame.pad }}>
+      <button
+        type="button"
+        aria-label={t('action.enlargePhoto')}
+        disabled={!meta.filled}
+        onClick={() => follow({ to: 'lightbox', media: slots, index: Math.max(0, slots.indexOf(id)) })}
+        className="group block w-full text-left"
+      >
+        <span className="block" style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as CSSProperties}>
+          {plinth ? <PlinthFrame size={54}>{picture}</PlinthFrame> : picture}
+        </span>
+        {caption && (text || page || meta.filled) && (
+          <span className={`flex items-start gap-4 ${plinth ? 'mt-7' : 'mt-3'}`}>
+            <span className="min-w-0 flex-1 text-[length:var(--text-label)] leading-[var(--text-label--line-height)] text-ink-muted">{text}</span>
+            {page ? <PageChip page={page} /> : null}
+            {meta.filled && (
+              <span aria-hidden="true" className="-mt-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-line-strong bg-surface-raised text-accent-ink shadow-1">
+                <Maximize2 size={20} />
+              </span>
+            )}
           </span>
-          {page ? <PageChip page={page} /> : null}
-        </figcaption>
-      )}
+        )}
+      </button>
     </figure>
   );
 }
@@ -223,6 +241,8 @@ type ScrollerProps = {
   onScroll?: (el: HTMLDivElement) => void;
   /** Hide the position thumb when the well has its own scrubber. */
   bare?: boolean;
+  /** Take the height of the content up to what the parent allows, instead of filling the parent. */
+  fit?: boolean;
 };
 
 /**
@@ -230,7 +250,7 @@ type ScrollerProps = {
  * `data-no-swipe` tells the stage not to treat a drag here as a change of
  * beat. A brass thumb shows the position; nothing depends on a scroll wheel.
  */
-export function Scroller({ children, axis = 'y', className = '', onReady, onScroll, bare = false }: ScrollerProps) {
+export function Scroller({ children, axis = 'y', className = '', onReady, onScroll, bare = false, fit = false }: ScrollerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState<{ size: number; offset: number } | null>(null);
   const drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null);
@@ -249,7 +269,7 @@ export function Scroller({ children, axis = 'y', className = '', onReady, onScro
   }, []);
 
   return (
-    <div className={`relative min-h-0 min-w-0 ${className}`} data-no-swipe>
+    <div className={`relative min-h-0 min-w-0 ${fit ? 'flex flex-col' : ''} ${className}`} data-no-swipe>
       <div
         ref={ref}
         onScroll={measure}
@@ -272,7 +292,7 @@ export function Scroller({ children, axis = 'y', className = '', onReady, onScro
         onClickCapture={(e) => {
           if (drag.current?.moved) e.stopPropagation();
         }}
-        className={`h-full w-full ${axis === 'y' ? 'touch-pan-y overflow-x-hidden overflow-y-auto' : 'touch-pan-x overflow-x-auto overflow-y-hidden'} overscroll-contain`}
+        className={`${fit ? 'min-h-0' : 'h-full'} w-full ${axis === 'y' ? 'touch-pan-y overflow-x-hidden overflow-y-auto' : 'touch-pan-x overflow-x-auto overflow-y-hidden'} overscroll-contain`}
       >
         {children}
       </div>
@@ -310,7 +330,7 @@ export function BeatHeader({ kicker, headline, subtitle, standfirst, count, clas
       <div className="min-w-0">
         {kicker && <Kicker className="mb-2">{kicker}</Kicker>}
         <div className="flex flex-wrap items-baseline gap-x-6">
-          <h1 className={`${headline.length > 30 ? 'text-headline' : 'text-display-lg'} text-ink`}>{headline}</h1>
+          <h1 className={`${headline.length > 44 ? 'text-headline' : 'text-display-lg'} text-ink`}>{headline}</h1>
           {count && (
             <p className="flex items-baseline gap-3 font-display text-headline text-accent-ink [font-feature-settings:'lnum','tnum']">
               {count.value}
@@ -319,7 +339,7 @@ export function BeatHeader({ kicker, headline, subtitle, standfirst, count, clas
           )}
           {subtitle && <p className="font-display text-title text-accent-ink">{subtitle}</p>}
         </div>
-        {standfirst && <p className="mt-2 max-w-[1000px] text-body-lg text-ink">{standfirst}</p>}
+        {standfirst && <p className="mt-2 max-w-[820px] text-body-lg text-ink">{standfirst}</p>}
       </div>
       {children}
     </header>

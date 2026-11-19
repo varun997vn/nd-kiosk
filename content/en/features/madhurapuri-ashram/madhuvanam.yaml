@@ -15,9 +15,6 @@ facts:
   - label: What it is
     value: The abode of Sri Swamiji
     page: 9
-  - label: Name as printed on p. 11
-    value: Madhuvan - Sri Swamiji's Kutir
-    page: 11
 media:
   - madhuvanam-kutir-sri-swamiji
 pages: [9, 11]
