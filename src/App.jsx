@@ -36,6 +36,10 @@ export default function App() {
   return (
     <KioskSettingsProvider>
       <KioskViewport>
+        {/* TEMPORARY: the legacy screens keep the previous type scale they were
+            laid out for (see .legacy-scale in styles/theme.css). `contents`
+            keeps this wrapper out of the layout. */}
+        <div className="legacy-scale contents">
         {!isAuthenticated ? (
           <PasswordGateway onAuthenticated={handleAuthenticated} />
         ) : (
@@ -58,6 +62,7 @@ export default function App() {
             <NavigationBar />
           </InactivityManager>
         )}
+        </div>
       </KioskViewport>
     </KioskSettingsProvider>
   );

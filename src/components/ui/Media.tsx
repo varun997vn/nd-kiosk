@@ -3,10 +3,12 @@
  *
  * A filled slot renders AVIF with a WebP fallback at the size the box needs,
  * over its blur placeholder, cropped around the slot's focal point. An
- * unfilled slot renders a themed placeholder that names what belongs there,
- * so every layout is complete before any photograph is chosen.
+ * unfilled slot renders the theme's placeholder (an unlit niche) and names
+ * what belongs there, so every layout is complete before any photograph is
+ * chosen.
  */
 import manifest from '../../content/assets.manifest.json';
+import { Niche } from '../motifs/NichePlaceholder.tsx';
 
 type Variant = { width: number; height: number };
 type Entry = {
@@ -44,9 +46,14 @@ export function Media({ id, displayWidth = 960, decorative = false, className = 
         aria-label={decorative ? undefined : entry.subject}
         aria-hidden={decorative || undefined}
         data-media-placeholder={id}
-        className={`pulli flex items-center justify-center overflow-hidden bg-surface-sunk ${className}`}
+        className={`niche-ground flex flex-col items-center justify-center gap-3 overflow-hidden rounded-sm [container-type:size] ${className}`}
       >
-        <span className="max-w-[80%] text-center font-serif text-body italic text-ink-faint">{entry.subject}</span>
+        {/* The unlit niche of the theme, then what belongs here. The drawing
+            scales with the slot and steps aside when the slot is very short. */}
+        <Niche height="min(40cqh, 168px)" className="max-w-[70cqw] shrink [@container_(max-height:150px)]:hidden" />
+        <span className="line-clamp-3 max-w-[84%] text-center text-body text-ink-muted [@container_(max-height:240px)]:line-clamp-2">
+          {entry.subject}
+        </span>
       </div>
     );
   }

@@ -4,6 +4,17 @@
  * that the whole app still works with the network cut.
  *
  *   node scripts/audit.mjs [baseUrl]
+ *
+ * Contrast is measured the way a dark theme needs it. The theme (Sanctum
+ * Lamplight) builds its surfaces from translucent washes, gradients of lamp
+ * light and scrims over photographs, so the background of a piece of text is
+ * rarely one opaque colour on one ancestor. For every text node the audit
+ * composites every layer between the text and the first opaque colour, takes
+ * the strongest stop of any gradient on the way (a pool of light makes the
+ * ground lighter, which is the worst case for cream text), and for text over
+ * a photograph assumes the picture is pure white or pure black behind the
+ * scrim, whichever is worse. The token values themselves are measured against
+ * all four surfaces by tests/theme.test.ts.
  */
 import { launchBrowser } from './lib/browser.mjs';
 import jsQR from 'jsqr';
@@ -33,12 +44,55 @@ function contrast(fg, bg) {
   return (a + 0.05) / (b + 0.05);
 }
 
-function parseRgb(str) {
-  const m = str.match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  const parts = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
-  if (parts.length >= 4 && parts[3] < 0.95) return null; // translucent: skip
-  return parts.slice(0, 3);
+/** Parses a computed colour: rgb(), rgba() or the color(srgb ...) that color-mix() computes to. */
+function parseColour(str) {
+  let m = str.match(/^rgba?\(([^)]+)\)$/);
+  if (m) {
+    const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return { rgb: p.slice(0, 3), a: p[3] ?? 1 };
+  }
+  m = str.match(/^color\(srgb ([^)]+)\)$/);
+  if (m) {
+    const p = m[1].split(/[\s/]+/).filter(Boolean).map(Number);
+    return { rgb: p.slice(0, 3).map((v) => v * 255), a: p[3] ?? 1 };
+  }
+  return null;
+}
+
+const over = (top, under) => top.rgb.map((c, i) => c * top.a + under[i] * (1 - top.a));
+
+/** The strongest colour stop in a computed gradient, or null. */
+function strongestStop(image) {
+  const stops = (image.match(/rgba?\([^)]+\)|color\(srgb [^)]+\)/g) || []).map(parseColour).filter(Boolean);
+  return stops.sort((x, y) => y.a - x.a)[0] ?? null;
+}
+
+/**
+ * The worst-case background behind a piece of text, from its layers (nearest
+ * first). Returns { bg } or { skip } or { problem }.
+ */
+function effectiveBackground(layers, onPhoto, fg) {
+  const stack = []; // nearest first
+  let base = null;
+  for (const layer of layers) {
+    const gradient = layer.image.includes('gradient(') ? strongestStop(layer.image) : null;
+    if (gradient && gradient.a > 0.02) stack.push(gradient);
+    const colour = parseColour(layer.color);
+    if (colour && colour.a >= 0.999) {
+      base = colour.rgb;
+      break;
+    }
+    if (colour && colour.a > 0.02) stack.push(colour);
+  }
+  const composite = (under) => stack.reduceRight((acc, layer) => over(layer, acc), under);
+  if (onPhoto) {
+    if (stack.length === 0) return { problem: 'text on a photograph with no scrim' };
+    // The picture behind the scrim could be anything: take the worse of white and black.
+    const candidates = [composite([255, 255, 255]), composite([0, 0, 0])];
+    return { bg: candidates.sort((x, y) => contrast(fg, x) - contrast(fg, y))[0] };
+  }
+  if (!base) return { skip: true };
+  return { bg: composite(base) };
 }
 
 const browser = await launchBrowser();
@@ -51,9 +105,6 @@ await context.addInitScript(() =>
 );
 
 const page = await context.newPage();
-await page.goto(BASE, { waitUntil: 'networkidle' });
-await page.locator('[aria-label="Touch to explore"]').click();
-await page.waitForTimeout(900);
 
 const SCREENS = [
   'Institutions',
@@ -103,32 +154,40 @@ async function auditCurrent(label) {
           out.tiny.push({ text: text.slice(0, 40), size: Math.round(size) });
         }
 
-        let bgEl = el;
-        let bg = 'rgba(0, 0, 0, 0)';
-        while (bgEl) {
-          const c = getComputedStyle(bgEl).backgroundColor;
-          if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) {
-            bg = c;
-            break;
-          }
-          bgEl = bgEl.parentElement;
-        }
-
-        // Skip text sitting on imagery — its background is a photograph, not a
-        // colour, so a computed-style comparison would be meaningless.
-        let overImage = false;
+        // Every layer between the text and the page, nearest first: its
+        // colour and its background-image (a gradient or a picture).
+        const layers = [];
+        let onPhoto = false;
+        let pastFrame = false;
         for (let p = el; p; p = p.parentElement) {
-          if (p.classList?.contains('photo-frame') || p.tagName === 'NAV') break;
-          const bgi = getComputedStyle(p).backgroundImage;
-          if (bgi && bgi !== 'none' && bgi.includes('url(')) overImage = true;
+          const pcs = getComputedStyle(p);
+          layers.push({ color: pcs.backgroundColor, image: pcs.backgroundImage || 'none' });
+          // Legacy screens: a label plate under a photo-frame, or the nav bar,
+          // is not on the picture even though an ancestor carries one.
+          if (p.classList?.contains('photo-frame') || p.tagName === 'NAV') pastFrame = true;
+          if (!pastFrame && pcs.backgroundImage.includes('url(')) onPhoto = true;
         }
-        if (overImage) continue;
+        // New screens show pictures as <img> through <Media>, with the caption
+        // laid over them: look at what is actually painted under the text.
+        const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        const self = under.indexOf(el);
+        for (const below of under.slice(self < 0 ? 0 : self + 1)) {
+          if (below.contains(el)) {
+            const c = getComputedStyle(below).backgroundColor;
+            const alpha = c.startsWith('rgba') || c.includes('/') ? parseFloat(c.split(/[,/]/).pop()) : 1;
+            if (alpha >= 0.999) break; // an opaque ancestor hides anything further down
+            continue;
+          }
+          if (['IMG', 'VIDEO', 'CANVAS', 'PICTURE'].includes(below.tagName)) onPhoto = true;
+          break;
+        }
 
         out.text.push({
           text: text.slice(0, 40),
           size: Math.round(size),
           fg: cs.color,
-          bg,
+          layers,
+          onPhoto,
         });
       }
       return out;
@@ -143,10 +202,15 @@ async function auditCurrent(label) {
     problems.push(`${label}: ${t.size}px text — "${t.text}"`);
   }
   for (const t of found.text) {
-    const fg = parseRgb(t.fg);
-    const bg = parseRgb(t.bg);
-    if (!fg || !bg) continue;
-    const ratio = contrast(fg, bg);
+    const fg = parseColour(t.fg);
+    if (!fg || fg.a < 0.95) continue;
+    const result = effectiveBackground(t.layers, t.onPhoto, fg.rgb);
+    if (result.skip) continue;
+    if (result.problem) {
+      problems.push(`${label}: ${result.problem} — "${t.text}"`);
+      continue;
+    }
+    const ratio = contrast(fg.rgb, result.bg);
     const need = t.size >= LARGE_PX ? MIN_CONTRAST_LARGE : MIN_CONTRAST_BODY;
     if (ratio < need) {
       problems.push(
@@ -155,6 +219,24 @@ async function auditCurrent(label) {
     }
   }
 }
+
+// The theme specimen first: the new theme's own components, in both token
+// sets, before the legacy screens that are still on borrowed aliases.
+for (const [label, query] of [
+  ['specimen/tokens', '?spike=theme'],
+  ['specimen/components', '?spike=theme&sheet=components'],
+  ['specimen/tokens (high contrast)', '?spike=theme&contrast=high'],
+  ['specimen/components (high contrast)', '?spike=theme&sheet=components&contrast=high'],
+]) {
+  await page.goto(BASE + query, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(500);
+  await auditCurrent(label);
+}
+await page.evaluate(() => delete document.documentElement.dataset.contrast);
+
+await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.locator('[aria-label="Touch to explore"]').click();
+await page.waitForTimeout(900);
 
 await auditCurrent('home');
 for (const screen of SCREENS) {
@@ -241,7 +323,12 @@ await page.waitForTimeout(1500);
 const offlineOk = await page.evaluate(() => {
   const paths = document.querySelectorAll('svg path');
   const serif = getComputedStyle(document.querySelector('h1')).fontFamily;
-  return { mapPaths: paths.length, serif };
+  // The first family of each theme font must really be loaded, not a fallback.
+  const first = (token) =>
+    getComputedStyle(document.documentElement).getPropertyValue(token).split(',')[0].trim().replace(/["']/g, '');
+  const wanted = [first('--font-display'), first('--font-body')];
+  const loaded = [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''));
+  return { mapPaths: paths.length, serif, missingFonts: wanted.filter((f) => !loaded.includes(f)) };
 });
 console.log(`map paths drawn offline: ${offlineOk.mapPaths}`);
 console.log(`heading font offline:    ${offlineOk.serif}`);
@@ -259,8 +346,8 @@ if (blocked.length) {
 if (offlineOk.mapPaths < 50) {
   problems.push('offline: world map did not draw');
 }
-if (!offlineOk.serif.includes('Noto Serif')) {
-  problems.push('offline: Noto Serif did not load');
+for (const family of offlineOk.missingFonts) {
+  problems.push(`offline: ${family} did not load`);
 }
 
 console.log('\n--- results ---');

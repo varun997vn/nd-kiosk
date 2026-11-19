@@ -14,8 +14,8 @@ const CANVAS_H = 1080;
  * expressions that silently clipped content at aspect ratios nobody tested.
  *
  * On the kiosk the scale is exactly 1, so nothing is resampled. On a laptop or
- * a differently-sized panel the whole UI scales down proportionally inside an
- * ink letterbox rather than breaking.
+ * a differently-sized panel the whole UI scales down proportionally inside a
+ * letterbox of the canvas colour rather than breaking.
  */
 export default function KioskViewport({ children }) {
   const [scale, setScale] = useState(1);
@@ -32,7 +32,7 @@ export default function KioskViewport({ children }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 grid place-items-center overflow-hidden bg-ink">
+    <div className="fixed inset-0 grid place-items-center overflow-hidden bg-surface">
       <div
         style={{
           width: CANVAS_W,

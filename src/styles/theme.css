@@ -1,156 +1,260 @@
 /* ==========================================================================
-   Temple Daylight — design tokens for the "In the Path of Love" kiosk
-   Tailwind v4 CSS-first configuration. See docs/DESIGN.md for rationale.
+   Sanctum Lamplight: design tokens for the "In the Path of Love" kiosk.
+
+   Values for the contract in docs/tokens.md. Names and roles are fixed there;
+   only the values belong to this theme. docs/DESIGN.md explains the choices
+   and tests/theme.test.ts measures every contrast rule in both sets.
+
+   A dark theme with no black in it: every dark is a maroon or an umber taken
+   from the book (#651001, #400502). In a dark theme the LIGHTEST surface is
+   the worst case for text, so the rules are measured against surface-sunk and
+   surface-tint, not against the canvas.
+
+   `static` keeps every variable in the build even when no utility uses it:
+   the map style, the motifs and inline SVG read them with var().
    ========================================================================== */
 
-@theme {
-  /* --- Surfaces -------------------------------------------------------- */
-  /* Warm neutrals, never grey, so saffron and kumkum read as pigment
-     rather than as UI chrome. */
-  --color-surface: #faf4e8; /* sandal-paper ivory — the page canvas */
-  --color-surface-raised: #fffdf8; /* cards, panels                    */
-  --color-surface-sunk: #f0e5d2; /* inset wells, directory columns   */
-  --color-surface-tint: #f7ead6; /* hovered / selected rows          */
+@theme static {
+  /* --- Surfaces: sanctum walls, lighter the nearer they stand to the lamp - */
+  --color-surface: #2c0d08; /* page canvas: deep maroon-umber            */
+  --color-surface-raised: #3a140c; /* cards, panels: maroon wood          */
+  --color-surface-sunk: #472016; /* rails, wells: stone in lamplight     */
+  --color-surface-tint: #5a2410; /* selected or pressed: nearest the lamp */
 
-  --color-line: #e3d3b6; /* hairline dividers                */
-  --color-line-strong: #c9ae84; /* card borders, framing rules      */
+  --color-line: #6b3a26; /* hairline dividers                           */
+  --color-line-strong: #a87a3c; /* card borders, framing rules: dull brass */
 
-  /* --- Ink ------------------------------------------------------------- */
-  /* Ratios are measured against the *darkest* surface a token can land on
-     (surface-sunk), not the lightest, so nothing passes on paper and fails in
-     a directory rail. scripts/audit.mjs enforces this. */
-  --color-ink: #2b1a0e; /* 13.4:1 on sunk — body and headings */
-  --color-ink-muted: #5f4429; /* 7.2:1 on sunk — secondary text     */
-  --color-ink-faint: #6b533c; /* 5.8:1 — decoration, never prose    */
+  /* --- Ink: lamplit cream, never pure white ----------------------------- */
+  --color-ink: #fdf0d8; /* 11.0:1 on tint: body and headings             */
+  --color-ink-muted: #ecd3ab; /* 8.5:1 on tint: secondary text           */
+  --color-ink-faint: #b08e6c; /* 4.1:1: decoration only, never prose      */
 
-  /* --- Pigments -------------------------------------------------------- */
-  /* The rule that keeps this legible: --color-saffron is a FILL. Only the
-     -deep and -ink steps may carry or sit behind text. */
-  --color-saffron: #e8871e; /* pins, ornament, non-text fills     */
-  --color-saffron-deep: #8a3f06; /* button fill — ivory on it is 7.1:1 */
-  --color-saffron-ink: #6e3305; /* 7.7:1 on sunk — text on ivory      */
-  --color-kumkum: #a01d16; /* vermilion — badges, active pins    */
-  --color-gold: #b08a2e; /* kolam line work — never text       */
-  --color-tulsi: #4f6b2a; /* secondary accent                   */
-  --color-indigo: #253559; /* map landmass                       */
-  --color-on-saffron: #fff8ec; /* text on saffron-deep fills         */
+  /* --- Brass and flame -------------------------------------------------- */
+  /* Brass means touch. `accent` is a fill and never carries text; only
+     `accent-ink` is gold that may be read. */
+  --color-accent: #e0a63c; /* polished brass: pins, progress, ornament   */
+  --color-accent-strong: #f0b848; /* primary button: brass in full light */
+  --color-accent-ink: #f7cb73; /* 8.1:1 on tint: gold text and icons     */
+  --color-on-accent: #2a0a04; /* 10.2:1 on accent-strong                 */
+  --color-highlight: #ff8e6e; /* kumkum flame: selection, active, badges */
+  --color-ornament: #b88a44; /* antique gold line work: never text       */
+  --color-nature: #a9c77e; /* tulsi leaf in lamplight                    */
+  --color-scrim: rgb(30 7 3 / 0.88); /* behind text on photographs       */
 
-  /* Scrim used wherever text must sit on a photograph. */
-  --color-scrim: rgb(43 26 14 / 0.78);
+  /* --- Type ------------------------------------------------------------- */
+  --font-display: "Fraunces Soft", Georgia, "Times New Roman", serif;
+  --font-body: "Mukta", "Segoe UI", system-ui, sans-serif;
+  --font-accent: "Fraunces Soft", Georgia, "Times New Roman", serif;
 
-  /* --- Type ------------------------------------------------------------ */
-  --font-serif: "Noto Serif", ui-serif, Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  /* Sizes are px on the fixed 1920x1080 canvas. A dark theme at one to two
+     metres wants more size than the contract's minimum, so every step is
+     enlarged. Nothing below --text-label (19 px) exists. */
+  --text-display-xl: 84px;
+  --text-display-xl--line-height: 88px;
+  --text-display-xl--letter-spacing: -0.012em;
+  --text-display-lg: 60px;
+  --text-display-lg--line-height: 66px;
+  --text-display-lg--letter-spacing: -0.012em;
+  --text-headline: 42px;
+  --text-headline--line-height: 50px;
+  --text-headline--letter-spacing: -0.008em;
+  --text-title: 31px;
+  --text-title--line-height: 40px;
+  --text-body-lg: 25px;
+  --text-body-lg--line-height: 37px;
+  --text-body: 22px;
+  --text-body--line-height: 33px;
+  --text-label: 19px;
+  --text-label--line-height: 26px;
+  --text-label--letter-spacing: 0.13em;
 
-  /* Kiosk minimum is 18px — nothing below --text-label exists. */
-  --text-display-xl: 4.5rem; /* 72 */
-  --text-display-xl--line-height: 4.875rem;
-  --text-display-xl--letter-spacing: -0.02em;
-  --text-display-lg: 3.5rem; /* 56 */
-  --text-display-lg--line-height: 4rem;
-  --text-display-lg--letter-spacing: -0.015em;
-  --text-headline: 2.5rem; /* 40 */
-  --text-headline--line-height: 3rem;
-  --text-title: 1.875rem; /* 30 */
-  --text-title--line-height: 2.375rem;
-  --text-body-lg: 1.375rem; /* 22 */
-  --text-body-lg--line-height: 2.125rem;
-  --text-body: 1.25rem; /* 20 */
-  --text-body--line-height: 1.875rem;
-  --text-label: 1.125rem; /* 18 */
-  --text-label--line-height: 1.5rem;
-  --text-label--letter-spacing: 0.08em;
+  /* --- Shape: small radii, like cut stone and beaten metal -------------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 28px;
 
-  /* --- Shape ----------------------------------------------------------- */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  /* --- Depth: on a dark canvas depth is light, not shadow ---------------- */
+  /* Each level is a warm top edge (the lamp catching the lip of the object),
+     a short dark contact shadow, and from level 2 a widening pool of lamp
+     light around it. Nothing here is a grey drop shadow. */
+  --shadow-1: inset 0 1px 0 rgb(255 214 140 / 0.1), 0 2px 10px rgb(18 4 2 / 0.45);
+  --shadow-2:
+    inset 0 1px 0 rgb(255 214 140 / 0.14), 0 14px 36px rgb(18 4 2 / 0.55),
+    0 0 44px rgb(240 160 60 / 0.07);
+  --shadow-3:
+    inset 0 1px 0 rgb(255 214 140 / 0.18), 0 26px 70px rgb(18 4 2 / 0.6),
+    0 0 120px rgb(240 160 60 / 0.16);
 
-  /* --- Elevation ------------------------------------------------------- */
-  /* Light theme depth is paper, not glass: a warm hairline plus a warm,
-     low-contrast shadow. No blur-behind anywhere in this system. */
-  --shadow-1: 0 2px 8px rgb(90 55 20 / 0.08);
-  --shadow-2: 0 12px 32px rgb(90 55 20 / 0.12);
-  --shadow-3: 0 24px 64px rgb(90 55 20 / 0.16);
+  /* --- Motion: one family, the slow settle of a flame -------------------- */
+  --ease-standard: cubic-bezier(0.3, 0, 0.15, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
 
-  /* --- Motion ---------------------------------------------------------- */
-  --ease-temple: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* ------------------------------------------------------------------------
+     TEMPORARY legacy aliases. The pages in src/pages/*.jsx and the old
+     components still use the Temple Daylight pigment names. Each alias points
+     at a role so those screens keep building and stay usable until they are
+     deleted with the story shell (roadmap phase 5). Do not use these in new
+     code, and delete this block with the legacy pages.
+
+     Two are not the obvious mapping, on purpose. The old screens put
+     `on-saffron` text both on `saffron-deep` buttons and straight on photo
+     scrims, which only worked because both were dark fills under ivory text.
+     Mapping them to accent-strong / on-accent would turn every hero title
+     maroon on a maroon scrim, so the pair maps to a lit-stone fill under
+     cream text instead.
+     ------------------------------------------------------------------------ */
+  --color-saffron: var(--color-accent);
+  --color-saffron-deep: var(--color-surface-tint);
+  --color-saffron-ink: var(--color-accent-ink);
+  --color-on-saffron: var(--color-ink);
+  --color-kumkum: var(--color-highlight);
+  --color-gold: var(--color-ornament);
+  --color-tulsi: var(--color-nature);
+  --color-indigo: var(--map-land);
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+  --ease-temple: var(--ease-standard);
 }
 
-/* Structural changes that token swaps alone cannot express — border widths,
+/* Structural changes that token swaps alone cannot express: border widths,
    scrim strength, ornament suppression. Usage: class="border hc:border-2". */
 @custom-variant hc (&:where([data-contrast="high"], [data-contrast="high"] *));
 
-/* Non-Tailwind tokens: layout constants the kiosk shell depends on. */
 :root {
+  /* --- Motion durations (Tailwind has no theme key for these; use the
+     duration-fast | duration-base | duration-slow utilities) ------------- */
+  --duration-fast: 160ms; /* press, toggle                               */
+  --duration-base: 420ms; /* panels, cards, a photograph coming up       */
+  --duration-slow: 950ms; /* scene changes and camera moves              */
+
+  /* --- Layout constants (not themed) ------------------------------------ */
   --space-gutter: 32px;
-  --space-edge: 48px; /* bezel safety margin */
-  --touch-min: 64px; /* every interactive element clears this */
-  --nav-height: 108px;
+  --space-edge: 48px; /* bezel safety margin                             */
+  --touch-min: 64px; /* every interactive element clears this            */
+  --nav-height: 108px; /* legacy bottom bar; the story shell will revise it */
   --topbar-height: 88px;
 
-  /* Map roles (docs/tokens.md). Provisional values on the current palette;
-     the chosen theme replaces them. src/map/style.ts reads these. */
-  --map-space: #1b2440;
-  --map-ocean: #d7e2e6;
-  --map-land: #efe6d3;
-  --map-india: #f6d9a8;
-  --map-region: #f2c27a;
-  --map-border: #a8997e;
-  --map-border-minor: #b98f52;
-  --map-india-outline: #8a3f06;
-  --map-label: #2b1a0e;
-  --map-label-halo: #fffdf8;
-  --map-pin: #8a3f06;
-  --map-pin-active: #a01d16;
-  --map-pin-glow: #e8871e;
-  --map-arc: #b08a2e;
-  --map-graticule: #c9d6da;
+  /* --- Map: the globe as a dark jewel with points of light --------------
+     src/map/tokens.ts reads exactly these names. */
+  --map-space: #1d0704;
+  --map-ocean: #2b0c09;
+  --map-land: #573323;
+  --map-india: #7c4b20;
+  --map-region: #96602a;
+  --map-border: #93694c;
+  --map-border-minor: #c69a5c;
+  --map-india-outline: #f3c76c;
+  --map-label: #fdf0d8;
+  --map-label-halo: #260904;
+  --map-pin: #ffd98a;
+  --map-pin-active: #fff6e0;
+  --map-pin-glow: rgb(255 196 92 / 0.55);
+  --map-arc: #f0b848;
+  --map-graticule: #4a1d14;
 
-  /* Pulli (kolam dot lattice) — a 24px gold dot grid at low opacity.
-     Applied to sunk surfaces for texture that survives kiosk viewing
-     distance without shipping an image. */
+  /* --- Motif switches ---------------------------------------------------
+     Multipliers the motifs and glows read, so high contrast can turn
+     decoration off without any component branching. */
+  --texture-opacity: 1;
+  --glow-opacity: 1;
+
+  /* TEMPORARY, legacy: the kolam dot lattice behind the old `pulli` utility. */
   --pulli-grid: radial-gradient(
     circle at 1px 1px,
-    rgb(176 138 46 / 0.16) 1.5px,
+    color-mix(in srgb, var(--color-ornament) calc(12% * var(--texture-opacity)), transparent) 1.5px,
     transparent 1.6px
   );
   --pulli-size: 24px 24px;
 }
 
+/* TEMPORARY, legacy: the old screens were laid out to the pixel for the
+   previous type scale (72 / 56 / 40 / 30 / 22 / 20 / 18). With the enlarged
+   scale their fixed-height layouts overflow and clip (the QR codes on the
+   Connect screen fell below the fold). src/App.jsx wraps the legacy screens
+   in `legacy-scale`, which puts the old sizes back for them alone. New
+   screens must not use it. Delete with src/pages/*.jsx. */
+.legacy-scale {
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 78px;
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-headline: 40px;
+  --text-headline--line-height: 48px;
+  --text-title: 30px;
+  --text-title--line-height: 38px;
+  --text-body-lg: 22px;
+  --text-body-lg--line-height: 34px;
+  --text-body: 20px;
+  --text-body--line-height: 30px;
+  --text-label: 18px;
+  --text-label--line-height: 24px;
+  --text-label--letter-spacing: 0.08em;
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
 /* ==========================================================================
-   High-contrast mode — toggled by the Accessibility control in the nav bar.
-   Overrides the token values in place, so every component inherits it with
-   no component-level branching.
+   High-contrast set. The Contrast control sets data-contrast="high" on <html>
+   and the token values change in place, so no component branches on it. It
+   stays a dark theme (a sudden white screen in a lamp-lit hall would be a
+   glare, not an aid): surfaces drop towards black-maroon, ink goes to white,
+   hairlines become bright brass, glow and texture switch off, and shadows
+   become solid outlines.
    ========================================================================== */
 :root[data-contrast="high"] {
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-surface-sunk: #f2e9d8;
-  --color-surface-tint: #ffe9cc;
+  --color-surface: #170503;
+  --color-surface-raised: #210805;
+  --color-surface-sunk: #2a0b06;
+  --color-surface-tint: #3d1408;
+  --color-line: #c9a468;
+  --color-line-strong: #ffe2a6;
 
-  --color-line: #6b4e32;
-  --color-line-strong: #2b1a0e;
+  --color-ink: #ffffff;
+  --color-ink-muted: #ffeccb;
+  --color-ink-faint: #dcc09a;
 
-  --color-ink: #150900;
-  --color-ink-muted: #2b1a0e;
-  --color-ink-faint: #46301b;
+  --color-accent: #ffc650;
+  --color-accent-strong: #ffd060;
+  --color-accent-ink: #ffdc8c;
+  --color-on-accent: #000000;
+  --color-highlight: #ffa98f;
+  --color-ornament: #e0b464;
+  --color-nature: #c8e6a0;
+  --color-scrim: rgb(12 2 1 / 0.95);
 
-  --color-saffron: #a24a05;
-  --color-saffron-deep: #7a3906;
-  --color-saffron-ink: #5c2a04;
-  --color-kumkum: #97160f;
-  --color-gold: #6b4e32;
-  --color-tulsi: #33471a;
-  --color-indigo: #16203a;
+  --map-space: #0e0302;
+  --map-ocean: #1a0604;
+  --map-land: #4a2a1c;
+  --map-india: #7c4b20;
+  --map-region: #a26a28;
+  --map-border: #c9a468;
+  --map-border-minor: #f0cf96;
+  --map-india-outline: #ffe2a6;
+  --map-label: #ffffff;
+  --map-label-halo: #0e0302;
+  --map-pin: #ffe9b0;
+  --map-pin-active: #ffffff;
+  --map-pin-glow: rgb(255 214 130 / 0.7);
+  --map-arc: #ffd060;
+  --map-graticule: #3d1408;
 
-  --color-scrim: rgb(0 0 0 / 0.88);
+  --shadow-1: 0 0 0 2px #c9a468;
+  --shadow-2: 0 0 0 2px #ffe2a6;
+  --shadow-3: 0 0 0 3px #ffe2a6;
 
-  --shadow-1: 0 0 0 1px #2b1a0e;
-  --shadow-2: 0 0 0 2px #2b1a0e;
-  --shadow-3: 0 0 0 3px #2b1a0e;
+  /* Decoration is noise for the people who need this mode. */
+  --texture-opacity: 0;
+  --glow-opacity: 0;
+}
 
-  /* Ornament is decoration; in high contrast it becomes noise. */
-  --pulli-grid: none;
+/* Reduced motion: every duration token collapses, so anything timed from the
+   tokens stops moving without knowing why. index.css also stops animations
+   that loop. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+  }
 }

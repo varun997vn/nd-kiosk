@@ -65,7 +65,7 @@ visiting URLs, because the app uses `MemoryRouter` — there are no URLs to visi
 
 ## Design
 
-The visual system is **Temple Daylight**, documented in [`docs/DESIGN.md`](docs/DESIGN.md) and defined
+The visual system is **Sanctum Lamplight**, documented in [`docs/DESIGN.md`](docs/DESIGN.md) and defined
 as Tailwind v4 `@theme` tokens in [`src/styles/theme.css`](src/styles/theme.css). That file is the
 source of truth; the doc explains the reasoning.
 
@@ -82,7 +82,7 @@ Two notes for anyone editing it:
 
 The kiosk must render correctly with the cable unplugged, so nothing is fetched at runtime:
 
-- **Fonts** — Noto Serif and Inter are self-hosted from `src/assets/fonts/`.
+- **Fonts** — Fraunces and Mukta (both SIL OFL) are self-hosted from `src/assets/fonts/`.
 - **World map** — `src/assets/countries-110m.json`, imported through Vite rather than pulled from a
   CDN.
 - **India map** — `src/assets/india.geo.json`, one country extracted from the 756KB world atlas by
