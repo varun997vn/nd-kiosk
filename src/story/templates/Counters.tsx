@@ -96,7 +96,7 @@ export function CountersBeat({ props, beatId }: { props: CountersProps; beatId: 
   return (
     <div className="relative isolate flex h-full items-center gap-16 px-12 py-10">
       {props.hero ? (
-        <Hero id={props.hero} maxWidth={560} maxHeight={640} gallery={gallery} />
+        <Hero id={props.hero} maxWidth={560} maxHeight={640} gallery={gallery} round={props.heroRound} />
       ) : (
         <div className="relative isolate grid h-full w-[300px] shrink-0 place-items-center">
           <MantraWeave fade="pool" strength={0.1} className="[--weave-r:260px]" />

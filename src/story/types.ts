@@ -198,6 +198,8 @@ export type CountersProps = {
   subtitle?: string;
   standfirst?: string;
   hero?: string;
+  /** The hero is a circle in the book (4.7): ringed, not set in a square frame. */
+  heroRound?: boolean;
   /** Figures from a feature's stats… */
   feature?: string;
   stats?: number[];

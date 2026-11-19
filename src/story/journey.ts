@@ -32,6 +32,7 @@ import {
   t,
   yearOf,
 } from './content.ts';
+import { isFilled } from '../components/ui/Media.tsx';
 import type { Beat, IndexItem, LinkPlate, PanelSpec, PlaceProps, Target } from './types.ts';
 
 const CH = {
@@ -43,6 +44,9 @@ const CH = {
   path: 'the-path-of-love',
   join: 'join-in',
 } as const;
+
+/** Chapter 2's opening picture while the chapter names none of its own. */
+const ASHRAM_HERO = 'premika-varadan-deities';
 
 /** Throws at start-up (and in tests) when the content a beat needs has gone. */
 function need<T>(value: T | undefined | null, what: string): T {
@@ -98,13 +102,15 @@ function chapterOne(): Beat[] {
   const institutions = featuresOf(CH.institutions).filter((f) => f.kind === 'institution');
   const countries = centreCountries();
 
-  /** The one derived figure each chapter can show on the path of lamps (beat 1.5). */
-  const figures: Record<string, string | undefined> = {
-    [CH.ashram]: count(childrenOf('madhurapuri-ashram').length, 'label.places'),
-    [CH.institutions]: count(institutions.length, 'label.places'),
-    [CH.activities]: `${count(patasalas.length, 'label.patasalas')} · ${count(renovations.length, 'label.works')}`,
-    [CH.namadwaars]: `${count(centres.length, 'label.centres')} · ${count(countries.length, 'attract.countries')}`,
-    [CH.join]: count(connect.trusts.length, 'label.trusts'),
+  /** The derived figures each chapter shows on the path of lamps (beat 1.5): a numeral over its noun. */
+  const stat = (value: number, labelKey: string) => ({ value: formatNumber(value), label: t(labelKey) });
+  const figures: Record<string, { value: string; label: string }[] | undefined> = {
+    [CH.ashram]: [stat(childrenOf('madhurapuri-ashram').length, 'label.places')],
+    [CH.institutions]: [stat(institutions.length, 'label.places')],
+    [CH.activities]: [stat(patasalas.length, 'label.patasalas'), stat(renovations.length, 'label.works')],
+    [CH.namadwaars]: [stat(centres.length, 'label.centres'), stat(countries.length, 'attract.countries')],
+    [CH.path]: [stat(childrenOf('utsavs-and-satsangs').length, 'label.programmes')],
+    [CH.join]: [stat(connect.trusts.length, 'label.trusts')],
   };
 
   return [
@@ -200,14 +206,16 @@ function chapterOne(): Beat[] {
         headline: meaning.title,
         subtitle: meaning.subtitle,
         standfirst: meaning.standfirst,
+        lamps: true,
+        // Each card: the chapter's numeral, its picture (filled in below from its Opener), its title and its figures.
+        // The standfirst is left to the Opener, so the rail and this page do not print it a second time.
         items: chapters
           .filter((other) => other.order > c.order)
           .map((other) => ({
             id: other.id,
             keyPhrase: String(other.order),
             title: other.title,
-            body: other.standfirst,
-            figure: figures[other.id],
+            stats: figures[other.id],
             target: { to: 'chapter', id: other.id },
           })),
         detail: { kind: 'feature', id: meaning.id },
@@ -237,6 +245,8 @@ function chapterTwo(): Beat[] {
   ].map(({ phrase, index, sentence }) => ({
     id: `land-${index}`,
     keyPhrase: phrase,
+    // The heading says the key phrase again; it stays the section title of the Detail sheet.
+    showTitle: false,
     title: section(ashram.id, index).heading,
     body: need(section(ashram.id, index).body[sentence], `${ashram.id}.sections[${index}].body[${sentence}]`),
     target: { to: 'detail', ref: { kind: 'feature', id: ashram.id, section: index } },
@@ -267,11 +277,12 @@ function chapterTwo(): Beat[] {
       title: c.title,
       template: 'Opener',
       props: {
-        kicker: ashram.subtitle,
         headline: c.title,
         standfirst: c.standfirst,
-        hero: c.media[0] ?? 'madhurapuri-ashram-nama-peetam-view',
-        lightbox: ashram.media,
+        // The presiding deities of the ashram (p. 8), sharp at full bleed. The soft video still of the
+        // Nama Peetam stays in the Lightbox.
+        hero: c.media[0] ?? ASHRAM_HERO,
+        lightbox: [ASHRAM_HERO, ...ashram.media.filter((m) => m !== ASHRAM_HERO)],
       },
     },
     {
@@ -390,6 +401,7 @@ function chapterThree(): Beat[] {
       id: '3.2',
       chapter: c.id,
       title: need(copy(c.id, 'from-maharanyam-to-vrindavan').headline, 'copy from-maharanyam-to-vrindavan'),
+      returnLabel: t('nav.allPlaces', { n: institutions.length }),
       template: 'Index',
       props: {
         layout: 'grid',
@@ -470,6 +482,7 @@ function chapterFour(): Beat[] {
   // Every activity with a page of its own; the two headings without one
   // (the overview and its heritage bracket) are not cards.
   const cards = featuresOf(c.id).filter((f) => f.id !== overview.id && f.id !== 'heritage-art-and-culture');
+  const heritageSpan = Math.max(0, cards.findIndex((f) => f.parent !== 'heritage-art-and-culture'));
 
   const chipTargets: Record<string, Target> = {
     'Medical centres': toFeature('health-care'),
@@ -505,11 +518,16 @@ function chapterFour(): Beat[] {
       id: '4.2',
       chapter: c.id,
       title: need(copy(c.id, 'at-a-glance').headline, 'copy at-a-glance'),
+      returnLabel: t('nav.allActivities'),
+      // Its branch pages are activities, not places: "4 of 5", not "Place 4 of 5".
+      noun: 'item',
       template: 'Index',
       props: {
         layout: 'grid',
         headline: copy(c.id, 'at-a-glance').headline!,
         standfirst: c.standfirst,
+        // The book groups the first cards under one heading: a rule over them.
+        bracket: heritageSpan > 0 ? { span: heritageSpan, label: feature('heritage-art-and-culture').title } : undefined,
         items: cards.map((f) => ({
           id: f.id,
           title: f.title,
@@ -577,6 +595,8 @@ function chapterFour(): Beat[] {
         headline: cleanUp.title,
         standfirst: cleanUp.standfirst,
         hero: cleanUp.media[0],
+        // The book cuts this photograph to a circle.
+        heroRound: true,
         feature: cleanUp.id,
         stats: [0, 1],
         plate: cleanUp.timings[0] && { label: cleanUp.timings[0].label, value: cleanUp.timings[0].hours, page: cleanUp.timings[0].page },
@@ -594,11 +614,19 @@ function chapterFour(): Beat[] {
         headline: villages.title,
         standfirst: villages.standfirst,
         media: villages.media[0],
-        items: villages.sections.map((s, i) => ({
-          id: `village-${i}`,
-          title: s.heading,
-          chips: s.items.map((label) => ({ label, target: chipTargets[label] })),
-        })),
+        // What is only read is a plain list; the few things that lead somewhere are the brass chips beneath it.
+        // An item both villages share comes first in each, so the two lists line up where they agree.
+        items: villages.sections.map((s, i) => {
+          const shared = (label: string) => villages.sections.every((other) => other.items.includes(label));
+          const ordered = [...s.items.filter(shared), ...s.items.filter((label) => !shared(label))];
+          const links = ordered.filter((label) => chipTargets[label]);
+          return {
+            id: `village-${i}`,
+            title: s.heading,
+            list: ordered.filter((label) => !chipTargets[label]),
+            chips: links.length ? links.map((label) => ({ label, target: chipTargets[label] })) : undefined,
+          };
+        }),
       },
     },
     branch('deiva-tamizh-isai-vizha', { facts: [0, 1], panels: [{ kind: 'date', event: 0 }, { kind: 'chips', section: 0 }] }),
@@ -729,8 +757,18 @@ function chapterSix(): Beat[] {
   // The programmes for students and children, Mass Prayers among them: one gallery beat, no pages of their own.
   const programmes = childrenOf(utsavs.id);
   const students = copy(c.id, 'for-students-and-children');
-  // Where each strand of 6.2 leads: a beat where the journey has one, its own sentence otherwise.
-  const strandTargets: (Target | undefined)[] = [undefined, toBeat('6.4'), undefined, toBeat('6.3')];
+  // Where each strand of 6.2 leads: a beat where the journey has one. A strand with nothing more
+  // behind it than its own sentence is only read: no brass, no chevron.
+  const strandTargets: (string | undefined)[] = [undefined, '6.4', undefined, '6.3'];
+  // The picture of each strand, from slots already filled; GOD satsangs has none yet (the niche).
+  const strandMedia: (string | undefined)[] = [
+    'sri-swamiji-discourse-night-gathering',
+    'utsav-procession',
+    undefined,
+    'kalpatharu-day-sri-swamiji-among-devotees',
+  ];
+  // Printed beside the chevron, in the destination's own title, so the touch is a promise.
+  const strandLeadsTo: Record<string, string> = { '6.4': utsavs.title, '6.3': feature('kalpatharu-day').title };
   // The gallery opens on the programme the book says most about.
   const weight = (f: (typeof programmes)[number]) =>
     f.body.length + f.facts.length + f.stats.length + f.sections.reduce((n, x) => n + x.items.length, 0);
@@ -759,13 +797,18 @@ function chapterSix(): Beat[] {
         layout: 'columns',
         headline: dharma.title,
         subtitle: dharma.subtitle,
-        standfirst: dharma.standfirst,
-        items: dharma.sections.map((s, i) => ({
-          id: `strand-${i}`,
-          title: s.heading,
-          body: s.body[0],
-          target: strandTargets[i] ?? { to: 'detail', ref: { kind: 'feature', id: dharma.id, section: i } },
-        })),
+        // No standfirst: the four cards are the standfirst, and the room goes to their pictures.
+        items: dharma.sections.map((s, i) => {
+          const to = strandTargets[i];
+          return {
+            id: `strand-${i}`,
+            title: s.heading,
+            body: s.body[0],
+            media: strandMedia[i],
+            target: to ? toBeat(to) : undefined,
+            leadsTo: to ? strandLeadsTo[to] : undefined,
+          };
+        }),
       },
     },
     place('6.3', c.id, 'kalpatharu-day', { facts: [], lead: 0, panels: [{ kind: 'plate', fact: 0 }, { kind: 'facts', facts: [1, 2] }] }),
@@ -924,6 +967,18 @@ for (const [featureId, beatId] of [
 
 // The programmes of the 6.5 gallery are told there; a jump to one selects its row (store: `focus`).
 if (byId.has('6.5')) for (const f of childrenOf('utsavs-and-satsangs')) pageOfFeature.set(f.id, '6.5');
+
+// The path of lamps (1.5): each chapter's card carries the picture its Opener opens on, or the first of its mosaic.
+{
+  const openingPicture = (chapterId: string): string | undefined => {
+    const opener = built.find((b) => b.chapter === chapterId && !b.branchOf);
+    if (opener?.template === 'Opener' && (opener.props.hero || opener.props.mosaic)) return opener.props.hero ?? opener.props.mosaic?.find(isFilled);
+    const told = opener && 'detail' in opener.props && opener.props.detail?.kind === 'feature' ? feature(opener.props.detail.id).media : [];
+    return [...chapter(chapterId).media, ...told].find(isFilled);
+  };
+  const path = byId.get('1.5');
+  if (path?.template === 'Index') for (const item of path.props.items) item.media = openingPicture(item.id);
+}
 
 // On the ashram plan a place without a page is a card only: no "Step inside".
 for (const b of built) {

@@ -164,7 +164,9 @@ export function fitBox(id: string, maxWidth: number, maxHeight: number, fallback
  * edge and the brass plinth line it stands on. `pad` is what the frame adds
  * to the picture's width and height.
  */
-export function frameOf(id: string) {
+export function frameOf(id: string, round = false) {
+  // A picture the book cuts to a circle: one brass ring round the circle, no square frame with empty corners.
+  if (round) return { className: 'relative block overflow-hidden rounded-full border-[3px] border-accent shadow-3', pad: 6 };
   return mediaMeta(id).alpha
     ? { className: 'relative block overflow-hidden rounded-sm border border-line-strong border-b-2 border-b-accent shadow-3', pad: 3 }
     : { className: 'shrine relative block', pad: 24 };
@@ -181,6 +183,8 @@ type HeroProps = {
   caption?: boolean;
   page?: number;
   fallbackAspect?: number;
+  /** The picture is round in the book: ringed, without the plinth's square corners. */
+  round?: boolean;
   className?: string;
 };
 
@@ -190,15 +194,15 @@ type HeroProps = {
  * sign that it enlarges sits in the caption row: nothing is laid on the
  * picture. A caption is printed whole, never cut with an ellipsis.
  */
-export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption = true, page, fallbackAspect, className = '' }: HeroProps) {
+export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption = true, page, fallbackAspect, round = false, className = '' }: HeroProps) {
   const { follow } = useStore();
   const meta = mediaMeta(id);
-  const frame = frameOf(id);
+  const frame = frameOf(id, round);
   const box = fitBox(id, maxWidth - frame.pad, maxHeight - frame.pad, fallbackAspect);
   const slots = (gallery?.length ? gallery : [id]).filter(hasMedia);
   const picture = (
     <span className={`${frame.className} transition-transform duration-fast ease-standard group-enabled:group-active:scale-[0.99]`}>
-      <Media id={id} displayWidth={box.width} displayHeight={box.height} className="block h-[var(--h)] w-[var(--w)]" />
+      <Media id={id} displayWidth={box.width} displayHeight={box.height} className={`block h-[var(--h)] w-[var(--w)] ${round ? 'rounded-full' : ''}`} />
     </span>
   );
   const text = caption && meta.filled ? meta.caption : null;
@@ -212,7 +216,7 @@ export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption 
         className="group block w-full text-left"
       >
         <span className="block" style={{ '--w': `${box.width}px`, '--h': `${box.height}px` } as CSSProperties}>
-          {plinth ? <PlinthFrame size={54}>{picture}</PlinthFrame> : picture}
+          {plinth && !round ? <PlinthFrame size={54}>{picture}</PlinthFrame> : picture}
         </span>
         {caption && (text || page || meta.filled) && (
           <span className={`flex items-start gap-4 ${plinth ? 'mt-7' : 'mt-3'}`}>

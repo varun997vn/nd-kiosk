@@ -12,6 +12,9 @@ placeholder, writes to public/media/<slot-id>/:
                                  data URI, the dominant colour, the source hash;
                                  cut-outs keep their transparency instead
 
+A slot's `erase` boxes (fractions of the original) are made transparent in a
+cut-out before it is scaled, and are part of the source hash.
+
 Sources: `pdf:<file>` in .cache/pdf/images, `photos:<id>` from the catalogue,
 `generated:<slot id>` in data-src/generated/<slot id>/. Originals are only
 read. A slot is rebuilt only when its source file changes. Folders under
@@ -85,16 +88,31 @@ def dominant(img: Image.Image) -> str:
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
+def erase(img: Image.Image, boxes: list[dict]) -> Image.Image:
+    """Make the given boxes (fractions of the image) fully transparent in a cut-out."""
+    if img.mode != "RGBA" or not boxes:
+        return img
+    alpha = img.getchannel("A")
+    for b in boxes:
+        box = (round(b["x0"] * img.width), round(b["y0"] * img.height), round(b["x1"] * img.width), round(b["y1"] * img.height))
+        alpha.paste(0, box)
+    img.putalpha(alpha)
+    return img
+
+
 def build(slot: dict, catalogue: dict[str, str]) -> str:
     src = resolve(slot["source"], catalogue)
-    digest = hashlib.sha256(BUILD_VERSION + src.read_bytes()).hexdigest()[:16]
+    boxes = slot.get("erase") or []
+    # The edits are part of what is built: changing them rebuilds the slot.
+    edits = json.dumps(boxes, sort_keys=True).encode() if boxes else b""
+    digest = hashlib.sha256(BUILD_VERSION + src.read_bytes() + edits).hexdigest()[:16]
     dest = OUT / slot["id"]
     meta_file = dest / "meta.json"
     if meta_file.exists() and json.loads(meta_file.read_text())["sourceHash"] == digest:
         return "unchanged"
 
     with Image.open(src) as raw:
-        img = normalise(raw)
+        img = erase(normalise(raw), boxes)
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)

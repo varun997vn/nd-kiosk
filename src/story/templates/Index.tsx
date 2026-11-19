@@ -116,9 +116,10 @@ function ColumnBody({ item, many }: { item: IndexItem; many: boolean }) {
       )}
       {item.body && <span className={`text-ink ${many ? 'text-body leading-snug' : 'text-body-lg'}`}>{item.body}</span>}
       {item.list && (
-        <span className="grid grid-cols-2 gap-x-8 gap-y-2.5">
+        // two columns that flow, so a long entry does not open a gap beside a short one
+        <span className="block columns-2 gap-x-8">
           {item.list.map((entry) => (
-            <span key={entry} className="flex gap-3 text-body leading-snug text-ink">
+            <span key={entry} className="mb-2.5 flex break-inside-avoid gap-3 text-body leading-snug text-ink">
               <span aria-hidden="true" className="mt-[11px] h-2 w-2 shrink-0 rounded-full bg-accent" />
               {entry}
             </span>

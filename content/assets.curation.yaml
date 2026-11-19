@@ -494,6 +494,8 @@
   source: pdf:p039-x269.png
   caption: Sri Guruji with adhyapaks and vidyarthis from all our Vedapatashalas, Hyderabad, 5 Nov 2023
   focal: { x: 0.5, y: 0.8 }
+  # The top 48% is the book's printed heading on white; only the photograph beneath it is shown.
+  trim: { top: 0.49 }
   status: draft
   page: 39
   notes: Used by veda-patasalas. 1400x906, but the top half of the embedded image is the printed heading on white; the photograph is the bottom half only (about 1400x470). Show it in a wide, short slot cropped to the focal point, or ask the owner for the original.
@@ -747,6 +749,9 @@
   source: pdf:p026-x205.png
   caption: Sri Sundara Anjaneya Swami Temple, Bengaluru
   focal: { x: 0.6, y: 0.4 }
+  # Two overhead wires survive in the cut-out's sky at the top right; nothing of the temple is in this box.
+  erase:
+    - { x0: 0.86, y0: 0, x1: 1, y1: 0.16 }
   status: draft
   page: 26
   notes: Used by sri-sundara-anjaneya-swami-temple. 1286x1055 cut-out with a transparent sky, which the builder flattens to white (the book sets it on a sunset sky, p026-x204.jpg). Upscaled 1.5 times if shown full-bleed.

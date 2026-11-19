@@ -277,6 +277,18 @@ export const mediaSlot = z
         left: z.number().min(0).max(0.8).default(0),
       })
       .optional(),
+    /**
+     * Boxes of a cut-out made fully transparent when the derivative is built,
+     * as fractions of the original (x0, y0 top left; x1, y1 bottom right): stray
+     * pixels left in its sky, such as overhead wires. Ignored for opaque images.
+     */
+    erase: z
+      .array(
+        z
+          .strictObject({ x0: z.number().min(0).max(1), y0: z.number().min(0).max(1), x1: z.number().min(0).max(1), y1: z.number().min(0).max(1) })
+          .refine((b) => b.x1 > b.x0 && b.y1 > b.y0, 'an erase box needs x1 > x0 and y1 > y0'),
+      )
+      .optional(),
     status: z.enum(['placeholder', 'draft', 'approved']).default('placeholder'),
     approvedBy: text.optional(),
     notes: text.optional(),
