@@ -14,6 +14,11 @@
  *   content/data/patasalas.json
  *   content/data/renovations.json
  *   content/data/centres.json
+ *   content/assets.curation.yaml           media slots
+ *
+ * Also writes src/content/assets.manifest.json (slots joined with whatever
+ * derivatives exist under public/media/) and .cache/assets.curation.json for
+ * the Python asset scripts.
  *
  * Beyond the schema it checks ids are unique, parents and chapters exist, and
  * prints the review list: every needsReview record and every flag.
@@ -23,7 +28,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
-import { chapter, centre, connect, content, feature, patasala, renovation, strings } from '../../content/schema/index.ts';
+import { chapter, centre, connect, content, feature, mediaSlot, patasala, renovation, strings } from '../../content/schema/index.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const contentDir = join(root, 'content');
@@ -88,6 +93,43 @@ unique('patasalas', patasalas.map((p) => p.id));
 unique('renovations', renovations.map((r) => r.id));
 unique('centres', centres.map((c) => c.id));
 
+// Media slots and the manifest pages read through <Media id>.
+const slots = load(join(contentDir, 'assets.curation.yaml'), z.array(mediaSlot), []);
+unique('media slots', slots.map((s) => s.id));
+const slotIds = new Set(slots.map((s) => s.id));
+function checkMedia(owner: string, ids: string[]) {
+  for (const m of ids) {
+    if (!slotIds.has(m)) errors.push(`${owner}: media slot "${m}" is not declared in content/assets.curation.yaml (run node scripts/content/seed-slots.ts)`);
+  }
+}
+for (const p of patasalas) checkMedia(`patasala ${p.id}`, p.media);
+
+const mediaDir = join(root, 'public', 'media');
+const manifest = Object.fromEntries(
+  slots.map((slot) => {
+    const metaFile = join(mediaDir, slot.id, 'meta.json');
+    const built = slot.status !== 'placeholder' && existsSync(metaFile) ? JSON.parse(readFileSync(metaFile, 'utf8')) : null;
+    return [
+      slot.id,
+      {
+        subject: slot.subject,
+        caption: slot.caption ?? null,
+        credit: slot.credit ?? null,
+        focal: slot.focal,
+        status: built ? slot.status : 'placeholder',
+        kind: slot.source?.split(':')[0] ?? null,
+        ...(built ?? {}),
+      },
+    ];
+  }),
+);
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'assets.manifest.json'), JSON.stringify(manifest, null, 1) + '\n');
+mkdirSync(join(root, '.cache'), { recursive: true });
+writeFileSync(join(root, '.cache', 'assets.curation.json'), JSON.stringify(slots, null, 1) + '\n');
+const filled = Object.values(manifest).filter((m) => m.status !== 'placeholder').length;
+console.log(`media: ${slots.length} slots, ${filled} filled, ${slots.length - filled} placeholders`);
+
 const locales = readdirSync(contentDir).filter(
   (d) => !['schema', 'data'].includes(d) && statSync(join(contentDir, d)).isDirectory(),
 );
@@ -114,7 +156,10 @@ for (const locale of locales) {
 
   const chapterIds = new Set(chapters.map((c) => c.id));
   const featureIds = new Set(features.map((f) => f.id));
+  for (const c of chapters) checkMedia(`chapter ${c.id}`, c.media);
+  for (const p of connectData.publications) checkMedia(`publication ${p.id}`, p.media);
   for (const f of features) {
+    checkMedia(`feature ${f.id}`, f.media);
     if (!chapterIds.has(f.chapter)) errors.push(`feature ${f.id}: unknown chapter "${f.chapter}"`);
     if (f.parent && !featureIds.has(f.parent)) errors.push(`feature ${f.id}: unknown parent "${f.parent}"`);
   }

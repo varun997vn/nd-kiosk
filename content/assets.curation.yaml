@@ -1,0 +1,552 @@
+# Media slots. One entry per image the kiosk shows.
+#
+# A slot starts as a placeholder. To fill it, set `source` and `status: draft`,
+# then run the asset-ingest skill:
+#   source: pdf:p012-x231.jpg     an image extracted from the book (.cache/pdf/images/)
+#   source: photos:g064           a photo from the catalogue (.cache/photos/catalogue.json)
+#   source: generated:<slot id>   generated illustration (needs approvedBy)
+# `subject` says what the slot should show. `focal` is the point any crop must keep.
+
+- id: activities-divider-pillar
+  subject: Activities divider pillar
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-children
+  subject: Activities grid children
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-elephant
+  subject: Activities grid elephant
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-goshala
+  subject: Activities grid goshala
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-kalasam
+  subject: Activities grid kalasam
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-offerings
+  subject: Activities grid offerings
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-sapling
+  subject: Activities grid sapling
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-school-visit
+  subject: Activities grid school visit
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-serving-food
+  subject: Activities grid serving food
+  page: 33
+  notes: Used by activities-overview.
+
+- id: activities-grid-wheelchair
+  subject: Activities grid wheelchair
+  page: 33
+  notes: Used by activities-overview.
+
+- id: annadhaanam-elders-meal
+  subject: Annadhaanam elders meal
+  page: 68
+  notes: Used by annadhaanam.
+
+- id: annadhaanam-queue
+  subject: Annadhaanam queue
+  page: 68
+  notes: Used by annadhaanam.
+
+- id: annadhaanam-serving
+  subject: Annadhaanam serving
+  page: 68
+  notes: Used by annadhaanam.
+
+- id: annadhaanam-street-serving
+  subject: Annadhaanam street serving
+  page: 68
+  notes: Used by annadhaanam.
+
+- id: annadhaanam-water-pandal
+  subject: Annadhaanam water pandal
+  page: 68
+  notes: Used by annadhaanam.
+
+- id: bhagavata-bhavanam-hall
+  subject: The Bhagavata Bhavanam satsang hall, looking towards the durbar
+  source: pdf:p012-x145.jpg
+  caption: Bhagavata Bhavanam, the ashram satsang hall
+  focal: { x: 0.5, y: 0.45 }
+  status: draft
+  page: 12
+  notes: Used by bhagavata-bhavanam.
+
+- id: bodhendral-oushadalayam-building
+  subject: Bodhendral oushadalayam building
+  page: 61
+  notes: Used by health-care.
+
+- id: chaitanya-kuteeram-satsang
+  subject: Chaitanya kuteeram satsang
+  page: 19
+  notes: Used by chaitanya-kuteeram.
+
+- id: clean-up-day-beach
+  subject: Clean up day beach
+  page: 67
+  notes: Used by god-clean-up-day.
+
+- id: clean-up-day-rally
+  subject: Clean up day rally
+  page: 67
+  notes: Used by god-clean-up-day.
+
+- id: clean-up-day-street-sweepers
+  subject: Clean up day street sweepers
+  page: 67
+  notes: Used by god-clean-up-day.
+
+- id: clean-up-day-sweeping
+  subject: Clean up day sweeping
+  page: 67
+  notes: Used by god-clean-up-day.
+
+- id: education-prize-giving
+  subject: Education prize giving
+  page: 59
+  notes: Used by educational-support.
+
+- id: education-school-assembly
+  subject: Education school assembly
+  page: 59
+  notes: Used by educational-support.
+
+- id: education-sri-swamiji-with-children
+  subject: Education sri swamiji with children
+  page: 59
+  notes: Used by educational-support.
+
+- id: education-sri-swamiji-with-students
+  subject: Education sri swamiji with students
+  page: 59
+  notes: Used by educational-support.
+
+- id: god-emblem
+  subject: God emblem
+  page: 66
+  notes: Used by global-organisation-for-divinity.
+
+- id: gokulam-goshala-cows
+  subject: Gokulam goshala cows
+  page: 10
+  notes: Used by gokulam.
+
+- id: gopa-kuteeram-class
+  subject: Gopa kuteeram class
+  page: 86
+  notes: Used by gopa-kuteeram.
+
+- id: gopa-kuteeram-class-storytelling
+  subject: Gopa kuteeram class storytelling
+  page: 86
+  notes: Used by gopa-kuteeram.
+
+- id: gopa-kuteeram-emblem
+  subject: Gopa kuteeram emblem
+  page: 86
+  notes: Used by gopa-kuteeram.
+
+- id: goshala-herd
+  subject: Goshala herd
+  page: 55
+  notes: Used by animal-welfare.
+
+- id: gurugram-gurukulam-building
+  subject: Gurugram gurukulam building
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: hyderabad-vedashramam-group
+  subject: Hyderabad vedashramam group
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: in-the-path-of-love-cover
+  subject: In the path of love cover
+  page: 1
+  notes: Used by the-meaning-of-the-path-of-love.
+
+- id: isai-vizha-concert
+  subject: Isai vizha concert
+  page: 54
+  notes: Used by deiva-tamizh-isai-vizha.
+
+- id: isai-vizha-vocalist-left
+  subject: Isai vizha vocalist left
+  page: 54
+  notes: Used by deiva-tamizh-isai-vizha.
+
+- id: isai-vizha-vocalist-right
+  subject: Isai vizha vocalist right
+  page: 54
+  notes: Used by deiva-tamizh-isai-vizha.
+
+- id: jasmine-creeper
+  subject: Jasmine creeper
+  page: 55
+  notes: Used by flora-and-fauna.
+
+- id: jaya-hanuman-feet-worship
+  subject: Jaya hanuman feet worship
+  page: 15
+  notes: Used by kanyakumari-sri-jaya-hanuman.
+
+- id: jaya-hanuman-full-figure
+  subject: Jaya hanuman full figure
+  page: 15
+  notes: Used by kanyakumari-sri-jaya-hanuman.
+
+- id: kalpatharu-day-sri-swamiji-among-devotees
+  subject: Kalpatharu day sri swamiji among devotees
+  page: 80
+  notes: Used by kalpatharu-day.
+
+- id: kalyanasrinivasa-perumal-deity
+  subject: Kalyanasrinivasa perumal deity
+  page: 13
+  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+
+- id: kalyanasrinivasa-perumal-temple-mandapam
+  subject: Kalyanasrinivasa perumal temple mandapam
+  page: 13
+  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+
+- id: kalyanasrinivasa-perumal-utsava-moorthi
+  subject: Kalyanasrinivasa perumal utsava moorthi
+  page: 13
+  notes: Used by sri-kalyanasrinivasa-perumal-temple.
+
+- id: keerthanavali-mandapam-facade-and-moorthis
+  subject: Keerthanavali mandapam facade and moorthis
+  page: 22
+  notes: Used by keerthanavali-mandapam.
+
+- id: krishnapremi-oushadalaya-building
+  subject: Krishnapremi oushadalaya building
+  page: 61
+  notes: Used by health-care.
+
+- id: ladybird-on-leaf
+  subject: Ladybird on leaf
+  page: 55
+  notes: Used by flora-and-fauna.
+
+- id: madhurageetham-festival-stage
+  subject: Madhurageetham festival stage
+  page: 85
+  notes: Used by madhurageetham-festival.
+
+- id: madhuram-stores-interior
+  subject: Madhuram stores interior
+  page: 88
+  notes: Used by publication madhuram-stores.
+
+- id: madhuram-stores-signboard
+  subject: Madhuram stores signboard
+  page: 88
+  notes: Used by publication madhuram-stores.
+
+- id: madhuramurali-english-cover
+  subject: Madhuramurali english cover
+  page: 87
+  notes: Used by publication madhuramurali.
+
+- id: madhuramurali-tamil-cover
+  subject: Madhuramurali tamil cover
+  page: 87
+  notes: Used by publication madhuramurali.
+
+- id: madhurapuri-ashram-nama-peetam-view
+  subject: Madhurapuri ashram nama peetam view
+  page: 5
+  notes: Used by madhurapuri-ashram.
+
+- id: madhuri-sakhi-premika-varadan-moorthis
+  subject: Madhuri sakhi premika varadan moorthis
+  page: 73
+  notes: Used by namadwaar.
+
+- id: madhuvanam-kutir-sri-swamiji
+  subject: Madhuvanam kutir sri swamiji
+  page: 9
+  notes: Used by madhuvanam.
+
+- id: mahamantra-pattern
+  subject: Mahamantra pattern
+  page: 9
+  notes: Used by mahamantra-and-nama-kirtan.
+
+- id: mass-prayer-speakers
+  subject: Mass prayer speakers
+  page: 86
+  notes: Used by mass-prayers.
+
+- id: mass-prayer-student-gathering
+  subject: Mass prayer student gathering
+  page: 86
+  notes: Used by mass-prayers.
+
+- id: medical-camp-blood-pressure
+  subject: Medical camp blood pressure
+  page: 61
+  notes: Used by health-care.
+
+- id: medical-camp-consultation
+  subject: Medical camp consultation
+  page: 61
+  notes: Used by health-care.
+
+- id: medical-camp-eye-screening
+  subject: Medical camp eye screening
+  page: 61
+  notes: Used by health-care.
+
+- id: medical-camp-hall
+  subject: Medical camp hall
+  page: 61
+  notes: Used by health-care.
+
+- id: model-villages-landscape
+  subject: Model villages landscape
+  page: 70
+  notes: Used by model-villages.
+
+- id: motivational-workshop-classroom
+  subject: Motivational workshop classroom
+  page: 84
+  notes: Used by motivational-workshops.
+
+- id: motivational-workshop-veranda
+  subject: Motivational workshop veranda
+  page: 84
+  notes: Used by motivational-workshops.
+
+- id: nama-peetam
+  subject: Nama peetam
+  page: 10
+  notes: Used by nama-peetam.
+
+- id: patasalas-gathering-hyderabad-2023
+  subject: Patasalas gathering hyderabad 2023
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: premika-jagannatha-ratha-yatra-crowd
+  subject: Premika jagannatha ratha yatra crowd
+  page: 19
+  notes: Used by chaitanya-kuteeram.
+
+- id: premika-janmasthan-shrine
+  subject: Premika janmasthan shrine
+  page: 25
+  notes: Used by sri-premika-janmasthan.
+
+- id: premika-varadan-clinic-building
+  subject: Premika varadan clinic building
+  page: 61
+  notes: Used by health-care.
+
+- id: premika-varadan-clinic-plaque
+  subject: Premika varadan clinic plaque
+  page: 61
+  notes: Used by health-care.
+
+- id: premika-varadan-deities
+  subject: Premika varadan deities
+  page: 5
+  notes: Used by madhurapuri-ashram.
+
+- id: premika-vidya-kendra-museum-alcove
+  subject: Premika vidya kendra museum alcove
+  page: 23
+  notes: Used by premika-vidya-kendra.
+
+- id: premika-vidya-kendra-museum-gallery
+  subject: Premika vidya kendra museum gallery
+  page: 23
+  notes: Used by premika-vidya-kendra.
+
+- id: premika-vidya-kendra-museum-panels
+  subject: Premika vidya kendra museum panels
+  page: 23
+  notes: Used by premika-vidya-kendra.
+
+- id: premika-vidya-kendra-shrine
+  subject: Premika vidya kendra shrine
+  page: 23
+  notes: Used by premika-vidya-kendra.
+
+- id: puranava-audience-hands-raised
+  subject: Puranava audience hands raised
+  page: 85
+  notes: Used by puranava.
+
+- id: puranava-auditorium
+  subject: Puranava auditorium
+  page: 85
+  notes: Used by puranava.
+
+- id: puranava-quiz-teams
+  subject: Puranava quiz teams
+  page: 85
+  notes: Used by puranava.
+
+- id: retreat-camp-group-at-pavilion
+  subject: Retreat camp group at pavilion
+  page: 84
+  notes: Used by retreat-camps.
+
+- id: retreat-camp-group-on-beach
+  subject: Retreat camp group on beach
+  page: 84
+  notes: Used by retreat-camps.
+
+- id: samskruti-children-drawing
+  subject: Samskruti children drawing
+  page: 83
+  notes: Used by samskruti.
+
+- id: sandeepani-gurukulam-library
+  subject: Sandeepani gurukulam library
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: sandeepani-gurukulam-students
+  subject: Sandeepani gurukulam students
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: seetha-rama-hall-interior
+  subject: Seetha rama hall interior
+  page: 26
+  notes: Used by sri-sundara-anjaneya-swami-temple.
+
+- id: seetha-rama-hall-stage
+  subject: Seetha rama hall stage
+  page: 26
+  notes: Used by sri-sundara-anjaneya-swami-temple.
+
+- id: shuddha-premika-vidya-kendra-shrine
+  subject: Shuddha premika vidya kendra shrine
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: sri-niketan-proposed-complex-model
+  subject: Sri niketan proposed complex model
+  page: 29
+  notes: Used by sri-niketan.
+
+- id: sri-niketan-vrindavana-vihari-deities
+  subject: Sri niketan vrindavana vihari deities
+  page: 29
+  notes: Used by sri-niketan.
+
+- id: sri-swamiji-cover-portrait
+  subject: Sri swamiji cover portrait
+  page: 1
+  notes: Used by sri-swamiji.
+
+- id: sri-swamiji-discourse-night-gathering
+  subject: Sri swamiji discourse night gathering
+  page: 81
+  notes: Used by bhagavata-dharma.
+
+- id: sri-swamiji-pooja-jhoola
+  subject: Sri swamiji pooja jhoola
+  page: 5
+  notes: Used by madhurapuri-ashram.
+
+- id: sri-swamiji-river-lotus
+  subject: Sri swamiji river lotus
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: sri-swamiji-seated-portrait
+  subject: Sri swamiji seated portrait
+  page: 1
+  notes: Used by sri-swamiji.
+
+- id: sri-swamiji-terrace-prayer
+  subject: Sri swamiji terrace prayer
+  page: 73
+  notes: Used by namadwaar.
+
+- id: srirangam-vedashramam-group
+  subject: Srirangam vedashramam group
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: sundara-anjaneya-swami-deity
+  subject: Sundara anjaneya swami deity
+  page: 26
+  notes: Used by sri-sundara-anjaneya-swami-temple.
+
+- id: sundara-anjaneya-temple-vimaanam
+  subject: Sundara anjaneya temple vimaanam
+  page: 26
+  notes: Used by sri-sundara-anjaneya-swami-temple.
+
+- id: temple-gopuram-silhouette
+  subject: Temple gopuram silhouette
+  page: 49
+  notes: Used by temple-renovation.
+
+- id: thirunangur-patasala-building
+  subject: Thirunangur patasala building
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: thirunangur-patasala-group
+  subject: Thirunangur patasala group
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: udyog-speakers
+  subject: Udyog speakers
+  page: 83
+  notes: Used by udyog.
+
+- id: utsav-procession
+  subject: Utsav procession
+  page: 81
+  notes: Used by utsavs-and-satsangs.
+
+- id: vanararajasimhan-hanuman-deity
+  subject: Vanararajasimhan hanuman deity
+  page: 31
+  notes: Used by sri-vanararajasimhan-namadwaar.
+
+- id: vanararajasimhan-namadwaar-entrance
+  subject: Vanararajasimhan namadwaar entrance
+  page: 31
+  notes: Used by sri-vanararajasimhan-namadwaar.
+
+- id: vedaranyam-vedashramam-building
+  subject: Vedaranyam vedashramam building
+  page: 39
+  notes: Used by veda-patasalas.
+
+- id: yogiramsuratkumar-miniature-mountain-shrine
+  subject: Yogiramsuratkumar miniature mountain shrine
+  page: 21
+  notes: Used by yogiramsuratkumar-nama-ashram.

@@ -210,6 +210,40 @@ export const content = z.strictObject({
   strings,
 });
 
+/**
+ * A media slot (content/assets.curation.yaml). Every slot a feature names is
+ * declared here from the start as a placeholder; assigning a `source` and
+ * running the asset pipeline fills it without touching any page.
+ *
+ * `source` is `pdf:<file in .cache/pdf/images>`, `photos:<catalogue id>` or
+ * `generated:<slot id>`. Generated art needs `approvedBy` before it builds.
+ */
+export const mediaSlot = z
+  .strictObject({
+    id,
+    /** What the slot should show; drawn on the placeholder. */
+    subject: text,
+    page: page.optional(),
+    source: z.string().regex(/^(pdf|photos|generated):[\w .()@-]+$/).optional(),
+    caption: text.optional(),
+    credit: text.optional(),
+    /** Point that must survive any crop, 0 to 1 from the top left. */
+    focal: z.strictObject({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).default({ x: 0.5, y: 0.5 }),
+    status: z.enum(['placeholder', 'draft', 'approved']).default('placeholder'),
+    approvedBy: text.optional(),
+    notes: text.optional(),
+  })
+  .superRefine((slot, ctx) => {
+    if (slot.status !== 'placeholder' && !slot.source) {
+      ctx.addIssue({ code: 'custom', message: 'a slot that is not a placeholder needs a source' });
+    }
+    if (slot.source?.startsWith('generated:') && slot.status === 'approved' && !slot.approvedBy) {
+      ctx.addIssue({ code: 'custom', message: 'generated art needs approvedBy before it is approved' });
+    }
+  });
+
+export type MediaSlot = z.infer<typeof mediaSlot>;
+
 export type Feature = z.infer<typeof feature>;
 export type Chapter = z.infer<typeof chapter>;
 export type Patasala = z.infer<typeof patasala>;
