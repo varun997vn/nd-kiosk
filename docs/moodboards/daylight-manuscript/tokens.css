@@ -1,0 +1,129 @@
+/*
+ * Daylight Manuscript: token values for the contract in docs/tokens.md.
+ * Names and roles are the contract's; only the values belong to this theme.
+ * Measured contrast ratios are in README.md (node contrast.mjs prints them).
+ */
+:root {
+  /* Colour: sandal paper, palm leaf, lamp-black ink, saffron, kumkum, antique gold */
+  --color-surface: #f7eedb;
+  --color-surface-raised: #fffbf1;
+  --color-surface-sunk: #ecdfc1;
+  --color-surface-tint: #f8e6bf;
+  --color-line: #dccaa2;
+  --color-line-strong: #b39355;
+  --color-ink: #2a1507;
+  --color-ink-muted: #54351a;
+  --color-ink-faint: #8a6d4c;
+  --color-accent: #e58a1c;
+  --color-accent-strong: #8f1d14;
+  --color-accent-ink: #84190f;
+  --color-on-accent: #fff6e2;
+  --color-highlight: #c3271b;
+  --color-ornament: #b4882a;
+  --color-nature: #4b6a2a;
+  --color-scrim: rgb(33 15 5 / 0.86);
+
+  /* Map: an engraved atlas plate, colour-washed by hand */
+  --map-space: #f7eedb;
+  --map-ocean: #cfe0d6;
+  --map-land: #ecdfc1;
+  --map-india: #fbe6b4;
+  --map-region: #f6c777;
+  --map-border: #a38e68;
+  --map-border-minor: #c29a52;
+  --map-india-outline: #84190f;
+  --map-label: #2a1507;
+  --map-label-halo: #fffbf1;
+  --map-pin: #d2600f;
+  --map-pin-active: #c3271b;
+  --map-pin-glow: #f3a83a;
+  --map-arc: #b4882a;
+  --map-graticule: #b3cbbf;
+
+  /* Type */
+  --font-display: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+  --font-body: 'Noto Serif', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', 'Noto Serif', Georgia, serif; /* set in italic */
+
+  --text-display-xl: 112px;
+  --text-display-lg: 68px;
+  --text-headline: 46px;
+  --text-title: 32px;
+  --text-body-lg: 24px;
+  --text-body: 20px;
+  --text-label: 18px;
+
+  /* Shape: paper has crisp corners; radii stay small */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 18px;
+
+  /* Depth: warm umber, never grey */
+  --shadow-1: 0 1px 2px rgb(84 48 14 / 0.1), 0 3px 10px rgb(84 48 14 / 0.08);
+  --shadow-2: 0 2px 4px rgb(84 48 14 / 0.1), 0 14px 34px rgb(84 48 14 / 0.14);
+  --shadow-3: 0 4px 8px rgb(84 48 14 / 0.12), 0 30px 70px rgb(84 48 14 / 0.2);
+
+  /* Motion: one easing family, the turn of a page */
+  --ease-standard: cubic-bezier(0.3, 0, 0.15, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 400ms;
+  --duration-slow: 900ms;
+
+  /* Layout constants (not themed; repeated so the boards stand alone) */
+  --space-gutter: 32px;
+  --space-edge: 48px;
+  --touch-min: 64px;
+  --nav-height: 104px;
+  --topbar-height: 88px;
+}
+
+:root[data-contrast='high'] {
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunk: #f4ecdc;
+  --color-surface-tint: #ffe9b8;
+  --color-line: #6b4a26;
+  --color-line-strong: #1c0d03;
+  --color-ink: #1c0d03;
+  --color-ink-muted: #3a2210;
+  --color-ink-faint: #5c4024;
+  --color-accent: #b85a00;
+  --color-accent-strong: #5e0c07;
+  --color-accent-ink: #6b0f08;
+  --color-on-accent: #ffffff;
+  --color-highlight: #9a130b;
+  --color-ornament: #6b4a26;
+  --color-nature: #2f4a14;
+  --color-scrim: rgb(16 7 2 / 0.94);
+
+  --map-space: #ffffff;
+  --map-ocean: #dfeae4;
+  --map-land: #f4ecdc;
+  --map-india: #ffffff;
+  --map-region: #ffd98a;
+  --map-border: #5c4024;
+  --map-border-minor: #8a6d4c;
+  --map-india-outline: #1c0d03;
+  --map-label: #1c0d03;
+  --map-label-halo: #ffffff;
+  --map-pin: #9a4a00;
+  --map-pin-active: #9a130b;
+  --map-pin-glow: #ffb84a;
+  --map-arc: #6b4a26;
+  --map-graticule: #a9beb3;
+
+  /* Depth becomes outline */
+  --shadow-1: 0 0 0 1px #1c0d03;
+  --shadow-2: 0 0 0 2px #1c0d03;
+  --shadow-3: 0 0 0 3px #1c0d03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+  }
+}

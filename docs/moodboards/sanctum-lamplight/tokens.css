@@ -1,0 +1,147 @@
+/*
+ * Sanctum Lamplight: token values for the contract in docs/tokens.md.
+ * A dark theme. Every dark is a maroon or an umber taken from the book
+ * (#651001, #400502 and its browns); there is no neutral black or grey.
+ * In a dark theme surface-sunk is the LIGHTEST plain surface, and the
+ * contrast rules are measured against it and against surface-tint.
+ * Measured ratios: README.md (regenerate with tools/contrast.mjs).
+ */
+:root {
+  /* Surfaces: lamp-lit sanctum walls */
+  --color-surface: #2c0d08;          /* page canvas: deep maroon-umber */
+  --color-surface-raised: #3a140c;   /* cards, panels: maroon wood */
+  --color-surface-sunk: #472016;     /* rails, wells: temple stone in lamplight */
+  --color-surface-tint: #5a2410;     /* selected or pressed rows: stone nearest the lamp */
+  --color-line: #6b3a26;             /* hairlines */
+  --color-line-strong: #a87a3c;      /* card borders, framing rules: dull brass */
+
+  /* Ink: lamplit cream, never pure white */
+  --color-ink: #fdf0d8;
+  --color-ink-muted: #ecd3ab;
+  --color-ink-faint: #b08e6c;        /* decoration only */
+
+  /* Brass and flame */
+  --color-accent: #e0a63c;           /* polished brass: fills, pins, progress */
+  --color-accent-strong: #f0b848;    /* primary button fill: brass in full lamplight */
+  --color-accent-ink: #f7cb73;       /* gold text and icons */
+  --color-on-accent: #2a0a04;        /* text on accent-strong */
+  --color-highlight: #ff8e6e;        /* kumkum flame: selection, active pin, badges */
+  --color-ornament: #b88a44;         /* antique gold line work */
+  --color-nature: #a9c77e;           /* tulsi leaf in lamplight */
+  --color-scrim: rgb(30 7 3 / 0.88); /* behind text on photographs */
+
+  /* Map: the globe as a dark jewel with points of light */
+  --map-space: #1d0704;
+  --map-ocean: #2b0c09;
+  --map-land: #573323;
+  --map-india: #7c4b20;
+  --map-region: #96602a;
+  --map-border: #93694c;
+  --map-border-minor: #c69a5c;
+  --map-india-outline: #f3c76c;
+  --map-label: #fdf0d8;
+  --map-label-halo: #260904;
+  --map-pin: #ffd98a;
+  --map-pin-active: #fff6e0;
+  --map-pin-glow: rgb(255 196 92 / 0.55);
+  --map-arc: #f0b848;
+  --map-graticule: #4a1d14;
+
+  /* Type */
+  --font-display: 'Fraunces Soft', 'Noto Serif', Georgia, serif;
+  --font-body: 'Mukta', 'Inter', 'Segoe UI', sans-serif;
+  --font-accent: 'Fraunces Soft', 'Noto Serif', Georgia, serif;
+
+  --text-display-xl: 84px;
+  --text-display-lg: 60px;
+  --text-headline: 42px;
+  --text-title: 31px;
+  --text-body-lg: 25px;
+  --text-body: 22px;
+  --text-label: 19px;
+
+  /* Shape: small radii, like cut stone and beaten metal */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 28px;
+
+  /* Depth: on a dark canvas depth is light, not shadow. Each level adds a
+     warm top edge and a wider pool of lamplight around the object. */
+  --shadow-1: inset 0 1px 0 rgb(255 214 140 / 0.10), 0 2px 10px rgb(18 4 2 / 0.45);
+  --shadow-2: inset 0 1px 0 rgb(255 214 140 / 0.14), 0 14px 36px rgb(18 4 2 / 0.55), 0 0 44px rgb(240 160 60 / 0.07);
+  --shadow-3: inset 0 1px 0 rgb(255 214 140 / 0.18), 0 26px 70px rgb(18 4 2 / 0.6), 0 0 120px rgb(240 160 60 / 0.16);
+
+  /* Motion: one family, the slow settle of a flame */
+  --ease-standard: cubic-bezier(0.3, 0, 0.15, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 160ms;
+  --duration-base: 420ms;
+  --duration-slow: 950ms;
+
+  /* Layout constants (not themed; repeated so the moodboard stands alone) */
+  --space-gutter: 32px;
+  --space-edge: 48px;
+  --touch-min: 64px;
+  --nav-height: 96px;
+  --topbar-height: 84px;
+
+  /* Motif switches */
+  --texture-opacity: 1;
+  --glow-opacity: 1;
+}
+
+:root[data-contrast='high'] {
+  --color-surface: #170503;
+  --color-surface-raised: #210805;
+  --color-surface-sunk: #2a0b06;
+  --color-surface-tint: #3d1408;
+  --color-line: #c9a468;
+  --color-line-strong: #ffe2a6;
+
+  --color-ink: #ffffff;
+  --color-ink-muted: #ffeccb;
+  --color-ink-faint: #dcc09a;
+
+  --color-accent: #ffc650;
+  --color-accent-strong: #ffd060;
+  --color-accent-ink: #ffdc8c;
+  --color-on-accent: #000000;
+  --color-highlight: #ffa98f;
+  --color-ornament: #e0b464;
+  --color-nature: #c8e6a0;
+  --color-scrim: rgb(12 2 1 / 0.95);
+
+  --map-space: #0e0302;
+  --map-ocean: #1a0604;
+  --map-land: #4a2a1c;
+  --map-india: #7c4b20;
+  --map-region: #a26a28;
+  --map-border: #c9a468;
+  --map-border-minor: #f0cf96;
+  --map-india-outline: #ffe2a6;
+  --map-label: #ffffff;
+  --map-label-halo: #0e0302;
+  --map-pin: #ffe9b0;
+  --map-pin-active: #ffffff;
+  --map-pin-glow: rgb(255 214 130 / 0.7);
+  --map-arc: #ffd060;
+  --map-graticule: #3d1408;
+
+  /* Shadows become solid outlines */
+  --shadow-1: 0 0 0 2px #c9a468;
+  --shadow-2: 0 0 0 2px #ffe2a6;
+  --shadow-3: 0 0 0 3px #ffe2a6;
+
+  /* Decoration is noise for the people who need this mode */
+  --texture-opacity: 0;
+  --glow-opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+    --duration-slow: 1ms;
+  }
+}

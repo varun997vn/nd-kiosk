@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peacock and Lotus: moodboard</title>
+<meta name="viewport" content="width=1920">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="board.css">
+<style>
+body { width: 1920px; }
+section { position: relative; padding: 104px 120px; }
+section > .label { color: var(--color-accent-ink); display: flex; align-items: center; gap: 14px; }
+section > h2 { margin-top: 16px; max-width: 1200px; }
+section > .lede { margin-top: 20px; max-width: 1040px; color: var(--color-ink-muted); }
+.sub { font: 400 var(--text-title)/1.2 var(--font-display); margin: 56px 0 20px; }
+.band { display: block; }
+
+.mast { height: 1000px; padding: 0; overflow: hidden; background: var(--color-surface); }
+.mast__text { position: absolute; left: 120px; top: 104px; width: 900px; }
+.mast__text .label { color: var(--color-accent-ink); display: flex; gap: 14px; align-items: center; }
+.mast h1 { font: 400 168px/0.9 var(--font-display); letter-spacing: -0.02em; margin-top: 28px; }
+.mast h1 span { color: var(--color-accent-strong); }
+.mast__idea { margin-top: 40px; font: 400 36px/1.26 var(--font-display); max-width: 860px; }
+.mast__why { margin-top: 30px; max-width: 800px; color: var(--color-ink-muted); }
+.mast__sun { position: absolute; right: -70px; top: 150px; width: 860px; height: 860px; border-radius: 50%; background: var(--color-accent-strong); }
+.mast__fan { position: absolute; right: -20px; bottom: 30px; }
+.mast__silk { position: absolute; left: 0; bottom: 0; }
+
+.sw-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 36px; }
+.sw-row--map { grid-template-columns: repeat(7, 1fr); margin-top: 0; }
+.sw__chip { height: 132px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 2px var(--color-line); display: flex; align-items: flex-end; padding: 14px 16px; font-size: 18px; font-weight: 650; line-height: 1.2; }
+.sw-row--map .sw__chip { height: 84px; }
+.sw__chip--scrim { background: linear-gradient(var(--color-scrim), var(--color-scrim)), repeating-linear-gradient(45deg, var(--color-ink) 0 16px, var(--color-highlight) 16px 32px); color: var(--color-ink); }
+.sw__name { margin-top: 12px; font-size: 22px; font-weight: 700; }
+.sw__hex { font-size: 19px; font-weight: 500; color: var(--color-accent-ink); font-variant-numeric: tabular-nums; }
+.sw__role { font-size: 18px; color: var(--color-ink-muted); line-height: 1.25; }
+
+.ct { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 20px; }
+.ct th { text-align: left; font-size: 18px; letter-spacing: .09em; text-transform: uppercase; color: var(--color-accent-ink); padding: 12px 16px; border-bottom: 3px solid var(--color-line-strong); }
+.ct td { padding: 10px 16px; border-bottom: 2px solid var(--color-line); font-variant-numeric: tabular-nums; }
+.ct td em { font-style: normal; color: var(--color-ink-muted); font-size: 18px; margin-left: 8px; }
+.ct td.bad { color: var(--color-highlight); font-weight: 800; }
+.cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: start; }
+
+.hc { margin-top: 76px; padding: 36px 40px; border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-3); }
+.hc__row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.hc .panel { padding: 20px 24px; background: var(--color-surface-raised); box-shadow: inset 0 0 0 2px var(--color-line); }
+.hc .stat { padding: 18px 24px; }
+
+.prop { margin-top: 64px; }
+.prop__bar { display: flex; height: 190px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-3); }
+.prop__bar i { display: block; }
+.prop__key { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin-top: 26px; font-size: 20px; }
+.prop__key li { display: flex; align-items: center; gap: 12px; }
+.prop__key b { width: 26px; height: 26px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px var(--color-line-strong); }
+.type { background: var(--color-surface-sunk); }
+.spec { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 48px; }
+.spec__face { padding: 40px 44px; border-radius: var(--radius-lg); background: var(--color-surface-raised); box-shadow: inset 0 0 0 2px var(--color-line); }
+.spec__big { font: 400 150px/1 var(--font-display); color: var(--color-accent-strong); }
+.spec__big--body { font: 700 150px/1 var(--font-body); color: var(--color-highlight); }
+.spec__glyphs { margin-top: 18px; font-size: 40px; line-height: 1.25; }
+.spec__dia { margin-top: 14px; font-size: 30px; color: var(--color-accent-ink); }
+.spec__meta { margin-top: 18px; color: var(--color-ink-muted); }
+.scale { margin-top: 56px; display: grid; row-gap: 22px; }
+.scale__row { display: grid; grid-template-columns: 230px 1fr; column-gap: 32px; align-items: baseline; padding-top: 22px; border-top: 2px solid var(--color-line); }
+.scale__row > p:first-child { font-size: 19px; font-weight: 650; color: var(--color-accent-ink); }
+.scale__row > p:first-child small { display: block; font-size: 18px; font-weight: 500; color: var(--color-ink-muted); }
+.mantra { margin-top: 64px; padding: 48px; border-radius: var(--radius-lg); background: var(--color-accent-strong); color: var(--color-on-accent); display: grid; grid-template-columns: auto 1fr; column-gap: 56px; align-items: center; }
+.mantra__lines { font: 400 46px/1.24 var(--font-accent); letter-spacing: .04em; }
+.mantra__note { font-size: 22px; font-weight: 600; max-width: 560px; justify-self: end; }
+
+.motifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+.motif { border-radius: var(--radius-lg); background: var(--color-surface-raised); box-shadow: inset 0 0 0 2px var(--color-line); overflow: hidden; display: grid; grid-template-rows: 340px auto; }
+.motif__stage { position: relative; display: grid; place-items: center; overflow: hidden; }
+.motif__cap { padding: 22px 28px 26px; background: var(--color-surface-sunk); }
+.motif__cap p:last-child { margin-top: 6px; color: var(--color-ink-muted); font-size: 20px; line-height: 1.35; }
+.frame { position: relative; width: 420px; height: 250px; background: var(--color-accent-strong); border-radius: var(--radius-md); overflow: hidden; }
+.frame > svg { position: absolute; }
+.frame__band { position: absolute; left: 0; bottom: 0; }
+
+.comp { background: var(--color-surface-sunk); }
+.comp__grid { display: grid; grid-template-columns: 440px 1fr; gap: 56px 64px; margin-top: 48px; align-items: start; }
+.comp__label { font-size: 19px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--color-ink-muted); margin-bottom: 18px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 24px 22px; align-items: center; }
+.btn-note { margin-top: 18px; color: var(--color-ink-muted); font-size: 20px; }
+.chead { position: relative; padding: 44px 48px 40px; border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; box-shadow: inset 0 0 0 2px var(--color-line); }
+.chead__fan { position: absolute; right: 28px; bottom: -6px; }
+.chead__num { font: 400 150px/0.8 var(--font-display); color: var(--color-accent-strong); float: left; margin-right: 28px; }
+.chead h3 { margin-top: 10px; }
+.chead .body-lg { margin-top: 12px; max-width: 520px; color: var(--color-ink-muted); clear: both; padding-top: 18px; }
+.detail { padding: 30px 34px 30px; }
+.detail__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 8px; }
+.detail h4 { font: 400 28px/1.1 var(--font-display); margin: 0 0 18px; }
+.detail .strands { margin-top: 30px; }
+.detail .day { --day-label: 150px; }
+.pair { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: stretch; }
+.pair .stat { padding: 26px 28px; }
+.pair .stat__day { font-size: 30px; font-weight: 800; margin-top: 10px; }
+.tl { padding: 30px 36px 32px; }
+
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+.shots img { display: block; width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-3); }
+.shots p { margin-top: 16px; color: var(--color-ink-muted); }
+.close { background: var(--color-accent-strong); color: var(--color-on-accent); }
+.close h2 { max-width: 1300px; }
+.close__cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 56px; margin-top: 44px; font-size: 23px; font-weight: 600; line-height: 1.4; }
+.close__cols h3 { font: 400 30px/1.2 var(--font-display); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true"><defs>
+<g id="eye">
+  <path d="M0,-66C36,-66 50,-34 45,-4C41,24 17,48 0,68C-17,48 -41,24 -45,-4C-50,-34 -36,-66 0,-66Z" fill="var(--color-nature)"/>
+  <path d="M0,-53C27,-53 37,-28 33,-6C30,14 12,30 0,43C-12,30 -30,14 -33,-6C-37,-28 -27,-53 0,-53Z" fill="var(--color-ornament)"/>
+  <ellipse cx="0" cy="-16" rx="24" ry="26" fill="var(--color-ink-faint)"/>
+  <path d="M0,-35C15,-35 20,-22 18,-11C16,1 6,5 0,-2C-6,5 -16,1 -18,-11C-20,-22 -15,-35 0,-35Z" fill="var(--color-on-accent)"/>
+</g>
+<g id="lotus">
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(-82) scale(.84)" fill="var(--mix-highlight-deep)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(82) scale(.84)" fill="var(--mix-highlight-deep)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(-58) scale(.94)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(58) scale(.94)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(-36)" fill="var(--color-highlight)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(36)" fill="var(--color-highlight)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(-17) scale(1.04)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(17) scale(1.04)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="scale(1.02 1.1)" fill="var(--color-highlight)"/>
+  <path d="M-34,0C-20,10 20,10 34,0C20,-8 -20,-8 -34,0Z" fill="var(--color-nature)"/>
+</g>
+<g id="rosette">
+  <path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(0)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(45)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(90)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(135)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(180)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(225)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(270)" fill="var(--color-highlight)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(315)" fill="var(--color-highlight)"/>
+  <path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(22.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(67.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(112.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(157.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(202.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(247.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(292.5) scale(.7)" fill="var(--mix-highlight-pale)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(337.5) scale(.7)" fill="var(--mix-highlight-pale)"/>
+  <circle r="10" fill="var(--color-accent-strong)"/>
+</g>
+<g id="rosette-line" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+  <path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(0)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(45)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(90)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(135)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(180)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(225)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(270)"/><path d="M0,0C-13,-16 -12,-36 0,-50C12,-36 13,-16 0,0Z" transform="rotate(315)"/>
+  <circle r="9" fill="currentColor" stroke="none"/>
+</g>
+<g id="marigold">
+  <circle cx="12.00" cy="0.00" r="5.6" fill="var(--color-accent)"/><circle cx="9.71" cy="7.05" r="5.6" fill="var(--color-accent)"/><circle cx="3.71" cy="11.41" r="5.6" fill="var(--color-accent)"/><circle cx="-3.71" cy="11.41" r="5.6" fill="var(--color-accent)"/><circle cx="-9.71" cy="7.05" r="5.6" fill="var(--color-accent)"/><circle cx="-12.00" cy="0.00" r="5.6" fill="var(--color-accent)"/><circle cx="-9.71" cy="-7.05" r="5.6" fill="var(--color-accent)"/><circle cx="-3.71" cy="-11.41" r="5.6" fill="var(--color-accent)"/><circle cx="3.71" cy="-11.41" r="5.6" fill="var(--color-accent)"/><circle cx="9.71" cy="-7.05" r="5.6" fill="var(--color-accent)"/>
+  <circle r="12" fill="var(--color-accent)"/>
+  <circle r="7.5" fill="var(--color-accent-strong)"/>
+</g>
+<g id="bud">
+  <circle r="9" fill="var(--color-highlight)"/>
+  <circle r="4" fill="var(--mix-highlight-pale)"/>
+</g>
+<g id="leaf">
+  <path d="M0,0C8,-8 22,-8 30,0C22,8 8,8 0,0Z" fill="var(--color-nature)"/>
+</g>
+<g id="corner">
+  <path d="M0,0H128A128,128 0 0 1 0,128Z" fill="var(--corner-field, var(--color-on-accent))"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(99) scale(1.08)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(171) scale(1.08)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(117) scale(1.14)" fill="var(--color-highlight)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(153) scale(1.14)" fill="var(--color-highlight)"/>
+  <path d="M0,0C-24,-30 -22,-70 0,-96C22,-70 24,-30 0,0Z" transform="rotate(135) scale(1.2)" fill="var(--mix-highlight-pale)"/>
+  <path d="M0,0H30A30,30 0 0 1 0,30Z" fill="var(--color-accent-strong)"/>
+</g>
+<pattern id="silk" width="32" height="32" patternUnits="userSpaceOnUse">
+  <rect width="32" height="32" fill="var(--color-highlight)"/>
+  <path d="M0,27L16,7L32,27Z" fill="var(--color-accent-strong)"/>
+  <path d="M8,27L16,17L24,27Z" fill="var(--mix-highlight-deep)"/>
+  <rect y="0" width="32" height="4" fill="var(--color-ornament)"/>
+  <rect y="27" width="32" height="5" fill="var(--color-ornament)"/>
+</pattern>
+<g id="i-next" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+<g id="i-back" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+<g id="i-home" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8"/></g>
+<g id="i-pin" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.8-6.4-6.8-11.6a6.8 6.8 0 0 1 13.6 0C18.800 15.100 12 21.500 12 21.500Z"/><circle cx="12" cy="9.800" r="2.300" fill="currentColor" stroke="none"/></g>
+<g id="i-contrast"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17Z" fill="currentColor"/></g>
+<g id="i-expand" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 10V4.500H10M19.500 14v5.500H14M5 5l5.500 5.500M19 19l-5.500-5.500"/></g>
+<g id="i-close" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g>
+<g id="i-clock" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.200V12l3.200 2"/></g>
+<g id="i-plus" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g>
+<g id="i-minus" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M5 12h14"/></g>
+<g id="i-globe" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c3.400 3 3.400 14 0 17M12 3.500c-3.400 3-3.400 14 0 17"/></g>
+</defs></svg>
+
+<section class="mast tex">
+  <div class="mast__sun"></div>
+  <div class="mast__fan"><svg width="900" height="468.46153846153845" viewBox="-390 -390 780 406" aria-hidden="true">
+  <g transform="rotate(-82.0)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(-61.5)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(-41.0)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(-20.5)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(0.0)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(20.5)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(41.0)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(61.5)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(82.0)">
+    <path d="M0,-30C-45.08,-150 -56.839999999999996,-270 0,-382.32C56.839999999999996,-270 45.08,-150 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-300" stroke="var(--color-ornament)" stroke-width="5.9" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-300) scale(0.98)"/>
+  </g><g transform="rotate(-71.8)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(-51.3)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(-30.8)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(-10.3)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(10.3)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(30.8)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(51.3)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g><g transform="rotate(71.8)">
+    <path d="M0,-30C-29.7528,-90 -37.5144,-162 0,-234.3312C37.5144,-162 29.7528,-90 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-180" stroke="var(--color-ornament)" stroke-width="4.234" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-180) scale(0.6468)"/>
+  </g>
+  <use href="#lotus" transform="translate(0,6) scale(1.6)"/>
+</svg></div>
+  <div class="mast__text">
+    <p class="label"><svg width="28.571428571428573" height="40" viewBox="-50 -70 100 140" aria-hidden="true"><use href="#eye"/></svg>Moodboard &middot; Direction C</p>
+    <h1>Peacock<br><span>and</span> Lotus</h1>
+    <p class="mast__idea">The joy of Krishna bhakti, in flat jewel colour: a deep peacock ground, turmeric and marigold light, lotus pink, and bold ornament cut from the peacock feather, the lotus, the festival garland and the silk border.</p>
+    <p class="body-lg mast__why">The surfaces are deep-toned, not light. Yellow, pink and marigold only look like festival colour against a saturated ground, and the book's own Namadwaar page (p. 75) already sets blue against yellow. Deep peacock keeps the photographs glowing and leaves every bright colour free to be a flat field with dark type on it.</p>
+  </div>
+  <div class="mast__silk"><svg width="1920" height="32" viewBox="0 0 1920 32" aria-hidden="true"><rect width="1920" height="32" fill="url(#silk)" transform="scale(1)"/></svg></div>
+</section>
+
+<section>
+  <p class="label"><svg width="36" height="36" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg>Palette</p>
+  <h2 class="display-lg">Six colours, each a flat field</h2>
+  <p class="body-lg lede">Peacock for every surface. Lotus white for words. Turmeric for what you touch, marigold and zari gold for ornament, lotus pink for what is selected, feather green for the nature and service chapters. Figures on the swatches are measured contrast ratios.</p>
+  
+<div class="sw-row">
+  <div class="sw"><div class="sw__chip" style="background:var(--color-surface);color:var(--color-ink)"><span>ink 10.95:1</span></div><p class="sw__name">surface</p><p class="sw__hex">#063d49</p><p class="sw__role">Page canvas</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-surface-raised);color:var(--color-ink)"><span>ink 9.23:1</span></div><p class="sw__name">surface-raised</p><p class="sw__hex">#094957</p><p class="sw__role">Cards, panels</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-surface-sunk);color:var(--color-ink)"><span>ink 13.19:1</span></div><p class="sw__name">surface-sunk</p><p class="sw__hex">#042f39</p><p class="sw__role">Rail, wells</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-surface-tint);color:var(--color-ink)"><span>ink 8.48:1</span></div><p class="sw__name">surface-tint</p><p class="sw__hex">#0b4f5c</p><p class="sw__role">Selected rows</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-line);color:var(--color-ink)"><span>decorative</span></div><p class="sw__name">line</p><p class="sw__hex">#1b6878</p><p class="sw__role">Hairlines</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-line-strong);color:var(--color-on-accent)"><span>3.24:1 on the lightest surface</span></div><p class="sw__name">line-strong</p><p class="sw__hex">#56a5b0</p><p class="sw__role">Card borders</p></div>
+</div>
+<div class="sw-row">
+  <div class="sw"><div class="sw__chip" style="background:var(--color-ink);color:var(--color-on-accent)"><span>8.48:1 on the lightest surface</span></div><p class="sw__name">ink</p><p class="sw__hex">#fff5e1</p><p class="sw__role">Body, headings</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-ink-muted);color:var(--color-on-accent)"><span>7.56:1 on the lightest surface</span></div><p class="sw__name">ink-muted</p><p class="sw__hex">#d3efe9</p><p class="sw__role">Secondary text</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-accent-ink);color:var(--color-on-accent)"><span>7.12:1 on the lightest surface</span></div><p class="sw__name">accent-ink</p><p class="sw__hex">#ffe08a</p><p class="sw__role">Accent text, icons</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-ink-faint);color:var(--color-on-accent)"><span>never prose</span></div><p class="sw__name">ink-faint</p><p class="sw__hex">#2fb3b1</p><p class="sw__role">Decoration only</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-ornament);color:var(--color-on-accent)"><span>never text</span></div><p class="sw__name">ornament</p><p class="sw__hex">#d9a63f</p><p class="sw__role">Motif work</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-nature);color:var(--color-on-accent)"><span>on-accent 7.16:1</span></div><p class="sw__name">nature</p><p class="sw__hex">#4cc38a</p><p class="sw__role">Nature, service chapters</p></div>
+</div>
+<div class="sw-row">
+  <div class="sw"><div class="sw__chip" style="background:var(--color-accent-strong);color:var(--color-on-accent)"><span>on-accent 9.97:1</span></div><p class="sw__name">accent-strong</p><p class="sw__hex">#ffc42e</p><p class="sw__role">Primary button fill</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-accent);color:var(--color-on-accent)"><span>never carries text</span></div><p class="sw__name">accent</p><p class="sw__hex">#f28c1b</p><p class="sw__role">Fills: progress, clusters</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-highlight);color:var(--color-on-accent)"><span>on-accent 5.90:1, large bold only</span></div><p class="sw__name">highlight</p><p class="sw__hex">#f472a6</p><p class="sw__role">Selection, active pin, badges</p></div>
+  <div class="sw"><div class="sw__chip" style="background:var(--color-on-accent);color:var(--color-ink)"><span>9.97:1</span></div><p class="sw__name">on-accent</p><p class="sw__hex">#05262e</p><p class="sw__role">Text on accent-strong</p></div>
+  <div class="sw"><div class="sw__chip sw__chip--scrim"><span>ink 11.26:1 over white</span></div><p class="sw__name">scrim</p><p class="sw__hex">rgb(3 30 37 / 0.88)</p><p class="sw__role">Behind text on photographs</p></div>
+</div>
+<h3 class="sub">Map</h3>
+<div class="sw-row sw-row--map">
+  <div class="sw"><div class="sw__chip" style="background:var(--map-space);color:var(--color-ink)"><span></span></div><p class="sw__name">map-space</p><p class="sw__hex">#03262e</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-ocean);color:var(--color-ink)"><span></span></div><p class="sw__name">map-ocean</p><p class="sw__hex">#063d49</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-land);color:var(--color-ink)"><span></span></div><p class="sw__name">map-land</p><p class="sw__hex">#0d5260</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-india);color:var(--color-ink)"><span></span></div><p class="sw__name">map-india</p><p class="sw__hex">#167a85</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-region);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-region</p><p class="sw__hex">#25a39e</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-border);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-border</p><p class="sw__hex">#56a5b0</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-border-minor);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-border-minor</p><p class="sw__hex">#6cc0c0</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-india-outline);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-india-outline</p><p class="sw__hex">#f2c14e</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-label);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-label</p><p class="sw__hex">#fff5e1</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-label-halo);color:var(--color-ink)"><span></span></div><p class="sw__name">map-label-halo</p><p class="sw__hex">#042f39</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-pin);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-pin</p><p class="sw__hex">#ffc42e</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-pin-active);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-pin-active</p><p class="sw__hex">#f472a6</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-arc);color:var(--color-on-accent)"><span></span></div><p class="sw__name">map-arc</p><p class="sw__hex">#ffe08a</p><p class="sw__role"></p></div><div class="sw"><div class="sw__chip" style="background:var(--map-graticule);color:var(--color-ink)"><span></span></div><p class="sw__name">map-graticule</p><p class="sw__hex">#0e4a57</p><p class="sw__role"></p></div>
+</div>
+  <div class="cols" style="margin-top:72px">
+    <div>
+      <h3 class="sub" style="margin-top:0">Measured contrast</h3>
+      <table class="ct">
+<thead><tr><th>Pair</th><th>Rule</th><th>Normal</th><th>High contrast</th></tr></thead>
+<tbody>
+<tr><td>ink on surface-tint (worst surface)</td><td>7:1</td><td class="">8.48:1</td><td class="">14.15:1</td></tr>
+<tr><td>ink-muted on surface-tint (worst surface)</td><td>7:1</td><td class="">7.56:1</td><td class="">13.59:1</td></tr>
+<tr><td>accent-ink on surface-tint (worst surface)</td><td>7:1</td><td class="">7.12:1</td><td class="">11.06:1</td></tr>
+<tr><td>on-accent on accent-strong</td><td>7:1</td><td class="">9.97:1</td><td class="">15.17:1</td></tr>
+<tr><td>on-accent on highlight (badges, stat blocks) <em>large or bold text only</em></td><td>4.5:1</td><td class="">5.90:1</td><td class="">10.80:1</td></tr>
+<tr><td>on-accent on accent (not used for text) <em>informative</em></td><td>none</td><td class="">6.46:1</td><td class="">11.86:1</td></tr>
+<tr><td>on-accent on nature (chips)</td><td>7:1</td><td class="">7.16:1</td><td class="">15.04:1</td></tr>
+<tr><td>ink on scrim over a white photograph</td><td>7:1</td><td class="">11.26:1</td><td class="">19.13:1</td></tr>
+<tr><td>accent fill on surface-tint (worst surface) <em>non-text</em></td><td>3:1</td><td class="">3.73:1</td><td class="">7.99:1</td></tr>
+<tr><td>accent-strong fill on surface-tint (worst surface) <em>non-text</em></td><td>3:1</td><td class="">5.77:1</td><td class="">10.23:1</td></tr>
+<tr><td>highlight fill on surface-tint (worst surface) <em>non-text</em></td><td>3:1</td><td class="">3.41:1</td><td class="">7.28:1</td></tr>
+<tr><td>nature fill on surface-tint (worst surface) <em>non-text</em></td><td>3:1</td><td class="">4.15:1</td><td class="">10.14:1</td></tr>
+<tr><td>ornament fill on surface-tint (worst surface) <em>non-text</em></td><td>3:1</td><td class="">4.14:1</td><td class="">10.48:1</td></tr>
+<tr><td>ink-faint fill on surface-tint (worst surface) <em>decoration</em></td><td>3:1</td><td class="">3.59:1</td><td class="">9.40:1</td></tr>
+<tr><td>line-strong fill on surface-tint (worst surface) <em>borders</em></td><td>3:1</td><td class="">3.24:1</td><td class="">14.15:1</td></tr>
+<tr><td>highlight against accent-strong (hue and lightness apart) <em>informative</em></td><td>none</td><td class="">1.69:1</td><td class="">1.40:1</td></tr>
+<tr><td>map-label on map-india <em>labels are 20 px bold with a halo</em></td><td>4.5:1</td><td class="">4.67:1</td><td class="">7.36:1</td></tr>
+<tr><td>map-label on map-region <em>always drawn with the halo; see next row</em></td><td>none</td><td class="">2.85:1</td><td class="">4.04:1</td></tr>
+<tr><td>map-label on map-label-halo</td><td>7:1</td><td class="">13.19:1</td><td class="">21.00:1</td></tr>
+<tr><td>map-label on map-ocean</td><td>7:1</td><td class="">10.95:1</td><td class="">18.57:1</td></tr>
+<tr><td>map-label on map-land</td><td>7:1</td><td class="">8.11:1</td><td class="">14.15:1</td></tr>
+<tr><td>map-pin on map-india <em>non-text; pins also carry a dark ring</em></td><td>3:1</td><td class="">3.17:1</td><td class="">5.31:1</td></tr>
+<tr><td>map-pin on map-region <em>informative; the dark ring carries the edge</em></td><td>none</td><td class="">1.94:1</td><td class="">2.92:1</td></tr>
+<tr><td>map-pin-active on map-india <em>informative; drawn with a lotus-white ring</em></td><td>none</td><td class="">1.88:1</td><td class="">3.78:1</td></tr>
+<tr><td>map-india-outline on map-ocean <em>non-text</em></td><td>3:1</td><td class="">7.06:1</td><td class="">14.52:1</td></tr>
+<tr><td>map-india on map-ocean <em>informative</em></td><td>none</td><td class="">2.35:1</td><td class="">2.53:1</td></tr>
+<tr><td>map-india on map-land <em>informative; the outline separates them</em></td><td>none</td><td class="">1.74:1</td><td class="">1.92:1</td></tr>
+</tbody></table>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">High-contrast set</h3>
+      <p class="body muted">The same tokens, overridden in place. Surfaces fall to near-black peacock, text goes to pure white, flat shadows become white outlines and the feather-scale texture switches off.</p>
+      <div class="hc scope" style="--color-surface:#00161b;--color-surface-raised:#001f26;--color-surface-sunk:#000d10;--color-surface-tint:#00303a;--color-line:#9fd8d6;--color-line-strong:#ffffff;--color-ink:#ffffff;--color-ink-muted:#e9fffb;--color-ink-faint:#7fe3df;--color-accent:#ffb443;--color-accent-strong:#ffd84a;--color-accent-ink:#ffe27a;--color-on-accent:#000000;--color-highlight:#ff9cc4;--color-ornament:#ffd98a;--color-nature:#7ff0b6;--color-scrim:rgb(0 0 0 / 0.94);--shadow-1:0 0 0 2px #ffffff;--shadow-2:0 0 0 3px #ffffff;--shadow-3:0 0 0 4px #ffffff;--texture-opacity:0">
+        <p class="label" style="color:var(--color-accent-ink)">Chapter 2 &middot; Madhurapuri Ashram</p>
+        <p class="headline" style="margin-top:8px">Bhagavata Bhavanam</p>
+        <p class="body" style="margin-top:10px;color:var(--color-ink-muted)">A hall of incessant Mahamantra kirtan, where devotees have chanted from 6 am to 6 pm every day since 8 November 2006.</p>
+        <div class="hc__row">
+          <div class="btn btn--primary">Next<span class="btn__go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div>
+          <div class="btn btn--secondary"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Back</div>
+          <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Maharanyam</span>
+        </div>
+        <div class="hc__row">
+          <div class="stat"><p class="stat__lead">Every day since</p><p class="stat__num" style="font-size:60px;margin-top:6px">2006</p></div>
+          <div class="panel" style="flex:1"><p class="label" style="color:var(--color-accent-ink)">Darshan on Ekadasi</p><p class="title" style="margin-top:6px">8 am to 10 am</p></div>
+        </div>
+      </div>
+      <div class="prop">
+        <h3 class="sub" style="margin-top:0">Colour in proportion</h3>
+        <p class="body muted" style="margin-bottom:26px">A guide for any screen: peacock holds the room; one turmeric field, one touch of pink; everything else is seasoning.</p>
+        <div class="prop__bar"><i style="flex:62;background:var(--color-surface)"></i><i style="flex:14;background:var(--color-accent-strong)"></i><i style="flex:9;background:var(--color-ink)"></i><i style="flex:8;background:var(--color-highlight)"></i><i style="flex:4;background:var(--color-accent)"></i><i style="flex:3;background:var(--color-nature)"></i></div>
+        <ul class="prop__key"><li><b style="background:var(--color-surface)"></b>Peacock ground, about 62%</li><li><b style="background:var(--color-accent-strong)"></b>Turmeric, about 14%</li><li><b style="background:var(--color-ink)"></b>Lotus white, about 9%</li><li><b style="background:var(--color-highlight)"></b>Lotus pink, about 8%</li><li><b style="background:var(--color-accent)"></b>Marigold and zari, about 4%</li><li><b style="background:var(--color-nature)"></b>Feather green, about 3%</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg width="1920" height="32" viewBox="0 0 1920 32" aria-hidden="true"><rect width="1920" height="32" fill="url(#silk)" transform="scale(1)"/></svg>
+
+<section class="type tex">
+  <p class="label"><svg width="36" height="36" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg>Type</p>
+  <h2 class="display-lg">A warm, heavy serif and an Indian sans</h2>
+  <p class="body-lg lede">Young Serif gives headings the weight of a festival poster without shouting. Anek Latin, drawn by Ek Type in India as part of a family that spans ten Indian scripts, carries everything else. Both are open-licensed, self-hosted, and cover the diacritics of transliterated Sanskrit and Tamil.</p>
+  <div class="spec">
+    <div class="spec__face">
+      <p class="spec__big">Aa</p>
+      <p class="spec__glyphs" style="font-family:var(--font-display)">Madhuri Sakhi sametha Sri Premika Varadan</p>
+      <p class="spec__dia" style="font-family:var(--font-display)">ā ī ū ṛ ṇ ś ṣ ṭ ḍ ṃ ḥ ñ ṅ &nbsp; Ā Ī Ū Ś Ṣ</p>
+      <p class="spec__meta">Young Serif Regular &middot; display, headings, the Mahamantra &middot; SIL OFL 1.1</p>
+    </div>
+    <div class="spec__face">
+      <p class="spec__big spec__big--body">Aa</p>
+      <p class="spec__glyphs" style="font-weight:650">Mahamantra kirtan, 6 am to 6 pm, every day</p>
+      <p class="spec__dia">ā ī ū ṛ ṇ ś ṣ ṭ ḍ ṃ ḥ ñ ṅ &nbsp; Ā Ī Ū Ś Ṣ &nbsp; 0123456789</p>
+      <p class="spec__meta">Anek Latin Variable, 450 to 800 &middot; body, labels, interface &middot; SIL OFL 1.1</p>
+    </div>
+  </div>
+  <div class="scale">
+    <div class="scale__row"><p>display-xl<small>92px</small></p><p class="display-xl">Bhagavata Bhavanam</p></div>
+    <div class="scale__row"><p>display-lg<small>60px</small></p><p class="display-lg">Madhurapuri Ashram</p></div>
+    <div class="scale__row"><p>headline<small>42px</small></p><p class="headline">Doorways to the Divine Name, in India and around the globe.</p></div>
+    <div class="scale__row"><p>title<small>30px</small></p><p class="title">The ashram satsang hall</p></div>
+    <div class="scale__row"><p>body-lg<small>25px</small></p><p class="body-lg">A hall of incessant Mahamantra kirtan, where devotees have chanted from 6 am to 6 pm every day since 8 November 2006.</p></div>
+    <div class="scale__row"><p>body<small>22px</small></p><p class="body">The Durbar of Sri Swamiji's pooja moorthi, Madhuri Sakhi sametha Sri Premika Varadan (Sri Krishna-Sri Radha Rani), seated in their jhoola in an ornately crafted wooden mantap, sanctifies the hall.</p></div>
+    <div class="scale__row"><p>label<small>19px</small></p><p class="label">Chapter 2 · Madhurapuri Ashram</p></div>
+  </div>
+  <div class="mantra">
+    <p class="mantra__lines">HARE RAMA HARE RAMA<br>RAMA RAMA HARE HARE<br>HARE KRISHNA HARE KRISHNA<br>KRISHNA KRISHNA HARE HARE</p>
+    <p class="mantra__note">The Mahamantra, set in the accent face on a turmeric field, exactly as the book's pattern pages print it (p. 74).</p>
+  </div>
+</section>
+
+<svg width="1920" height="32" viewBox="0 0 1920 32" aria-hidden="true"><rect width="1920" height="32" fill="url(#silk)" transform="scale(1)"/></svg>
+
+<section>
+  <p class="label"><svg width="36" height="36" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg>Motifs</p>
+  <h2 class="display-lg">Cut shapes, not fine lines</h2>
+  <p class="body-lg lede">Every motif is a flat SVG shape filled from the tokens, so it recolours with the theme and survives a daylit hall from two metres. None is ever placed over a face or a deity.</p>
+  <div class="motifs">
+    <div class="motif"><div class="motif__stage tex"><svg width="480" height="44" viewBox="0 0 480 44" aria-hidden="true">
+  <path d="M26,22H454" stroke="var(--color-ornament)" stroke-width="4" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(480,22) rotate(180) scale(.9)"/>
+  <use href="#leaf" transform="translate(0,22) scale(.9)"/>
+  <use href="#marigold" transform="translate(194.0,22) scale(0.82)"/><use href="#marigold" transform="translate(286.0,22) scale(0.82)"/><use href="#bud" transform="translate(160.0,22) scale(0.82)"/><use href="#bud" transform="translate(320.0,22) scale(0.82)"/><use href="#marigold" transform="translate(132.3,22) scale(0.69)"/><use href="#marigold" transform="translate(347.7,22) scale(0.69)"/><use href="#bud" transform="translate(103.2,22) scale(0.69)"/><use href="#bud" transform="translate(376.8,22) scale(0.69)"/><use href="#marigold" transform="translate(79.4,22) scale(0.57)"/><use href="#marigold" transform="translate(400.6,22) scale(0.57)"/><use href="#bud" transform="translate(54.4,22) scale(0.57)"/><use href="#bud" transform="translate(425.6,22) scale(0.57)"/>
+  <use href="#rosette" transform="translate(240,22) scale(.42)"/>
+</svg></div><div class="motif__cap"><p class="title">Divider: the garland</p><p>Marigolds and lotus buds on a zari string, a lotus at the centre. Sits under titles and between sections.</p></div></div>
+    <div class="motif"><div class="motif__stage tex"><div class="frame"><div style="position:absolute;left:0;top:0"><svg width="120" height="120" viewBox="0 0 128 128" aria-hidden="true" style=""><use href="#corner" transform="rotate(0 64 64)"/></svg></div><div style="position:absolute;right:0;top:0"><svg width="120" height="120" viewBox="0 0 128 128" aria-hidden="true" style=""><use href="#corner" transform="rotate(90 64 64)"/></svg></div><div class="frame__band"><svg width="420" height="30" viewBox="0 0 420 30" aria-hidden="true"><rect width="448" height="32" fill="url(#silk)" transform="scale(0.9375)"/></svg></div></div></div><div class="motif__cap"><p class="title">Frame: silk border and quarter lotus</p><p>A temple-point silk band edges rails, sheets and photographs. Quarter lotuses fill the corners of a doorway frame.</p></div></div>
+    <div class="motif"><div class="motif__stage tex"><p class="crumb label" style="font-size:24px"><svg width="45.714285714285715" height="64" viewBox="-50 -70 100 140" aria-hidden="true"><use href="#eye"/></svg>Chapter 2 &middot; Madhurapuri Ashram</p></div><div class="motif__cap"><p class="title">Heading mark: the feather eye</p><p>One eye of the peacock feather leads every overline and marks where you are.</p></div></div>
+    <div class="motif"><div class="motif__stage tex" style="background:var(--color-surface)"></div><div class="motif__cap"><p class="title">Texture: feather scale</p><p>Overlapping scallops in CSS, barely lighter than the ground. Off in high contrast.</p></div></div>
+    <div class="motif"><div class="motif__stage tex" style="place-items:end center"><svg width="470" height="246.75" viewBox="-320 -320 640 336" aria-hidden="true">
+  <g transform="rotate(-75.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-50.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-25.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(0.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(25.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(50.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(75.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-62.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(-37.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(-12.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(12.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(37.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(62.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g>
+  <use href="#lotus" transform="translate(0,6) scale(1.05)"/>
+</svg></div><div class="motif__cap"><p class="title">Chapter opening: the fan</p><p>Feathers fanned behind an opening lotus. It unfolds once, feather by feather, when a chapter begins.</p></div></div>
+    <div class="motif"><div class="motif__stage" style="padding:28px"><div class="placeholder tex" style="width:100%;height:100%"><span style="color:var(--color-line-strong)"><svg width="96" height="96" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette-line"/></svg></span><p class="label">Photograph to come</p><p style="font-size:19px">bhagavata-bhavanam-hall</p></div></div><div class="motif__cap"><p class="title">Empty media slot</p><p>A tinted field, a lotus in outline and the slot's id, so a missing photograph looks intended.</p></div></div>
+  </div>
+</section>
+
+<svg width="1920" height="32" viewBox="0 0 1920 32" aria-hidden="true"><rect width="1920" height="32" fill="url(#silk)" transform="scale(1)"/></svg>
+
+<section class="comp tex">
+  <p class="label"><svg width="36" height="36" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg>Components</p>
+  <h2 class="display-lg">Built for a hand, at arm's length</h2>
+  <p class="body-lg lede">Touch targets are 72 px tall or more. A flat drop under each button says "press me" without gloss; pressed, the button sinks onto its shadow.</p>
+  <div class="comp__grid">
+    <div>
+      <p class="comp__label">Card</p>
+      <div class="card">
+        <img class="card__photo" src="samples/p013-x149.jpg" alt="Sri Kalyanasrinivasa Perumal Temple">
+        <svg width="440" height="20" viewBox="0 0 440 20" aria-hidden="true"><rect width="704" height="32" fill="url(#silk)" transform="scale(0.625)"/></svg>
+        <div class="card__body">
+          <p class="label">Maharanyam, Tamil Nadu</p>
+          <p class="title card__title">Sri Kalyanasrinivasa Perumal Temple</p>
+          <p class="body card__text">Situated adjacent to Madhurapuri Ashram, this temple was consecrated on 17th February 2002 by Sri Swamiji.</p>
+          <div class="card__foot"><span>Open</span><span class="card__go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:52px">
+      <div>
+        <p class="comp__label">Touch buttons</p>
+        <div class="btn-row">
+          <div class="btn btn--primary">Next: Madhuvanam<span class="btn__go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div>
+          <div class="btn btn--secondary"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Madhurapuri Ashram</div>
+          <div class="btn btn--quiet"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>See it on the map</div>
+          <div class="btn btn--secondary btn--icon"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></div>
+        </div>
+        <div class="btn-row" style="margin-top:26px">
+          <div class="btn btn--primary is-pressed">Pressed<span class="btn__go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div>
+          <div class="btn btn--secondary is-pressed"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg>Pressed</div>
+          <span class="chip"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Maharanyam, Tamil Nadu</span>
+        </div>
+        <p class="btn-note">Primary 72 px, secondary 72 px, icon 72 by 72 px. Minimum anywhere: 64 px.</p>
+      </div>
+      <div>
+        <p class="comp__label">Chapter header</p>
+        <div class="chead tex">
+          <div class="chead__fan"><svg width="400" height="210" viewBox="-320 -320 640 336" aria-hidden="true">
+  <g transform="rotate(-75.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-50.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-25.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(0.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(25.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(50.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(75.0)">
+    <path d="M0,-30C-38.64,-115 -48.72,-207 0,-300.56C48.72,-207 38.64,-115 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-230" stroke="var(--color-ornament)" stroke-width="5.2" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-230) scale(0.84)"/>
+  </g><g transform="rotate(-62.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(-37.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(-12.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(12.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(37.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g><g transform="rotate(62.5)">
+    <path d="M0,-30C-25.5024,-69 -32.1552,-124.2 0,-184.5696C32.1552,-124.2 25.5024,-69 0,-30Z" fill="var(--mix-plume)"/>
+    <path d="M0,0V-138" stroke="var(--color-ornament)" stroke-width="3.7720000000000002" stroke-linecap="round"/>
+    <use href="#eye" transform="translate(0,-138) scale(0.5544)"/>
+  </g>
+  <use href="#lotus" transform="translate(0,6) scale(1.05)"/>
+</svg></div>
+          <p class="chead__num">2</p>
+          <p class="crumb label" style="padding-top:8px"><svg width="24.285714285714285" height="34" viewBox="-50 -70 100 140" aria-hidden="true"><use href="#eye"/></svg>Chapter 2 of 7</p>
+          <h3 class="display-lg">Madhurapuri Ashram</h3>
+          <p class="body-lg">An abode of bliss at Maharanyam, on the outskirts of Chennai.</p>
+          <div style="margin-top:22px"><svg width="440" height="40" viewBox="0 0 440 40" aria-hidden="true">
+  <path d="M26,20H414" stroke="var(--color-ornament)" stroke-width="4" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(440,20) rotate(180) scale(.9)"/>
+  <use href="#leaf" transform="translate(0,20) scale(.9)"/>
+  <use href="#marigold" transform="translate(174.0,20) scale(0.82)"/><use href="#marigold" transform="translate(266.0,20) scale(0.82)"/><use href="#bud" transform="translate(140.0,20) scale(0.81)"/><use href="#bud" transform="translate(300.0,20) scale(0.81)"/><use href="#marigold" transform="translate(112.7,20) scale(0.67)"/><use href="#marigold" transform="translate(327.3,20) scale(0.67)"/><use href="#bud" transform="translate(84.2,20) scale(0.66)"/><use href="#bud" transform="translate(355.8,20) scale(0.66)"/><use href="#marigold" transform="translate(61.2,20) scale(0.54)"/><use href="#marigold" transform="translate(378.8,20) scale(0.54)"/><use href="#bud" transform="translate(37.3,20) scale(0.53)"/><use href="#bud" transform="translate(402.7,20) scale(0.53)"/>
+  <use href="#rosette" transform="translate(220,20) scale(.42)"/>
+</svg></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="comp__label">Stat counter</p>
+      <div class="stat" style="padding:28px 30px 30px">
+        <p class="stat__lead">Every day since</p>
+        <p class="stat__lead" style="font-size:30px;font-weight:800;margin-top:10px">8 November</p>
+        <p class="stat__num" style="font-size:132px;margin-top:6px">2006</p>
+        <p class="stat__tail" style="margin-top:14px">Daily Mahamantra chanting commenced</p>
+      </div>
+    </div>
+    <div>
+      <p class="comp__label">Detail panel: timings and festivals</p>
+      <div class="panel detail">
+        <div class="detail__grid">
+          <div><h4>Daily routine</h4><div class="day">
+  <div class="day__axis"><span style="left:0">6 am</span><span style="left:25%">9 am</span><span style="left:50%">12 noon</span><span style="left:75%">3 pm</span><span style="left:100%">6 pm</span></div>
+  <div class="day__name">Mahamantra kirtan</div>
+  <div class="day__track"><div class="day__bar day__bar--a" style="left:0;right:0">6 am to 6 pm, every day</div></div>
+  <div class="day__name">Darshan on Ekadasi</div>
+  <div class="day__track"><div class="day__bar day__bar--b" style="left:16.667%;width:16.667%"></div><div class="day__after" style="left:calc(33.333% + 12px)">8 am to 10 am</div></div>
+  <div class="day__name">Darshan on festival days</div>
+  <div class="day__track"><div class="day__open">As per schedule</div></div>
+</div></div>
+          <div><h4>Ashram festivals</h4><div class="strands"><ul class="strand"><li><svg width="40" height="40" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><span>All Vaishnava Ekadasis</span></li><li><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bud" transform="scale(1.5)"/></svg><span>Vasantotsavam</span></li><li><svg width="40" height="40" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><span>Ram Navami</span></li></ul><ul class="strand"><li><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bud" transform="scale(1.5)"/></svg><span>Guru Poornima</span></li><li><svg width="40" height="40" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><span>Brahmotsavam<small>Janmashtami</small></span></li><li><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bud" transform="scale(1.5)"/></svg><span>Radhashtami</span></li></ul><ul class="strand"><li><svg width="40" height="40" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><span>Navaratri</span></li><li><svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#bud" transform="scale(1.5)"/></svg><span>Sri Swamiji's Thirunakshatram</span></li><li><svg width="40" height="40" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><span>Adhyayana Utsavam</span></li></ul></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column:1 / -1">
+      <p class="comp__label">Timeline fragment</p>
+      <div class="panel tl">
+        <ol class="timeline">
+          <li><svg width="52" height="52" viewBox="-19 -19 38 38" aria-hidden="true"><use href="#marigold"/></svg><time>17 February 2002</time><p>Sri Kalyanasrinivasa Perumal Temple consecrated by Sri Swamiji</p><small>Book, page 13</small></li>
+          <li><svg width="60" height="60" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg><time>8 November 2006</time><p>Daily Mahamantra chanting commenced at Bhagavata Bhavanam</p><small>Book, page 12</small></li>
+          <li style="opacity:.0"></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg width="1920" height="32" viewBox="0 0 1920 32" aria-hidden="true"><rect width="1920" height="32" fill="url(#silk)" transform="scale(1)"/></svg>
+
+<section>
+  <p class="label"><svg width="36" height="36" viewBox="-54 -54 108 108" aria-hidden="true"><use href="#rosette"/></svg>Sample screens</p>
+  <h2 class="display-lg">The chapter opening and the map</h2>
+  <div class="shots">
+    <div><img src="screen.png" alt="Sample screen: Bhagavata Bhavanam"><p>screen.html, 1920 by 1080: Bhagavata Bhavanam, with the real copy from the content files.</p></div>
+    <div><img src="map.png" alt="Sample map"><p>map.html, 1920 by 1080: drawn from the bundled Survey of India based geodata with the theme's map tokens.</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <p class="label" style="color:var(--color-on-accent)">In one sentence</p>
+  <h2 class="display-lg">The joy of Krishna bhakti, in flat jewel colour: a deep peacock ground, turmeric and marigold light, lotus pink, and bold ornament cut from the peacock feather, the lotus, the festival garland and the silk border.</h2>
+  <div class="close__cols">
+    <div><h3>What sets it apart</h3><p>Colour does the work that gold leaf and paper grain do elsewhere. It is the only direction a child will cross the hall for, and the only one that takes its cue from Sri Krishna rather than from the printed page or the lamp.</p></div>
+    <div><h3>The main risk</h3><p>Saturated colour beside photographs. The temple and deity photographs are already vivid; pink and turmeric must stay off them and keep to the frame, or the screen turns loud. The book's earthy pages will also sit less naturally here.</p></div>
+    <div><h3>Fonts and licences</h3><p>Young Serif (SIL OFL 1.1) and Anek Latin Variable (SIL OFL 1.1), about 125 KB together as WOFF2, both in this folder's fonts directory with their licence texts.</p></div>
+  </div>
+</section>
+</body>
+</html>

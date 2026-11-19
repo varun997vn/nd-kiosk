@@ -1,0 +1,166 @@
+/*
+ * Peacock and Lotus: theme tokens (moodboard direction C).
+ * Names and roles follow docs/tokens.md. Values only.
+ * A deep-toned theme: every surface is a peacock blue-green, text is lotus white.
+ * Contrast is measured against all four surfaces; the worst case is surface-tint
+ * (the lightest). Figures are in README.md and are recomputed by build.mjs.
+ */
+
+@font-face {
+  font-family: 'Young Serif';
+  src: url('fonts/young-serif-latin-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Young Serif';
+  src: url('fonts/young-serif-latin-ext-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('fonts/anek-latin-latin-wght.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('fonts/anek-latin-latin-ext-wght.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Colour: surfaces (all peacock; sunk is the deepest, tint the lightest) */
+  --color-surface: #063d49;
+  --color-surface-raised: #094957;
+  --color-surface-sunk: #042f39;
+  --color-surface-tint: #0b4f5c;
+  --color-line: #1b6878;
+  --color-line-strong: #56a5b0;
+
+  /* Colour: ink */
+  --color-ink: #fff5e1;
+  --color-ink-muted: #d3efe9;
+  --color-ink-faint: #2fb3b1;
+
+  /* Colour: accents */
+  --color-accent: #f28c1b;
+  --color-accent-strong: #ffc42e;
+  --color-accent-ink: #ffe08a;
+  --color-on-accent: #05262e;
+  --color-highlight: #f472a6;
+  --color-ornament: #d9a63f;
+  --color-nature: #4cc38a;
+  --color-scrim: rgb(3 30 37 / 0.88);
+
+  /* Map */
+  --map-space: #03262e;
+  --map-ocean: #063d49;
+  --map-land: #0d5260;
+  --map-india: #167a85;
+  --map-region: #25a39e;
+  --map-border: #56a5b0;
+  --map-border-minor: #6cc0c0;
+  --map-india-outline: #f2c14e;
+  --map-label: #fff5e1;
+  --map-label-halo: #042f39;
+  --map-pin: #ffc42e;
+  --map-pin-active: #f472a6;
+  --map-pin-glow: rgb(255 196 46 / 0.42);
+  --map-arc: #ffe08a;
+  --map-graticule: #0e4a57;
+
+  /* Type */
+  --font-display: 'Young Serif', 'Noto Serif', Georgia, serif;
+  --font-body: 'Anek Latin', 'Inter', system-ui, sans-serif;
+  --font-accent: 'Young Serif', 'Noto Serif', Georgia, serif;
+  --text-display-xl: 92px;
+  --text-display-lg: 60px;
+  --text-headline: 42px;
+  --text-title: 30px;
+  --text-body-lg: 25px;
+  --text-body: 22px;
+  --text-label: 19px;
+
+  /* Shape, depth, motion */
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --radius-xl: 999px;
+  --shadow-1: 0 2px 0 rgb(2 24 30 / 0.55);
+  --shadow-2: 0 6px 0 rgb(2 24 30 / 0.5);
+  --shadow-3: 0 18px 44px rgb(2 24 30 / 0.55);
+  --ease-standard: cubic-bezier(0.3, 0, 0.2, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 400ms;
+  --duration-slow: 900ms;
+
+  /* Layout constants (not themed; repeated so the pages stand alone) */
+  --space-gutter: 32px;
+  --space-edge: 48px;
+  --touch-min: 64px;
+  --nav-height: 96px;
+  --topbar-height: 88px;
+
+  /* Motif switch: the feather-scale texture; turned off in high contrast */
+  --texture-opacity: 1;
+}
+
+:root[data-contrast='high'] {
+  --color-surface: #00161b;
+  --color-surface-raised: #001f26;
+  --color-surface-sunk: #000d10;
+  --color-surface-tint: #00303a;
+  --color-line: #9fd8d6;
+  --color-line-strong: #ffffff;
+
+  --color-ink: #ffffff;
+  --color-ink-muted: #e9fffb;
+  --color-ink-faint: #7fe3df;
+
+  --color-accent: #ffb443;
+  --color-accent-strong: #ffd84a;
+  --color-accent-ink: #ffe27a;
+  --color-on-accent: #000000;
+  --color-highlight: #ff9cc4;
+  --color-ornament: #ffd98a;
+  --color-nature: #7ff0b6;
+  --color-scrim: rgb(0 0 0 / 0.94);
+
+  --map-space: #000000;
+  --map-ocean: #00161b;
+  --map-land: #00303a;
+  --map-india: #0b5f69;
+  --map-region: #118d8a;
+  --map-border: #9fd8d6;
+  --map-border-minor: #c9f3ef;
+  --map-india-outline: #ffe27a;
+  --map-label: #ffffff;
+  --map-label-halo: #000000;
+  --map-pin: #ffd84a;
+  --map-pin-active: #ff9cc4;
+  --map-pin-glow: rgb(255 216 74 / 0.6);
+  --map-arc: #ffe27a;
+  --map-graticule: #00303a;
+
+  --shadow-1: 0 0 0 2px #ffffff;
+  --shadow-2: 0 0 0 3px #ffffff;
+  --shadow-3: 0 0 0 4px #ffffff;
+
+  --texture-opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

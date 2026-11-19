@@ -1,0 +1,594 @@
+/*
+ * Daylight Manuscript: shared styles for the three boards.
+ * Everything here is built from tokens.css; no colour, shadow or easing literal
+ * appears below except inside the paper-grain filter, which is a neutral umber noise.
+ */
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+  src: url('fonts/cormorant-garamond-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+  src: url('fonts/cormorant-garamond-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: block;
+  src: url('fonts/cormorant-garamond-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: block;
+  src: url('fonts/cormorant-garamond-latin-ext-wght-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../../../src/assets/fonts/NotoSerif-Variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Serif';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('../../../src/assets/fonts/NotoSerif-Variable-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--color-surface);
+}
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Surface texture ---------- */
+
+/* Sandal paper: a pulli (dot) lattice in gold over a fine umber grain. */
+.paper {
+  background-color: var(--color-surface);
+  background-image:
+    radial-gradient(circle at center, color-mix(in srgb, var(--color-ornament) 26%, transparent) 0 1.3px, transparent 1.7px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.26 0 0 0 0 0.08 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 32px 32px, 240px 240px;
+  background-position: 16px 16px, 0 0;
+}
+/* Palm leaf: long horizontal fibres, for sunk surfaces. */
+.palm-leaf {
+  background-color: var(--color-surface-sunk);
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-line-strong) 20%, transparent) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-surface-raised) 34%, transparent) 0 2px, transparent 2px 23px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.26 0 0 0 0 0.08 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+:root[data-contrast='high'] .paper,
+:root[data-contrast='high'] .palm-leaf {
+  background-image: none;
+}
+
+/* Temple border: the row of small triangles on a Kanchipuram silk edge. */
+.temple-border {
+  height: 20px;
+  background:
+    linear-gradient(var(--color-accent-strong), var(--color-accent-strong)) 0 0 / 100% 6px no-repeat,
+    conic-gradient(from 135deg at 50% 0, var(--color-accent-strong) 90deg, transparent 0) 0 5px / 28px 14px repeat-x;
+}
+.temple-border--up {
+  transform: scaleY(-1);
+}
+.temple-border-v {
+  width: 20px;
+  background:
+    linear-gradient(var(--color-accent-strong), var(--color-accent-strong)) 0 0 / 6px 100% no-repeat,
+    conic-gradient(from 45deg at 0 50%, var(--color-accent-strong) 90deg, transparent 0) 5px 0 / 14px 28px repeat-y;
+}
+
+/* ---------- Type ---------- */
+
+.display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.012em;
+}
+.display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.008em;
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--text-headline);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.5;
+}
+.body {
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+/* Rubric: the red-ink label of a manuscript. */
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-ink);
+}
+.label--quiet {
+  color: var(--color-ink-muted);
+}
+.accent-italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+}
+.muted {
+  color: var(--color-ink-muted);
+}
+.num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- Buttons: 72px tall, 64px minimum everywhere ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 72px;
+  min-width: var(--touch-min);
+  padding: 0 34px;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+.btn:active,
+.btn.is-pressed {
+  transform: scale(0.98);
+}
+/* The inner hairline: the second line of a silk border. */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: calc(var(--radius-md) - 2px);
+  pointer-events: none;
+}
+.btn--primary {
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-2), inset 0 -3px 0 color-mix(in srgb, var(--color-ink) 28%, transparent);
+}
+.btn--primary::after {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 80%, var(--color-on-accent));
+}
+.btn--primary.is-pressed {
+  background: color-mix(in srgb, var(--color-accent-strong) 82%, var(--color-ink));
+  box-shadow: var(--shadow-1);
+}
+.btn--secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-1), inset 0 0 0 2px var(--color-accent-strong);
+}
+.btn--secondary::after {
+  border: 1px solid var(--color-ornament);
+}
+.btn--secondary.is-pressed {
+  background: var(--color-surface-tint);
+}
+.btn--quiet {
+  background: transparent;
+  color: var(--color-ink);
+  padding: 0 22px;
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}
+.btn--round {
+  width: 72px;
+  padding: 0;
+  border-radius: 50%;
+}
+.btn--round::after {
+  border-radius: 50%;
+}
+.btn svg {
+  flex: none;
+}
+.icon {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Plate: a photograph tipped into a printed book ---------- */
+
+.plate {
+  position: relative;
+  background: var(--color-surface-raised);
+  padding: 16px 16px 0;
+  border: 1px solid var(--color-line-strong);
+  box-shadow: var(--shadow-2);
+}
+.plate::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--color-ornament);
+  pointer-events: none;
+}
+.plate img {
+  width: 100%;
+  height: auto;
+  position: relative;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+.plate figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 12px 6px 14px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.plate figcaption .src {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: var(--text-label);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+/* Empty media slot: hatched plate, kolam mark, the slot's name. */
+.plate--empty .slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  aspect-ratio: 3 / 2;
+  background:
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-ornament) 22%, transparent) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-ornament) 22%, transparent) 0 1px, transparent 1px 12px),
+    var(--color-surface-sunk);
+  box-shadow: 0 0 0 1px var(--color-line-strong);
+  text-align: center;
+}
+.plate--empty .slot .well {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 32px;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line-strong);
+}
+
+/* ---------- Panels and cards ---------- */
+
+.panel {
+  position: relative;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: var(--shadow-1);
+}
+/* Manuscript frame: a second, inner rule with kolam knots at the corners. */
+.panel--framed::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--color-ornament);
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  background: var(--color-surface-raised);
+}
+.corner--tl {
+  top: -3px;
+  left: -3px;
+}
+.corner--tr {
+  top: -3px;
+  right: -3px;
+  transform: scaleX(-1);
+}
+.corner--bl {
+  bottom: -3px;
+  left: -3px;
+  transform: scaleY(-1);
+}
+.corner--br {
+  bottom: -3px;
+  right: -3px;
+  transform: scale(-1, -1);
+}
+
+.heading-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heading-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.divider {
+  display: block;
+  height: 30px;
+}
+
+/* Facts as a ruled list */
+.facts > div {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line);
+}
+.facts > div:first-child {
+  border-top: 0;
+}
+.facts dd {
+  font-size: var(--text-body);
+  color: var(--color-ink);
+}
+
+/* Festival tags */
+.festivals {
+  display: grid;
+  gap: 0 28px;
+}
+.festivals li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  border-top: 1px solid var(--color-line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+.festivals li svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.festivals li em {
+  display: block;
+  font-family: var(--font-accent);
+  font-weight: 500;
+  font-size: 21px;
+  color: var(--color-ink-muted);
+}
+
+/* Stat counter */
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0 12px;
+  border-top: 3px double var(--color-ornament);
+  border-bottom: 1px solid var(--color-line-strong);
+}
+.stat .num {
+  font-size: 92px;
+  line-height: 0.9;
+  color: var(--color-accent-ink);
+}
+.stat .what {
+  font-size: var(--text-body);
+  color: var(--color-ink-muted);
+}
+
+/* Seal: a stamped roundel for one date */
+.seal {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  box-shadow: var(--shadow-2), inset 0 0 0 5px var(--color-accent-strong), inset 0 0 0 6.5px color-mix(in srgb, var(--color-accent) 85%, var(--color-on-accent)),
+    inset 0 0 0 10px var(--color-accent-strong), inset 0 0 0 11px color-mix(in srgb, var(--color-accent) 85%, var(--color-on-accent));
+}
+.seal .small {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.seal .year {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 58px;
+  line-height: 0.92;
+}
+.seal .day {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 28px;
+  padding-top: 34px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 13px;
+  border-top: 3px double var(--color-ornament);
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  box-shadow: inset 0 0 0 3px var(--color-ornament), inset 0 0 0 6px var(--color-surface-raised), inset 0 0 0 9px var(--color-highlight);
+}
+.timeline .year {
+  font-variant-numeric: lining-nums;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 54px;
+  line-height: 1;
+  color: var(--color-accent-ink);
+}
+.timeline .when {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 23px;
+  color: var(--color-ink-muted);
+  line-height: 1.1;
+}
+
+/* Illuminated initial */
+.initial {
+  float: left;
+  width: 96px;
+  height: 96px;
+  margin: 6px 20px 0 0;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 92px;
+  line-height: 1;
+  box-shadow: inset 0 0 0 4px var(--color-accent-strong), inset 0 0 0 5.5px color-mix(in srgb, var(--color-accent) 85%, var(--color-on-accent)), var(--shadow-1);
+  position: relative;
+}
+.initial span {
+  position: relative;
+  top: -7px;
+}
+.initial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
