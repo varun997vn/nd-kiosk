@@ -1,5 +1,4 @@
 # Join in: pp. 87-92 of the book. Schema: `connect` in content/schema/index.ts.
-# This schema has no `flags` field, so printed oddities are noted in comments here
 # and listed in the curator's report.
 
 publications:
@@ -102,7 +101,7 @@ links:
 # p. 92 (back cover). The page prints no organisation name beside the address; the name
 # is taken from the emblem on p. 91. Page 90 prints the same office as "Central
 # Administrative Office" with the road spelt "Nethaji Nagar Main Road" and only the first
-# phone number, plus three further offices that this schema has no place for.
+# phone number. The offices on p. 90 are listed under `offices` below.
 contact:
   organisation: Global Organisation for Divinity
   address:
