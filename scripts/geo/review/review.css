@@ -1,0 +1,255 @@
+/* The review page: a desk tool for one person with a mouse, in the kiosk's own tokens. */
+@import "tailwindcss" source(none);
+@import "../../../src/styles/theme.css";
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 16px;
+}
+
+.review {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  height: 100vh;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--color-line);
+  background: var(--color-surface-raised);
+}
+.review-list header {
+  padding: 16px 16px 8px;
+  border-bottom: 1px solid var(--color-line);
+}
+.review-list h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+.review-summary {
+  margin: 0 0 8px;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+}
+.review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.review-list ul {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.review-list li button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.review-list li button[aria-current='true'] {
+  background: var(--color-surface-tint);
+  box-shadow: inset 4px 0 0 var(--color-highlight);
+}
+.review-list .name {
+  font-weight: 600;
+}
+.review-list .address {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-ink-muted);
+  font-size: 13px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.chip,
+.review button.action,
+.review-filters button {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: var(--color-surface-sunk);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 12px;
+}
+.review-filters button {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.review-filters button[aria-checked='true'] {
+  background: var(--color-surface-tint);
+  border-color: var(--color-highlight);
+}
+.chip[data-status='accepted'] {
+  border-color: var(--map-pin);
+}
+.chip[data-status='suspicious'],
+.chip[data-status='not-found'],
+.chip[data-warn] {
+  border-color: var(--color-highlight);
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+}
+.chip[data-ok] {
+  border-color: var(--map-pin);
+  background: var(--map-pin);
+  color: var(--color-on-accent);
+}
+
+.review-map {
+  position: relative;
+  min-width: 0;
+}
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+.review-card {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 440px;
+  max-height: calc(100% - 72px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 8px;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-3);
+}
+.review-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.review-card dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 4px 10px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.review-card dt {
+  color: var(--color-ink-muted);
+}
+.review-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.review-card .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.review button.action {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.review button.action.primary {
+  background: var(--color-highlight);
+  border-color: var(--color-highlight);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+.review button.action:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.review-card input,
+.review-card select {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  padding: 5px 8px;
+  background: var(--color-surface-sunk);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 14px;
+}
+.review-card input {
+  width: 220px;
+}
+.review-card details {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.review-card details li {
+  margin: 4px 0;
+}
+.review-card .muted {
+  color: var(--color-ink-muted);
+}
+.review-card .message {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+.review-card a {
+  color: var(--map-pin);
+}
+
+.review-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--color-surface-raised);
+  font-size: 13px;
+}
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+.dot-legacy {
+  border: 2px dashed var(--color-ink-faint);
+}
+.dot-geocoded {
+  border: 3px solid var(--map-pin);
+}
+.dot-current {
+  border: 2px solid var(--color-surface);
+  background: var(--color-highlight);
+  box-shadow: 0 0 0 2px var(--map-pin-active);
+}
+.pin {
+  width: 22px;
+  height: 22px;
+  cursor: default;
+}
+.pin.dot-current {
+  cursor: grab;
+}

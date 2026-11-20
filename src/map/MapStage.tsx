@@ -47,6 +47,7 @@ import {
   type LonLat,
 } from './geo.ts';
 import { countryBox, LABEL_ORDER, stateBox, type PlaceLabel } from './labels.ts';
+import { shownName } from './names.ts';
 import { inScope, type MapItem, type Scope } from './model.ts';
 import { boxCorners, type Places } from './places.ts';
 import {
@@ -714,7 +715,7 @@ function createStage(
       const label = document.createElement('b');
       label.className = 'map-fan-label';
       label.dataset.side = side;
-      label.textContent = member.name;
+      label.textContent = nameOf(member);
       node.appendChild(document.createElement('i'));
       node.appendChild(label);
       m.inner.appendChild(node);
@@ -737,6 +738,9 @@ function createStage(
   };
 
   /* --- Labels: one pass, a fixed order ------------------------------------ */
+
+  /** A centre's name as the map shows it: without "(USA)" where the panel already names the USA (names.ts). */
+  const nameOf = (item: MapItem | undefined) => (item ? shownName(item, focus.country) : '');
 
   type Shown = { mk: Mk; kind: string; text: string; box: Rect; hiddenAt: number | null };
   const labels = new Map<string, Shown>();
@@ -929,7 +933,7 @@ function createStage(
     const selected = selectedId ? byId.get(selectedId) : undefined;
     const selectedInFan = !!selected && !!fan && fan.slots.some((s) => s.id === selected.id);
     if (selected && ring && !selectedInFan && onFront(selected.coords)) {
-      place('selected', 'selected', selected.name, selected.coords, screen(selected.coords), ['t', 'b', 'r', 'l'], 42 * k, {
+      place('selected', 'selected', nameOf(selected), selected.coords, screen(selected.coords), ['t', 'b', 'r', 'l'], 42 * k, {
         own: selected.id,
         must: true,
         slack: 6 * k,
@@ -943,7 +947,7 @@ function createStage(
         const p = { x: origin.x + slot.dx, y: origin.y + slot.dy };
         circles.push({ x: p.x, y: p.y, r: 36 * k, own: fan.cluster.key });
         const member = byId.get(slot.id);
-        if (member) taken.push(boxAt(p, sizeOf(slot.id === selectedId ? 'selected' : 'fan', member.name), slot.side, 44 * k));
+        if (member) taken.push(boxAt(p, sizeOf(slot.id === selectedId ? 'selected' : 'fan', nameOf(member)), slot.side, 44 * k));
       }
       circles.push({ x: origin.x, y: origin.y, r: 14 * k, own: fan.cluster.key });
     }
@@ -975,7 +979,7 @@ function createStage(
         // A centre named after its country is already named by the country's own label.
         if (countryNames.has(item.name.toLowerCase())) continue;
         const kind = bright ? 'name-bright' : 'name';
-        if (place(`name:${item.id}`, kind, item.name, item.coords, p, ['r', 'l', 't', 'b'], (flat ? 22 : 14) * k, { own: item.id })) {
+        if (place(`name:${item.id}`, kind, nameOf(item), item.coords, p, ['r', 'l', 't', 'b'], (flat ? 22 : 14) * k, { own: item.id })) {
           named += 1;
           namedIds.add(item.id);
         }
@@ -989,7 +993,7 @@ function createStage(
     for (const [key, label] of labels) {
       if (shown.has(key) && (key === 'selected' || key.startsWith('name:'))) spoken.add(label.text.toLowerCase());
     }
-    if (fan) for (const slot of fan.slots) spoken.add((byId.get(slot.id)?.name ?? '').toLowerCase());
+    if (fan) for (const slot of fan.slots) spoken.add(nameOf(byId.get(slot.id)).toLowerCase());
     const placeKind = (kind: PlaceLabel['kind']) => {
       for (const label of content.labels) {
         if (label.kind !== kind || !eligible(label)) continue;
@@ -1512,6 +1516,11 @@ function createStage(
     setFocus(scope) {
       if (focus.country === scope.country && focus.state === scope.state) return;
       focus = { country: scope.country, state: scope.state };
+      // An open fan's names follow the new context ("Atlanta" under USA, "Atlanta (USA)" on the globe).
+      for (const slot of fan?.slots ?? []) {
+        const label = slot.el.querySelector('.map-fan-label');
+        if (label) label.textContent = nameOf(byId.get(slot.id));
+      }
       if (loaded) applyFocus();
       scheduleLayout();
     },

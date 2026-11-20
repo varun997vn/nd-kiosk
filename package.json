@@ -12,6 +12,8 @@
     "test": "vitest run",
     "content:build": "node scripts/content/build.ts",
     "content:release": "node scripts/content/build.ts --release",
+    "geo:geocode": "node scripts/geo/geocode.mjs",
+    "geo:review": "vite --config scripts/geo/review/vite.config.ts",
     "predev": "npm run content:build",
     "prebuild": "npm run content:build",
     "pretest": "npm run content:build"

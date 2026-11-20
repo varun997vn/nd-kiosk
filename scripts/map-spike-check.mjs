@@ -293,6 +293,9 @@ console.log('\nClusters and the co-located pair');
   expect(later.every((c) => c.count < big.count), 'and it breaks into smaller groups');
 }
 // Senganoor: two centres stored at one point. Bring the pair into view, then tap the disc.
+// With geocoded coordinates (roadmap 4.3) a neighbour may also be too close to separate at the zoom
+// limit (Sri Chaitanya Kuteeram, about 7 km away): it then shares the ring. What is asserted is the
+// behaviour: both Senganoor rows stay in one co-located disc, and the ring holds every member.
 if ((await page.locator('[data-testid="map-directory"]').count()) === 0) await page.locator('[data-testid="map-mode"]').click();
 await page.locator('[data-centre-id="mayiladuthurai"]').click();
 await settle(page);
@@ -307,13 +310,14 @@ await page.waitForTimeout(400);
     all = await discs(page);
     pair = all.find((c) => c.key.includes('senganoor'));
   }
-  expect(!!pair && pair.coLocated && pair.count === 2, 'the two Senganoor centres remain one disc of 2 however far in');
+  const senganoors = pair?.key.split('+').filter((id) => id.startsWith('senganoor')).length ?? 0;
+  expect(!!pair && pair.coLocated && senganoors === 2, `the two Senganoor centres remain one co-located disc however far in (${pair?.key})`);
   await shot(page, '10-co-located-disc');
   await page.mouse.click(pair.x + 8, pair.y + 6);
   await settle(page);
   const fan = await debug(page, (d) => d.fan);
   await shot(page, '11-fan-out');
-  expect(fan.length === 2, 'tapping it fans the two out as a ring');
+  expect(fan.length === pair.count && fan.length >= 2, `tapping it fans all ${pair.count} out as a ring (${fan.length})`);
   const apart = Math.hypot(fan[0].x - fan[1].x, fan[0].y - fan[1].y);
   expect(apart >= 128, `the two are ${Math.round(apart)} px apart: separate 64 px targets`);
   await page.mouse.click(fan[1].x + 10, fan[1].y - 8);
@@ -331,7 +335,10 @@ await page.locator('[data-centre-id="senganoor1"]').click();
 await settle(page);
 {
   const fan = await debug(page, (d) => d.fan);
-  expect(fan.length === 2 && (await cardCentre(page)) === 'senganoor1', 'choosing Senganoor in the directory opens the ring with it selected');
+  expect(
+    fan.some((f) => f.id === 'senganoor2') && fan.some((f) => f.id === 'senganoor1') && (await cardCentre(page)) === 'senganoor1',
+    `choosing Senganoor in the directory opens the ring with it selected (${fan.map((f) => f.id).join(', ')})`,
+  );
   await shot(page, '13-co-located-from-directory');
   await labelsClean(page, 'Senganoor from the directory');
 }
@@ -353,6 +360,22 @@ await page.locator('[data-chip="USA"]').click();
 await settle(page);
 await shot(page, '16-usa');
 await labelsClean(page, 'USA');
+{
+  // Owner decision: where the panel names the USA, "Atlanta (USA)" is shown as "Atlanta" (src/map/names.ts).
+  const words = await page.locator('.map-label').evaluateAll((els) => els.filter((e) => e.dataset.on === 'true').map((e) => e.textContent ?? ''));
+  expect(!words.some((w) => w.endsWith('(USA)')), `under USA the map's names drop "(USA)" (${words.join(', ')})`);
+  await page.locator('[data-testid="map-mode"]').click();
+  const rows = await page.locator('[data-testid="map-directory"] [data-centre-id] .text-body').allInnerTexts();
+  expect(rows.length > 0 && rows.includes('Atlanta') && !rows.some((r) => r.includes('(USA)')), `and so do the directory's rows (${rows.join(', ')})`);
+  await page.locator('[data-centre-id="atlanta"]').click();
+  await settle(page);
+  const title = await page.locator('[data-testid="map-card-title"]').innerText();
+  expect(title === 'Atlanta', `and the card's title, under the USA breadcrumb ("${title}")`);
+  await shot(page, '16b-usa-atlanta');
+  await page.locator('[data-testid="map-card"] button[aria-label="Close"]').click();
+  await page.waitForTimeout(400);
+  if ((await page.locator('[data-testid="map-directory"]').count()) > 0) await page.locator('[data-testid="map-mode"]').click();
+}
 await page.locator('[data-testid="map-reset"]').click();
 await page.waitForTimeout(1500);
 await shot(page, '17-return-to-globe-mid-flight');
@@ -503,11 +526,14 @@ await page.waitForSelector('[data-testid="map-scene"][data-touring="true"]', { t
   for (let i = 0; i < 60; i += 1) {
     await page.waitForTimeout(400);
     fan = await debug(page, (d) => d.fan);
-    if ((await cardCentre(page)) === 'senganoor1' && fan.length === 2 && !(await camera(page)).moving) break;
+    if ((await cardCentre(page)) === 'senganoor1' && fan.some((f) => f.id === 'senganoor2') && !(await camera(page)).moving) break;
   }
   await page.waitForTimeout(500);
   await shot(page, '21b-tour-co-located');
-  expect((await cardCentre(page)) === 'senganoor1' && fan.length === 2, `the tour selecting a co-located centre fans the pair out (${fan.length} in the ring)`);
+  expect(
+    (await cardCentre(page)) === 'senganoor1' && fan.some((f) => f.id === 'senganoor2'),
+    `the tour selecting a co-located centre fans the pair out (${fan.length} in the ring)`,
+  );
 }
 await page.context().close();
 

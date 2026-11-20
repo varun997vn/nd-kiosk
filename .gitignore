@@ -49,3 +49,7 @@ src/content/assets.manifest.json
 
 # Edge profile created by kiosk/start-kiosk.ps1
 kiosk/profile/
+
+# Geocoder candidates: OpenStreetMap data (ODbL). Regenerate with
+# npm run geo:geocode -- --offline (uses data-src/geo/geocode-cache.json).
+content/centres.candidates.json

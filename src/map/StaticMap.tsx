@@ -31,6 +31,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { mercX, mercY, wrap180, type LonLat } from './geo.ts';
 import { countryBox, stateBox } from './labels.ts';
 import { buildLayers, inScope, statesOf, t, type MapItem, type Scope } from './model.ts';
+import { shownName } from './names.ts';
 import { boxCorners, loadPlaces, placesNow, type Places } from './places.ts';
 import './map.css';
 
@@ -325,7 +326,7 @@ export function StaticMap({
       // A disc is named for the place all its lamps share: the country on the world, the state inside a country.
       const shared = !scope.country ? first.country : first.state;
       if (many && (!shared || !spot.members.every((m) => (scope.country ? m.state : m.country) === shared))) continue;
-      const text = many ? shared! : first.name;
+      const text = many ? shared! : shownName(first, scope.country);
       const caps = many;
       const w = text.length * (caps ? 14.5 : 11.5) + 10;
       const h = 26;
@@ -411,7 +412,7 @@ export function StaticMap({
             key={spot.members.map((m) => m.id).join('+')}
             role={interactive ? 'button' : undefined}
             tabIndex={interactive ? 0 : undefined}
-            aria-label={interactive ? (count === 1 ? first.name : t('map.cluster.label', { n: count })) : undefined}
+            aria-label={interactive ? (count === 1 ? shownName(first, scope.country) : t('map.cluster.label', { n: count })) : undefined}
             data-spot={count === 1 ? first.id : `cluster:${count}`}
             onClick={interactive ? () => open(spot) : undefined}
             onKeyDown={interactive ? (e) => (e.key === 'Enter' || e.key === ' ') && open(spot) : undefined}

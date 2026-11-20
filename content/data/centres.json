@@ -6,10 +6,10 @@
     "state": "Tamil Nadu",
     "address": "Sri KalyanaSrinivasa Perumal Koil, Maharanyam Village, Malaipattu, Tamil Nadu 601301",
     "coords": [
-      80.0,
-      12.9
+      80.00775,
+      12.92522
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76
@@ -21,10 +21,10 @@
     "state": "Tamil Nadu",
     "address": "Rama Nama Sannidhi Street, Aduthurai, Tamil Nadu 612101",
     "coords": [
-      79.4,
-      11.0
+      79.48088,
+      11.01587
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -42,10 +42,10 @@
     "state": "Tamil Nadu",
     "address": "No: 11 - 12, Ammaiyappa Sannadhi Street,, NELLAI DIST, PIN:-627401",
     "coords": [
-      77.4,
-      8.7
+      77.44755,
+      8.70389
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -63,10 +63,10 @@
     "state": "Tamil Nadu",
     "address": "No,1803/19, 2nd St, Vasantham Colony, Anna Nagar, Chennai, Tamil Nadu 600040",
     "coords": [
-      80.2,
-      13.0
+      80.20734,
+      13.08825
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -84,10 +84,10 @@
     "state": "Tamil Nadu",
     "address": "36, Balasundaram St, Gandhi Nagar, Arakkonam, Tamil Nadu 631001",
     "coords": [
-      79.6,
-      13.0
+      79.58914,
+      13.08168
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76
@@ -99,10 +99,10 @@
     "state": "Tamil Nadu",
     "address": "Mela Theru, Shanmuganatha Puram, Mani Nagaram, Near New Bus Stand, Virudhunagar District, Aruppukkottai - 626101",
     "coords": [
-      78.1,
-      9.5
+      78.0959,
+      9.50732
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76
@@ -114,10 +114,10 @@
     "state": "Tamil Nadu",
     "address": "UDAY NIVAS, 9/6/24, Ottrai Street, AGRAHARAM, Batlagundu, Tamil Nadu 624202",
     "coords": [
-      77.7,
-      10.1
+      77.7591,
+      10.16361
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -139,10 +139,10 @@
     "state": "Karnataka",
     "address": "4, 33rd Cross Rd, 4th T Block East, Pattabhirama Nagar, Jayanagar, Bengaluru, Karnataka 560041, India",
     "coords": [
-      77.5,
-      12.9
+      77.58242,
+      12.92927
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76
@@ -154,10 +154,10 @@
     "state": "Tamil Nadu",
     "address": "26, llamaiyakkinar Koil St, Chidambaram, Tamil Nadu 608001",
     "coords": [
-      79.6,
-      11.3
+      79.69094,
+      11.39948
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -190,11 +190,11 @@
     "state": "Tamil Nadu",
     "address": "29, Krishnamachari Street, Radha Nagar, Chromepet, Chennai, Tamil Nadu 600044",
     "coords": [
-      80.1,
-      12.9
+      80.14662,
+      12.94939
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 76
   },
@@ -205,10 +205,10 @@
     "state": "Tamil Nadu",
     "address": "8, Barathidasan Street, Allpettai, Manjakuppam, Cuddalore, Tamil Nadu 607001",
     "coords": [
-      79.7,
-      11.7
+      79.76346,
+      11.76157
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76
@@ -220,10 +220,10 @@
     "state": "Karnataka",
     "address": "Chandapura Road,Vinayak Nagar, 13th Ward, Near Ramanjaneya Play ground,, Dommsandra",
     "coords": [
-      77.7,
-      12.8
+      77.75348,
+      12.87771
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 76,
@@ -241,10 +241,10 @@
     "state": "Kerala",
     "address": "Omkar, Adampally Kavu Road, NF Gate, Thrippunithura, Kochi, Kerala 682301, India",
     "coords": [
-      76.3,
-      9.9
+      76.34899,
+      9.94403
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -256,10 +256,10 @@
     "state": "Tamil Nadu",
     "address": "66, Esvaran Kovil Street,, Erode District, PIN:-638452",
     "coords": [
-      77.4,
-      11.4
+      77.43507,
+      11.45518
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -277,10 +277,10 @@
     "state": "Tamil Nadu",
     "address": "Pillayar Koil St, Pandiyan Nagar, Tharanampet, Gudiyatham, Tamil Nadu 635803",
     "coords": [
-      78.8,
-      12.9
+      78.87053,
+      12.94857
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -293,7 +293,7 @@
     "address": "Gundur Village, Hosakote Taluk, Bangalore Rural District",
     "coords": [
       77.8,
-      13.0
+      13
     ],
     "coordSource": "legacy-approx",
     "precision": "locality",
@@ -307,10 +307,10 @@
     "state": "Karnataka",
     "address": "No:182, Gokul Road,, Jayaprakash Nagar,, Hubballi PIN:-580030",
     "coords": [
-      75.1,
-      15.3
+      75.13798,
+      15.35184
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -332,10 +332,10 @@
     "state": "Tamil Nadu",
     "address": "5/103, Kakkanji St, Kalattipet, Kundrathur, Chennai, Tamil Nadu 600069",
     "coords": [
-      80.0,
-      12.9
+      80.09731,
+      12.99577
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -353,10 +353,10 @@
     "state": "Tamil Nadu",
     "address": "Pillaiyar Koil Street, Azhagar Sami Nagar, Kariapatti, Tamil Nadu 626106",
     "coords": [
-      78.1,
-      9.6
+      78.12632,
+      9.67105
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -395,10 +395,10 @@
     "state": "Tamil Nadu",
     "address": "Kasiraja Bhavanam, Vadakku Pudhu Kiramam, 26, J.A, 3rd St, MGR Nagar, Kovilpatti, 628501",
     "coords": [
-      77.8,
-      9.1
+      77.8687,
+      9.17559
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -410,11 +410,11 @@
     "state": "Tamil Nadu",
     "address": "5/44, S Mada St, Kovur, Chennai, Tamil Nadu 600128",
     "coords": [
-      80.1,
-      13.0
+      80.12168,
+      13.01091
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 77
   },
@@ -425,10 +425,10 @@
     "state": "Tamil Nadu",
     "address": "Plot No 121, Door No 214, Elango Street, EB Colony, lyer Bungalow, Madurai, Tamil Nadu 625014",
     "coords": [
-      78.1,
-      9.9
+      78.13638,
+      9.96778
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -446,10 +446,10 @@
     "state": "Tamil Nadu",
     "address": "Renukambal Koil Street (near Temple), Malaipattu Panchayat, Padappai, Pincode - 601301",
     "coords": [
-      80.0,
-      12.8
+      80.00775,
+      12.92522
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -461,10 +461,10 @@
     "state": "Tamil Nadu",
     "address": "26/31, Haridra Nadhi S, Mannargudi, Tamil Nadu 614001",
     "coords": [
-      79.4,
-      10.6
+      79.44438,
+      10.66733
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -482,10 +482,10 @@
     "state": "Tamil Nadu",
     "address": "C 11, near Railady, Cauvery Nagar, Railady,, Koranad,, PIN:-609001",
     "coords": [
-      79.6,
-      11.1
+      79.64236,
+      11.09813
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77,
@@ -503,10 +503,10 @@
     "state": "Tamil Nadu",
     "address": "92/112, S Agraharam, Thenkarai, Tamil Nadu 625601",
     "coords": [
-      77.5,
-      10.1
+      77.54568,
+      10.12144
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -518,11 +518,11 @@
     "state": "Tamil Nadu",
     "address": "81 GANDHI ROAD, OPP TVN KALYANA MANDAPAM, Tamil Nadu 636007",
     "coords": [
-      78.1,
-      11.6
+      78.15486,
+      11.67147
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 77
   },
@@ -533,10 +533,10 @@
     "state": "Tamil Nadu",
     "address": "11, Nadar Keela Theru, Sattur 626203",
     "coords": [
-      77.9,
-      9.3
+      77.92113,
+      9.35163
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 77
@@ -548,10 +548,10 @@
     "state": "Tamil Nadu",
     "address": "Mahathma Sri Sri Krishnapremi Swamigal theru, Senganoor",
     "coords": [
-      79.4,
-      11.1
+      79.43799,
+      11.06982
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -569,10 +569,10 @@
     "state": "Tamil Nadu",
     "address": "sri sri anna bhajanai madam, Arch theru, Senganur main road,, PIN:-612504",
     "coords": [
-      79.4,
-      11.1
+      79.43799,
+      11.06982
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -594,10 +594,10 @@
     "state": "Tamil Nadu",
     "address": "S, Viswanattham Rd, 60,Patti St, Theru, Sivakasi, Tamil Nadu 626123",
     "coords": [
-      77.7,
-      9.4
+      77.79767,
+      9.45083
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -615,10 +615,10 @@
     "state": "Tamil Nadu",
     "address": "Vinayagar Temple Street -East, Sivathiyapuram, Tuticorin -628251",
     "coords": [
-      78.0,
-      8.7
+      78.03565,
+      8.68353
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -630,10 +630,10 @@
     "state": "Tamil Nadu",
     "address": "Thirumangai Azhwar Street, Opp road to Jaya Hospital, Opp to Thirumangai Azhwar Kulam, Sriperumbudur",
     "coords": [
-      79.9,
-      12.9
+      79.94581,
+      12.96661
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -651,10 +651,10 @@
     "state": "Tamil Nadu",
     "address": "6C,Dhrowpathy, Amman Kovil Rd, Srivilliputhur, Tamil Nadu 626125",
     "coords": [
-      77.6,
-      9.5
+      77.63359,
+      9.50809
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -666,10 +666,10 @@
     "state": "Tamil Nadu",
     "address": "Plot No :23A, Natarajapuram North, Statebank Colony, South Main Street, Medical College Rd, Thanjavur",
     "coords": [
-      79.1,
-      10.7
+      79.13815,
+      10.78603
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -681,10 +681,10 @@
     "state": "Tamil Nadu",
     "address": "141/4,Kulathupunjai Theru, Rsp Nagar, Tharapuram T.k, Thiruppur -638656",
     "coords": [
-      77.5,
-      10.7
+      77.51452,
+      10.75557
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -696,10 +696,10 @@
     "state": "Tamil Nadu",
     "address": "146, 17th cross street,, Balabakyam Nagar South,, Tirunelveli Junction, PIN:-627001",
     "coords": [
-      77.7,
-      8.7
+      77.70834,
+      8.73122
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -717,10 +717,10 @@
     "state": "Tamil Nadu",
     "address": "30, Old Bazar street,, (Near Pilliyar Kovil), PIN:-631209",
     "coords": [
-      79.6,
-      13.1
+      79.61276,
+      13.17697
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78,
@@ -738,10 +738,10 @@
     "state": "Tamil Nadu",
     "address": "15, Shastri Rd, Near Saradambal Koil, AVR complex, Tennur, Trichy, Tamil Nadu 620017",
     "coords": [
-      78.6,
-      10.8
+      78.68618,
+      10.81742
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -753,10 +753,10 @@
     "state": "Tamil Nadu",
     "address": "No :218,Vadakku Radha Veedhi, Tuticorin Melur, Thoothukudi, Tamil Nadu 628002",
     "coords": [
-      78.1,
-      8.7
+      78.14527,
+      8.80526
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -768,10 +768,10 @@
     "state": "Tamil Nadu",
     "address": "C 70/2,Gandhi Nagar, Udumalaipet, TamilNadu-642126",
     "coords": [
-      77.2,
-      10.5
+      77.24372,
+      10.58348
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -783,10 +783,10 @@
     "state": "Tamil Nadu",
     "address": "129C, Perumal kovil, N Car St, Valliyur, Tamil Nadu 627117",
     "coords": [
-      77.6,
-      8.3
+      77.61429,
+      8.37683
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -798,10 +798,10 @@
     "state": "Tamil Nadu",
     "address": "Railway Feeder Road Lane opposite to, Ramar Koil, Virudhunagar, Tamil Nadu 626001",
     "coords": [
-      77.9,
-      9.5
+      77.9537,
+      9.58224
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 78
@@ -812,11 +812,11 @@
     "country": "USA",
     "address": "239 Atlanta Road, Cumming, GA 30040",
     "coords": [
-      -84.1,
-      34.2
+      -84.13613,
+      34.20311
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "rooftop",
     "verified": false,
     "page": 79
   },
@@ -826,11 +826,11 @@
     "country": "USA",
     "address": "1881 Apollo Road, Garland, TX",
     "coords": [
-      -96.6,
-      32.9
+      -96.65626,
+      32.95149
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "rooftop",
     "verified": false,
     "page": 79,
     "flags": [
@@ -846,10 +846,10 @@
     "country": "Canada",
     "address": "24337, Township Rd 512, Edmonton, AB T6W 1A6",
     "coords": [
-      -113.4,
-      53.5
+      -113.49124,
+      53.54621
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 79
@@ -880,10 +880,10 @@
     "country": "USA",
     "address": "3642 Bailey Avenue, Manvel, TX 77578",
     "coords": [
-      -95.3,
-      29.4
+      -95.35571,
+      29.46647
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 79
@@ -894,11 +894,11 @@
     "country": "Malaysia",
     "address": "Pertubuhan Kebajikan Namadwaar Dareh Petaling Selangor, 59 A Jalan USJ 21/11, UEP, Subang Jaya, 47600 Selangor, Malaysia.",
     "coords": [
-      101.5,
-      3.0
+      101.58189,
+      3.02542
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 79,
     "flags": [
@@ -914,10 +914,10 @@
     "country": "Australia",
     "address": "Unit 12 No 7, Samantha Court, Knoxfield, Melbourne, Victoria",
     "coords": [
-      145.2,
-      -37.8
+      145.24963,
+      -37.88977
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 79
@@ -928,11 +928,11 @@
     "country": "New Zealand",
     "address": "21A Huntingtree Avenue, Sandringham, Auckland 1041",
     "coords": [
-      174.7,
-      -36.8
+      174.73549,
+      -36.89749
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "rooftop",
     "verified": false,
     "page": 79
   },
@@ -942,11 +942,11 @@
     "country": "USA",
     "address": "33404 SE Redmond Fall City Rd, #120, Fall City, Washington 9802",
     "coords": [
-      -121.8,
-      47.5
+      -121.89362,
+      47.56957
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "rooftop",
     "verified": false,
     "page": 79,
     "flags": [
@@ -962,11 +962,11 @@
     "country": "Singapore",
     "address": "448 Serangoon road, Level #02 - 01, Singapore 218138",
     "coords": [
-      103.8,
-      1.3
+      103.85291,
+      1.30824
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 79
   },
@@ -976,11 +976,11 @@
     "country": "Australia",
     "address": "44, Oakes Road, Winston Hills, New South Wales",
     "coords": [
-      150.9,
-      -33.7
+      150.97452,
+      -33.78198
     ],
-    "coordSource": "legacy-approx",
-    "precision": "locality",
+    "coordSource": "geocoded",
+    "precision": "street",
     "verified": false,
     "page": 79
   },
@@ -990,10 +990,10 @@
     "country": "USA",
     "address": "22495 Landora Bridge Rd, Ruther Glen, Virginia 22546",
     "coords": [
-      -77.4,
-      37.9
+      -77.46186,
+      37.94088
     ],
-    "coordSource": "legacy-approx",
+    "coordSource": "geocoded",
     "precision": "locality",
     "verified": false,
     "page": 79

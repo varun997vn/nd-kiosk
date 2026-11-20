@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Centre coordinates: review</title>
+  </head>
+  <body>
+    <div class="review">
+      <aside class="review-list">
+        <header>
+          <h1>Centre coordinates</h1>
+          <p class="review-summary" id="summary"></p>
+          <div class="review-filters" id="filters" role="radiogroup" aria-label="Show"></div>
+        </header>
+        <ul id="list"></ul>
+      </aside>
+      <main class="review-map">
+        <div id="map"></div>
+        <section class="review-card" id="card" hidden></section>
+        <p class="review-legend">
+          <span><i class="dot dot-legacy"></i>legacy point</span>
+          <span><i class="dot dot-geocoded"></i>geocoded candidate</span>
+          <span><i class="dot dot-current"></i>stored pin (drag to move)</span>
+        </p>
+      </main>
+    </div>
+    <script type="module" src="./review.ts"></script>
+  </body>
+</html>

@@ -55,6 +55,7 @@ import {
   type MapLayer,
   type Scope,
 } from './model.ts';
+import { shownName } from './names.ts';
 import { loadPlaces, placesNow, type Places } from './places.ts';
 import { StaticMap } from './StaticMap.tsx';
 import { prefersReducedMotion, readToken } from './tokens.ts';
@@ -216,10 +217,13 @@ function Chips({ groups, selected, onChoose }: { groups: Group[]; selected: stri
 function Directory({
   items,
   selectedId,
+  country,
   onPick,
 }: {
   items: MapItem[];
   selectedId: string | null;
+  /** The country the panel already names (its headline and breadcrumb), if any. */
+  country: string | null;
   onPick(id: string): void;
 }) {
   const list = useRef<HTMLDivElement>(null);
@@ -228,19 +232,20 @@ function Directory({
 
   // Grouped by country and, where a country has states, by state; inside a group the book's printed order.
   const groups = useMemo(() => {
-    const out: { title: string; items: MapItem[] }[] = [];
+    // `country` is set where the heading is the country's own name, so a row beneath it need not repeat it.
+    const out: { title: string; items: MapItem[]; country: string | null }[] = [];
     for (const country of countries(items)) {
       const own = items.filter((i) => i.country === country.name);
       const states = statesOf(items, country.name);
-      if (!states.length) out.push({ title: country.name, items: own });
+      if (!states.length) out.push({ title: country.name, items: own, country: country.name });
       else {
-        for (const state of states) out.push({ title: state.name, items: own.filter((i) => i.state === state.name) });
+        for (const state of states) out.push({ title: state.name, items: own.filter((i) => i.state === state.name), country: null });
         const rest = own.filter((i) => !i.state);
-        if (rest.length) out.push({ title: country.name, items: rest });
+        if (rest.length) out.push({ title: country.name, items: rest, country: country.name });
       }
     }
     const loose = items.filter((i) => !i.country);
-    if (loose.length) out.push({ title: '', items: loose });
+    if (loose.length) out.push({ title: '', items: loose, country: null });
     return out;
   }, [items]);
   const headed = groups.length > 1;
@@ -312,7 +317,9 @@ function Directory({
                       {selected && <span className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
                       <span className="min-w-0 flex-1">
                         {/* The whole name, on two lines if it needs them. The place is in the heading above, not on every row. */}
-                        <span className="block text-body font-semibold leading-[27px] text-ink">{item.name}</span>
+                        <span className="block text-body font-semibold leading-[27px] text-ink">
+                          {shownName(item, headed ? group.country : country)}
+                        </span>
                         {item.distinction && (
                           <span className="block truncate text-[19px] leading-[24px] text-ink-muted">{item.distinction}</span>
                         )}
@@ -333,12 +340,15 @@ function Directory({
 
 function DetailCard({
   item,
+  country,
   groupCount,
   onClose,
   onAll,
   onNext,
 }: {
   item: MapItem;
+  /** The country the breadcrumb names, if any. */
+  country: string | null;
   groupCount: number;
   onClose(): void;
   onAll(): void;
@@ -361,8 +371,10 @@ function DetailCard({
           <X aria-hidden size={30} />
         </button>
       </div>
-      {/* The name exactly as stored. The breadcrumb already names the country, so only the state is added. */}
-      <h2 className="mt-1 text-headline text-ink">{item.name}</h2>
+      {/* The name as stored, less a "(USA)" the breadcrumb already says. Only the state is added. */}
+      <h2 className="mt-1 text-headline text-ink" data-testid="map-card-title">
+        {shownName(item, country)}
+      </h2>
       {item.state && item.state !== item.name && (
         <p className="mt-1 font-display text-title text-accent-ink" data-testid="map-card-region">
           {item.state}
@@ -711,7 +723,7 @@ export function MapScene({
         if (home && topState) {
           goScope({ country: home, state: topState.name }, { byTour: true });
           if (!(await wait(quick ? 600 : 2400))) return;
-          // Until the coordinates are surveyed, several centres are stored at one rounded point. The
+          // Some centres share one stored point (both Senganoor rows, geocoded only to the village). The
           // tour passes over those, so the stop it shows is a single clear lamp.
           const shared = (item: MapItem) =>
             current.items.some((o) => o !== item && o.coords[0] === item.coords[0] && o.coords[1] === item.coords[1]);
@@ -1036,7 +1048,7 @@ export function MapScene({
             ) : (
               <>
                 {switcher}
-                <Directory items={scoped} selectedId={selectedId} onPick={(id) => select(id)} />
+                <Directory items={scoped} selectedId={selectedId} country={scope.country} onPick={(id) => select(id)} />
               </>
             )}
           </section>
@@ -1097,6 +1109,7 @@ export function MapScene({
             <DetailCard
               key={selected.id}
               item={selected}
+              country={scope.country}
               groupCount={groupCount}
               onClose={() => select(null)}
               onAll={() => setMode('directory')}
@@ -1117,7 +1130,7 @@ export function MapScene({
                   <X aria-hidden size={30} />
                 </button>
               </div>
-              <Directory items={crowd} selectedId={null} onPick={(id) => select(id)} />
+              <Directory items={crowd} selectedId={null} country={null} onPick={(id) => select(id)} />
             </aside>
           )}
 
@@ -1149,7 +1162,7 @@ export function MapScene({
               data-map-obstacle=""
             >
               <FlameMark size={22} />
-              {t('map.nearest', { name: nearest.name })}
+              {t('map.nearest', { name: shownName(nearest, scope.country) })}
               <ArrowRight aria-hidden size={24} />
             </button>
           )}
