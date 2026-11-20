@@ -26,7 +26,7 @@
 | 5.9 UX review | First round done (`docs/reviews/ux-*`); every P1 and all but two P2s fixed. Deferred: moving Home/Map/Contrast (measure reach on the panel), wider gaps between QR codes (test with phones) |
 | 7.1 Kiosk launcher | Server tested; start and auto-start scripts syntax-checked only (`kiosk/`) |
 | 4.2 Geodata | Done: boundary tests pass; India outline signed off by the owner (2026-11-20) |
-| 4.3 Geocoding | Approved by the owner (2026-11-20); in progress |
+| 4.3 Geocoding | Done: 53 of 57 geocoded (OpenStreetMap), all unverified. Owner to check pins with `npm run geo:review` (start with "Check first": Chitradurga, Hosakote, Kolar, Fiji, Chaitanya Kuteeram). Open: on-screen OpenStreetMap credit; map zoom limit 9.2 vs about 10.8 to split close Chennai centres |
 | 1.6 Copy marked needsReview | Accepted by the owner as drafted (2026-11-20); flags in `npm run content:build` remain listed for reference |
 | 6.1-6.3 Audio, video, generated art | Last phase, by owner decision: needs audio files, footage and an OpenAI API key from the owner |
 | 7.2-7.3 PWA, soak, release | Not started |
