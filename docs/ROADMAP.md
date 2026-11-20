@@ -14,7 +14,7 @@
 | 1.5 Content verification | First independent pass found no wrong facts; editorial fixes applied (`docs/reviews/content-2026-11-19.md`) |
 | 2.1 Photo catalogue | Done: 322 images, 256 unique (`scripts/assets/catalogue_photos.py`) |
 | 3.1 Token contract | Done (`docs/tokens.md`) |
-| 2.2 Photo selection | 72 of 108 slots filled as drafts; captions and selections await owner approval; 36 need originals |
+| 2.2 Photo selection | 72 of 108 slots filled as drafts. Owner approval of selections and captions is roadmap task 2.5 (later) |
 | 2.3 Media pipeline | Done (`build_derivatives.py`, manifest, `<Media>`) |
 | 3.2 Moodboards | Owner chose Sanctum Lamplight |
 | 3.3 Theme | Implemented; specimen at `?spike=theme`; untested on the real display in daylight |
@@ -25,9 +25,10 @@
 | 5.2-5.8 Chapters | Built: 38 spine beats, 15 branch pages; audit passes on every screen |
 | 5.9 UX review | First round done (`docs/reviews/ux-*`); every P1 and all but two P2s fixed. Deferred: moving Home/Map/Contrast (measure reach on the panel), wider gaps between QR codes (test with phones) |
 | 7.1 Kiosk launcher | Server tested; start and auto-start scripts syntax-checked only (`kiosk/`) |
-| 4.2 Geodata | Done: boundary tests pass; `.cache/geo/india-check.png` awaits owner sign-off |
-| 4.3 Geocoding | Not started: needs owner approval to send the printed addresses to a geocoder |
-| 6.1-6.3 Audio, video, generated art | Not started: needs files (audio, footage) or an API key from the owner |
+| 4.2 Geodata | Done: boundary tests pass; India outline signed off by the owner (2026-11-20) |
+| 4.3 Geocoding | Approved by the owner (2026-11-20); in progress |
+| 1.6 Copy marked needsReview | Accepted by the owner as drafted (2026-11-20); flags in `npm run content:build` remain listed for reference |
+| 6.1-6.3 Audio, video, generated art | Last phase, by owner decision: needs audio files, footage and an OpenAI API key from the owner |
 | 7.2-7.3 PWA, soak, release | Not started |
 
 Corrections to the plan found on the way: the Completed Works table has 50 rows, not 54; the Survey of India district file has 37 Tamil Nadu districts (Mayiladuthurai not yet separate); the book's "Contact Us" page lists four offices.
@@ -110,6 +111,7 @@ Each task is a separate, reviewable commit or PR. Tasks marked (you) need your i
 - 2.2 Curated shortlist of about 150-250 images with captions and focal points; you approve via a contact-sheet page (you).
 - 2.3 Derivatives, manifest, `<Media>` component and placeholder system; replace the `unnamed (N).jpg` set.
 - 2.4 `generate-asset` script and prompt library (run later, when you supply the API key).
+- 2.5 Owner photo pass (later): approve or replace the 72 draft selections and their captions, identify people where captions are blank, and supply originals for the 36 placeholder slots (pp. 83-86 student programmes, small collage tiles, the GOD and Gopa Kuteeram emblems). The asset-curator agent's notes in `content/assets.curation.yaml` say what each slot needs (you).
 
 **Phase 3: Theme**
 - 3.1 Token contract (names and roles) so other work is not blocked.
@@ -129,7 +131,7 @@ Each task is a separate, reviewable commit or PR. Tasks marked (you) need your i
 - 5.2-5.8 Chapters 1 to 7 in order, with galleries, lightbox, counters, and the renovation and patasala timelines.
 - 5.9 Whole-journey UX review and fixes.
 
-**Phase 6: Media**
+**Phase 6: Media** (done last, by owner decision)
 - 6.1 Ambient audio with mute control and auto-reset on idle (you supply audio).
 - 6.2 Video slots in attract and chapters (you supply footage).
 - 6.3 Generate and approve illustrative assets; swap placeholders (you).
