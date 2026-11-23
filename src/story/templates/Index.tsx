@@ -23,6 +23,20 @@ import type { IndexItem, IndexProps } from '../types.ts';
 /** The picture of a card: one fixed height for the whole grid, whatever the title beneath it runs to. */
 const CARD_PICTURE = { width: 300, height: 240 };
 
+/** A card of the grid: a button when it opens something, plain when it is only read. */
+function GridCard({ item, onPress, children }: { item: IndexItem; onPress: (target: NonNullable<IndexItem['target']>) => void; children: React.ReactNode }) {
+  if (!item.target) return <div className={`${card} w-full text-left`}>{children}</div>;
+  return (
+    <button
+      type="button"
+      onClick={() => onPress(item.target!)}
+      className={`${card} w-full text-left transition-[transform,background-color,border-color] duration-fast ease-standard active:scale-[0.98] active:border-accent active:bg-surface-tint`}
+    >
+      {children}
+    </button>
+  );
+}
+
 function Grid({ props }: { props: IndexProps }) {
   const { follow } = useStore();
   const items = props.items;
@@ -52,11 +66,7 @@ function Grid({ props }: { props: IndexProps }) {
       >
         {items.map((item, i) => (
           <Rise key={item.id} index={i} className="flex min-h-0">
-            <button
-              type="button"
-              onClick={() => item.target && follow(item.target)}
-              className={`${card} w-full text-left transition-[transform,background-color,border-color] duration-fast ease-standard active:scale-[0.98] active:border-accent active:bg-surface-tint`}
-            >
+            <GridCard item={item} onPress={follow}>
               {item.media ? (
                 <Media
                   id={item.media}
@@ -70,12 +80,14 @@ function Grid({ props }: { props: IndexProps }) {
                   <Niche height={120} />
                 </span>
               )}
-              <span className={`flex shrink-0 flex-col px-4 py-3 ${columns > 5 ? 'h-[150px]' : 'h-[138px]'}`}>
+              <span className={`relative flex shrink-0 flex-col py-3 pr-9 pl-4 ${columns > 5 ? 'h-[150px]' : 'h-[138px]'}`}>
                 <span className="font-display text-body leading-tight font-[560] text-ink">{item.title}</span>
                 {item.subtitle && <span className="mt-1 text-[length:var(--text-label)] leading-snug text-ink-muted">{item.subtitle}</span>}
                 {item.figure && <span className="mt-1 text-[length:var(--text-label)] leading-snug font-semibold text-accent-ink">{glossed(item.figure, 1)}</span>}
+                {/* the sign that the card opens, where every other card of the kiosk carries it */}
+                {item.target && <ChevronRight size={28} className="absolute right-3 bottom-3 text-accent-ink" aria-hidden="true" />}
               </span>
-            </button>
+            </GridCard>
           </Rise>
         ))}
         {tile && (
@@ -124,7 +136,7 @@ function ColumnBody({ item, many }: { item: IndexItem; many: boolean }) {
           {item.list.map((entry) => (
             <span key={entry} className="mb-2.5 flex break-inside-avoid gap-3 text-body leading-snug text-ink">
               <span aria-hidden="true" className="mt-[11px] h-2 w-2 shrink-0 rounded-full bg-accent" />
-              {entry}
+              {glossed(entry, 1)}
             </span>
           ))}
         </span>
@@ -207,8 +219,8 @@ function Columns({ props }: { props: IndexProps }) {
                     {body}
                   </button>
                 ) : (
-                  // only read: a quiet edge, no chevron
-                  <div className={`${shell} ${pictured ? 'border-line' : ''}`}>
+                  // only read: a quiet edge, flat on the stage, no chevron
+                  <div className={`${shell} ${props.items.some((other) => other.target) ? 'border-line! bg-surface! shadow-none!' : pictured ? 'border-line' : ''}`}>
                     {picture}
                     {body}
                   </div>

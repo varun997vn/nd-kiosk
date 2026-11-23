@@ -390,7 +390,7 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
             </button>
             <figcaption className="min-w-0">
               <p className={labelRecipe}>{cap.date}</p>
-              <p className="mt-1 text-[length:var(--text-label)] leading-snug text-ink-muted">{cap.caption}</p>
+              <p className="mt-1 text-[length:var(--text-label)] leading-snug text-ink-muted">{glossed(cap.caption, 1)}</p>
             </figcaption>
           </figure>
         )}

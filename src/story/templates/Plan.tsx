@@ -12,7 +12,7 @@ import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
 import { card, label as labelRecipe } from '../../theme/recipes.ts';
-import { t } from '../content.ts';
+import { glossed, t } from '../content.ts';
 import { BOUNDARY, PLACES, PLAN, type Glyph } from '../data/ashramPlan.ts';
 import { useRemembered, useStore } from '../store.tsx';
 import { BeatHeader, Plate, fitBox, leadsToPage } from '../ui.tsx';
@@ -148,7 +148,7 @@ export function PlanIndex({ props }: { props: IndexProps }) {
               </button>
             );
           })}
-          {props.caption && <p className="absolute right-0 bottom-0 text-[length:var(--text-label)] text-ink-muted">{props.caption}</p>}
+          {props.caption && <p className="absolute right-0 bottom-0 text-[length:var(--text-label)] text-ink-muted">{glossed(props.caption, 1)}</p>}
         </div>
 
         {selected && (
@@ -157,7 +157,7 @@ export function PlanIndex({ props }: { props: IndexProps }) {
             <div className="flex min-h-0 flex-1 flex-col gap-1.5 px-6 pt-4 pb-5">
               <h2 className="text-title leading-tight text-ink">{selected.title}</h2>
               {selected.subtitle && <p className="font-display text-body-lg leading-tight text-accent-ink">{selected.subtitle}</p>}
-              {selected.body && <p className="text-body leading-snug text-ink">{selected.body}</p>}
+              {selected.body && <p className="text-body leading-snug text-ink">{glossed(selected.body, 1)}</p>}
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
                 {leadsToPage(selected.target) && (
                   <Plate onPress={() => go(selected)} trailing={<ChevronRight size={24} aria-hidden="true" />}>

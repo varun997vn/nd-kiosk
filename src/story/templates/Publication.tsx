@@ -10,7 +10,7 @@ import type { CSSProperties } from 'react';
 import { Maximize2 } from 'lucide-react';
 import { Media, isFilled, mediaMeta } from '../../components/ui/Media.tsx';
 import { label as labelRecipe } from '../../theme/recipes.ts';
-import { link as linkOf, publication, t } from '../content.ts';
+import { glossed, link as linkOf, publication, t } from '../content.ts';
 import { useStore } from '../store.tsx';
 import { FactRow, Kicker, PageChip, Rise, fitBox } from '../ui.tsx';
 import { QRTile } from './QRWall.tsx';
@@ -118,7 +118,7 @@ export function PublicationBeat({ props }: { props: PublicationProps; beatId: st
             <Media id={hero} displayWidth={560} displayHeight={540} fit="cover" className="block h-[540px] w-[560px] [&_img]:![object-position:100%_50%]" />
           </button>
           <figcaption className="mt-4 flex items-start justify-between gap-4">
-            <span className="text-[length:var(--text-label)] leading-[var(--text-label--line-height)] text-ink-muted">{mediaMeta(hero).caption}</span>
+            <span className="text-[length:var(--text-label)] leading-[var(--text-label--line-height)] text-ink-muted">{glossed(mediaMeta(hero).caption ?? '', 1)}</span>
             <span className="flex shrink-0 items-center gap-3">
               <PageChip page={rec.page} />
               <Maximize2 size={22} className="text-accent-ink" aria-hidden="true" />

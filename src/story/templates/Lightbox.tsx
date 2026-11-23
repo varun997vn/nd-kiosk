@@ -15,8 +15,9 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Media, mediaMeta } from '../../components/ui/Media.tsx';
+import { MARK_CORNER, SwamijiMark } from '../../components/ui/SwamijiMark.tsx';
 import { buttonIcon, buttonSecondary, label as labelRecipe } from '../../theme/recipes.ts';
-import { link as linkOf, t } from '../content.ts';
+import { glossScope, glossed, link as linkOf, t } from '../content.ts';
 import { motionTokens } from '../motion.ts';
 import { useStore } from '../store.tsx';
 import { fitBox, frameOf } from '../ui.tsx';
@@ -38,6 +39,8 @@ function Frame({ children, label, controls }: { children: React.ReactNode; label
     >
       {/* a touch outside the picture closes */}
       <button type="button" aria-label={t('action.close')} onClick={close} className="absolute inset-0 h-full w-full cursor-default" />
+      {/* the frame covers the top bar, so it carries the portrait itself, at the same corner */}
+      <SwamijiMark className={`${MARK_CORNER} z-10`} />
       {children}
       {/* the way back, within reach: one row where the foot strip is */}
       <div className="absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-5">
@@ -62,6 +65,8 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
   const box = fitBox(id, 1500 - frame.pad, 800 - frame.pad, 1.5, large ? 1.5 : 1.3);
   const page = (step: number) => dispatch({ type: 'lightboxPage', index: (index + step + media.length) % media.length });
   const many = media.length > 1;
+  // The viewer is a screen of its own for the glossary: a caption explains its own terms.
+  glossScope(`lightbox:${id}`);
 
   return (
     <Frame
@@ -96,7 +101,7 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
         </div>
         {(meta.caption || meta.credit) && (
           <figcaption className="mt-5 flex max-w-[1200px] flex-col items-center gap-1 text-center">
-            {meta.caption && <span className="text-body-lg text-ink">{meta.caption}</span>}
+            {meta.caption && <span className="text-body-lg text-ink">{glossed(meta.caption, 1)}</span>}
             {meta.credit && <span className="text-[length:var(--text-label)] text-ink-muted">{meta.credit}</span>}
           </figcaption>
         )}

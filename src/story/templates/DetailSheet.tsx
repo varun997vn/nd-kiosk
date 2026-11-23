@@ -125,7 +125,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                 <div className="flex max-w-[900px] flex-col gap-4">
                   {model.paragraphs.map((p, i) => (
                     <p key={i} className={i === 0 ? 'text-body-lg text-ink' : 'text-body text-ink'}>
-                      {i === 0 ? glossed(p) : p}
+                      {glossed(p)}
                     </p>
                   ))}
                 </div>
@@ -143,7 +143,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block font-display text-title text-accent-ink">{row.label}</span>
-                          <span className="block text-body text-ink">{row.value}</span>
+                          <span className="block text-body text-ink">{glossed(row.value)}</span>
                         </span>
                         {row.page ? <PageChip page={row.page} /> : null}
                         {row.target && <ChevronRight size={30} className="shrink-0 text-accent-ink" aria-hidden="true" />}
@@ -160,7 +160,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                   {section.heading && <Heading>{section.heading}</Heading>}
                   {section.body.map((p) => (
                     <p key={p} className="mb-2 text-body text-ink">
-                      {p}
+                      {glossed(p)}
                     </p>
                   ))}
                   {section.items.length > 0 && (
@@ -168,7 +168,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                       {section.items.map((item) => (
                         <li key={item} className="flex gap-3 text-body text-ink">
                           <span aria-hidden="true" className="mt-[13px] h-2 w-2 shrink-0 rounded-full bg-accent" />
-                          {item}
+                          {glossed(item, 1)}
                         </li>
                       ))}
                     </ul>
@@ -195,7 +195,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
 
             {aside && (
               <aside className="flex w-[470px] shrink-0 flex-col gap-5 border-l border-line pl-10">
-                {model.note && <p className="text-body text-ink-muted">{model.note}</p>}
+                {model.note && <p className="text-body text-ink-muted">{glossed(model.note)}</p>}
                 {model.tags.length > 0 && (
                   <div className="flex flex-wrap gap-2.5">
                     {model.tags.map((tag) => (
@@ -222,7 +222,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                     <p className={labelRecipe}>{t('label.dates')}</p>
                     {model.events.map((event) => (
                       <p key={event.date + event.title} className="mb-1 text-body text-ink">
-                        <span className="font-semibold text-accent-ink [font-feature-settings:'lnum','tnum']">{formatDate(event.date)}</span> {event.title}
+                        <span className="font-semibold text-accent-ink [font-feature-settings:'lnum','tnum']">{formatDate(event.date)}</span> {glossed(event.title, 1)}
                       </p>
                     ))}
                   </div>

@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, Delete, Lock, Unlock } from 'lucide-react';
 import { LampRule, PlinthFrame } from '../components/motifs/index.ts';
+import { MARK_CORNER, SwamijiMark } from '../components/ui/SwamijiMark.tsx';
 import { buttonPrimary } from '../theme/recipes.ts';
 import { t } from './content.ts';
 import { motionTokens } from './motion.ts';
@@ -66,6 +67,7 @@ export function Gateway({ onAuthenticated }: { onAuthenticated: () => void }) {
 
   return (
     <div className="sanctum absolute inset-0 grid place-items-center overflow-hidden [--lamp-x:50%] [--lamp-y:45%]">
+      <SwamijiMark className={MARK_CORNER} />
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: m.base, ease: m.emphasis }}>
         <PlinthFrame size={54}>
           <div className="flex w-[560px] flex-col items-center gap-6 rounded-md border border-line-strong bg-surface-raised px-12 py-10 shadow-3">

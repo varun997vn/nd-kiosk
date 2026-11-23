@@ -1,6 +1,8 @@
 # UI strings. Keys are dotted camelCase; values are what the visitor reads.
 # {n}, {total}, {title} and {count} are filled in by the shell.
 app.title: In the Path of Love
+# The media slot of the portrait of Sri Swamiji at the top-left corner of every screen (not a line of copy).
+app.portrait: sri-swamiji-medallion
 
 # Attract loop
 attract.cta: Touch to explore
@@ -93,7 +95,7 @@ gateway.incorrect: Incorrect passcode. Please try again.
 gateway.clear: Clear
 gateway.backspace: Backspace
 
-# Map scene (src/map). New copy from storyboard 05 (R5.8): awaiting the owner's review.
+# Map scene (src/map). Copy from storyboard 05 (R5.8).
 map.wholeGlobe: Whole globe
 map.zoomIn: Zoom in
 map.zoomOut: Zoom out
@@ -152,26 +154,26 @@ plan.entrance: Entrance
 label.seeAlso: See also
 label.andMore: and {n} more in Read the story
 
-# The frame, after the first UX review (2026-11-19). New copy: awaiting the owner.
+# The frame, after the first UX review (2026-11-19).
 nav.contrastStandard: "Contrast: standard"
 nav.contrastHigh: "Contrast: high"
 nav.allPlaces: All {n} places
-nav.allActivities: All activities
+nav.allActivities: All {n} activities
 action.touchPhoto: Touch a photograph
 label.leadsTo: Leads to
 label.seeAtWork: See these at work
 
-# Second pass on the first UX review (2026-11-19). New copy: awaiting the owner.
+# Second pass on the first UX review (2026-11-19).
 label.programmes: programmes
 
-# Map scene, second pass (UX review of 2026-11-19). New copy: awaiting the owner's review.
+# Map scene, second pass (UX review of 2026-11-19).
 map.nearest: "Nearest centre: {name}"
-map.chips.countries: Countries
-map.chips.states: States
+map.chips.countries: Centres in each country
+map.chips.states: Centres in each state
 map.place.southPacific: South Pacific Ocean
 map.static.view: Map of the centres, a still picture
 
-# Clarity pass of 2026-11-23: every figure says what it counts. New copy: awaiting the owner.
+# Clarity pass of 2026-11-23: every figure says what it counts.
 label.vedaSchools: Veda schools
 label.templeWorks: completed works
 label.placesInAshram: places in the ashram
@@ -186,4 +188,6 @@ label.campsSince: Medical camps since {year}
 map.card.next: Next centre
 mapStop.byCountry: Centres in each country
 garland.choose: Festivals celebrated at
+# The wording of this note still awaits confirmation by someone who knows the
+# 80G and FCRA registrations (owner's approval list of 2026-11-23, section 3).
 trusts.tagNote: "80G exempted: donations qualify for income-tax deduction in India. FCRA approved: registered to receive contributions from foreign sources."

@@ -13,6 +13,7 @@ import { AnimatePresence, animate, motion, useMotionValue, useTransform } from '
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Contrast, Globe2, Home, RotateCcw } from 'lucide-react';
 import { FLAME_BODY } from '../components/motifs/Flame.tsx';
 import { FlameMark } from '../components/motifs/index.ts';
+import { SwamijiMark } from '../components/ui/SwamijiMark.tsx';
 import { buttonPrimary, buttonSecondary, label as labelRecipe } from '../theme/recipes.ts';
 import { chapters, glossScope, t } from './content.ts';
 import { hasStory } from './detail.ts';
@@ -48,7 +49,8 @@ function TopBar() {
   return (
     <header className="absolute inset-x-0 top-0 z-20 flex h-[84px] items-center gap-7 border-b border-line-strong bg-surface-sunk pr-12 pl-9">
       <p className="flex items-center gap-3.5 font-display text-title font-[560] text-ink">
-        <FlameMark size={26} />
+        {/* the portrait every screen carries at this corner */}
+        <SwamijiMark />
         {t('app.title')}
       </p>
       {/* the rail, 60 px below, says which chapter this is: the bar does not say it again */}
@@ -215,6 +217,24 @@ function Foot({ current }: { current: Beat }) {
                   />
                 </button>
               </li>
+            ))}
+          </ol>
+        )}
+        {at.branch && at.cards && (
+          // One mark for each card of the index this page hangs from. A ring is a card told on the
+          // main path: Next passes over it, and the count is seen to skip it. Read, not touched.
+          <ol className="mr-2 flex items-center gap-2.5" aria-hidden="true">
+            {at.cards.map((c, i) => (
+              <li
+                key={c.id}
+                className={`block rounded-full ${
+                  i === at.index
+                    ? 'h-5 w-5 bg-accent outline outline-2 outline-offset-[3px] outline-highlight'
+                    : c.page
+                      ? 'h-3 w-3 bg-ornament'
+                      : 'h-3 w-3 border-2 border-ornament'
+                }`}
+              />
             ))}
           </ol>
         )}

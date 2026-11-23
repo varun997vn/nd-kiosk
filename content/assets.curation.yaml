@@ -124,13 +124,13 @@
   notes: Used by bhagavata-bhavanam.
 
 - id: bodhendral-oushadalayam-building
-  subject: The Bhagavan Nama Bodhendral Oushadalayam building seen from the road, with a pandal beside it
+  subject: The Bhagavan Nama Bodhendral Oushadalaya building seen from the road, with a pandal beside it
   source: pdf:p064-x371.jpg
-  caption: Bhagavan Nama Bodhendral Oushadalayam, Govindapuram
+  caption: Bhagavan Nama Bodhendral Oushadalaya, Govindapuram
   focal: { x: 0.5, y: 0.45 }
   status: draft
   page: 61
-  notes: Used by health-care. Image is on p. 64. 876x657.
+  notes: Used by health-care. Image is on p. 64. 876x657. The p. 64 caption prints "Bhagavan Nama Bodhendral Oushadalayam"; p. 62 prints "Oushadalaya". The owner chose one spelling on 2026-11-23, "Oushadalaya"; the slot id keeps the earlier form.
 
 - id: chaitanya-kuteeram-satsang
   subject: A discourse in the Chaitanya Kuteeram hall, the speaker seated beside the garlanded deities with devotees in front
@@ -248,9 +248,11 @@
   subject: Vidyarthis and adhyapaks grouped in front of the Sri Premika Vedashramam building in Hyderabad
   source: pdf:p045-x295.jpg
   caption: Sri Premika Vedashramam, Hyderabad
+  # The foot of the photograph carries a phone-camera watermark that p. 45 crops out.
+  trim: { bottom: 0.1 }
   focal: { x: 0.5, y: 0.7 }
   status: draft
-  page: 39
+  page: 45
   notes: Used by veda-patasalas. Image is on p. 45. 900x1200, portrait. The page heading prints 'Telengana' and the body 'Hyderabad, Andhra Pradesh'.
 
 - id: in-the-path-of-love-cover
@@ -682,6 +684,17 @@
   status: draft
   page: 1
   notes: Used by sri-swamiji. 1034x1548 cut-out with a transparent background, which the builder flattens to white (the cover sets it on black). The storyboard asks for a 16:9 crop; a portrait cut-out 1034 px wide is upscaled noticeably there. Identified by the cover, which prints his name beside the portrait.
+
+- id: sri-swamiji-medallion
+  subject: Sri Swamiji, head and shoulders, smiling to his left (the cover photograph, cut out)
+  source: pdf:p001-x102.png
+  caption: HH Maharanyam Sri Sri Muralidhara Swamiji
+  # Head and shoulders of the cover portrait, square, for the round mark at the top-left corner of every screen.
+  trim: { top: 0.07, right: 0.306, bottom: 0.63, left: 0.245 }
+  focal: { x: 0.47, y: 0.22 }
+  status: draft
+  page: 1
+  notes: The same image as sri-swamiji-cover-portrait, which the cover identifies by name. The owner chose it on 2026-11-23 for the portrait shown on every screen (src/components/ui/SwamijiMark.tsx).
 
 - id: sri-swamiji-discourse-night-gathering
   subject: A speaker seen from behind with both arms raised before a vast floodlit night-time gathering

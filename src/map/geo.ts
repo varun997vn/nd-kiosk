@@ -117,7 +117,7 @@ export type Cluster<T extends Placed> = {
  */
 export const CLUSTER_RADIUS = 72;
 
-/** Greedy clustering in screen space at one zoom. 57 points: no index needed. */
+/** Greedy clustering in screen space at one zoom. 56 points: no index needed. */
 export function clusterAt<T extends Placed>(items: T[], zoom: number, radius = CLUSTER_RADIUS): Cluster<T>[] {
   const scale = TILE * 2 ** zoom;
   const groups: { x: number; y: number; members: T[] }[] = [];

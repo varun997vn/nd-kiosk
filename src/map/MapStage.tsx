@@ -1000,7 +1000,8 @@ function createStage(
         const p = screen(label.coords);
         if (!inRect(p, viewport, 30 * k)) continue;
         if (kind === 'state' && shown.has(`caption:${label.text}`)) continue;
-        if (kind === 'district' && spoken.has(label.text.toLowerCase())) continue;
+        // a district is known by its bare name (its label reads "Chennai District")
+        if (kind === 'district' && spoken.has(label.id.replace(/^district:/, '').toLowerCase())) continue;
         if (kind === 'country' || kind === 'home' || kind === 'home-small') {
           // No country name where the selected centre already says it.
           if (selected && (selected.name.toLowerCase() === label.text.toLowerCase() || soleOfCountry === label.text)) continue;

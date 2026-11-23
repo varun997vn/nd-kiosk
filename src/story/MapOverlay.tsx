@@ -13,6 +13,7 @@
  */
 import { Suspense } from 'react';
 import { createPortal } from 'react-dom';
+import { MARK_CORNER, SwamijiMark } from '../components/ui/SwamijiMark.tsx';
 import { t } from './content.ts';
 import { MapScene } from './mapScene.ts';
 import { useStore } from './store.tsx';
@@ -22,7 +23,14 @@ export function MapOverlay() {
   if (!state.map) return null;
   return createPortal(
     <div className="lamp-raise fixed inset-0 z-50 bg-[var(--map-ocean)]" data-map-overlay>
-      <Suspense fallback={<p className="grid h-full place-items-center text-body-lg text-ink-muted">{t('map.loading')}</p>}>
+      <Suspense
+        fallback={
+          <>
+            <SwamijiMark className={MARK_CORNER} />
+            <p className="grid h-full place-items-center text-body-lg text-ink-muted">{t('map.loading')}</p>
+          </>
+        }
+      >
         <MapScene
           onExit={() => dispatch({ type: 'closeMap' })}
           focusCentreId={state.map.centreId}

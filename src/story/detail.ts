@@ -118,9 +118,14 @@ export function sheetModel(ref: DetailRef): SheetModel {
       const c = centre(ref.id);
       return {
         ...empty(c.name),
-        subtitle: [c.state, c.country].filter(Boolean).join(', '),
-        // Where the book prints no address (or a wrong one) nothing is put in its place.
+        // What the place is, in the book's own words (p. 75): every centre in the directory is a Namadwaar.
+        kicker: feature('namadwaar').title,
+        // a country or state the name already says is not said again beneath it ("Fiji", "Atlanta (USA)")
+        subtitle: [c.state, c.country].filter((part): part is string => !!part && !c.name.includes(part)).join(', ') || undefined,
+        paragraphs: [feature('namadwaar').standfirst],
+        // Where the book prints no address nothing is put in its place: the sheet says so.
         facts: c.address ? [{ label: t('label.address'), value: c.address }] : [],
+        note: c.address ? undefined : t('map.card.noAddress'),
         pages: [c.page],
         mapCentreId: c.id,
       };

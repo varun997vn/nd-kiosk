@@ -207,7 +207,7 @@ export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption 
       <Media id={id} displayWidth={box.width} displayHeight={box.height} className={`block h-[var(--h)] w-[var(--w)] ${round ? 'rounded-full' : ''}`} />
     </span>
   );
-  const text = caption && meta.filled ? meta.caption : null;
+  const text = caption && meta.filled && meta.caption ? glossed(meta.caption, 1) : null;
   return (
     <figure className={`shrink-0 ${className}`} style={{ width: box.width + frame.pad }}>
       <button

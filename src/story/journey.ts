@@ -302,6 +302,7 @@ function chapterTwo(): Beat[] {
       id: '2.3',
       chapter: c.id,
       title: section(ashram.id, 3).heading,
+      returnLabel: t('nav.allPlaces', { n: plan.length }),
       template: 'Index',
       props: {
         layout: 'plan',
@@ -521,7 +522,7 @@ function chapterFour(): Beat[] {
       id: '4.2',
       chapter: c.id,
       title: need(copy(c.id, 'at-a-glance').headline, 'copy at-a-glance'),
-      returnLabel: t('nav.allActivities'),
+      returnLabel: t('nav.allActivities', { n: cards.length }),
       // Its branch pages are activities, not places: "4 of 5", not "Place 4 of 5".
       noun: 'item',
       template: 'Index',
@@ -1057,10 +1058,25 @@ export function previousStep(from: Beat): Step {
   return { beatId: previous.id, kind: previous.chapter === from.chapter ? 'beat' : 'chapter', title: previous.title };
 }
 
-/** Position for the progress row: a spine beat within its chapter, a branch page among its siblings. */
-export function progress(of: Beat): { index: number; total: number; siblings: Beat[]; branch: boolean } {
-  const siblings = of.branchOf ? branchesOf(of.branchOf) : spineOf(of.chapter);
-  return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: !!of.branchOf };
+/**
+ * Position for the progress row. A spine beat is counted within its chapter.
+ * A branch page is counted among the cards of its Index, in the order the
+ * cards are drawn there: the fourth of ten places says "Place 4 of 10", the
+ * same ten its way back names ("All 10 places"), whether or not the other
+ * cards have branch pages of their own.
+ */
+export function progress(of: Beat): { index: number; total: number; siblings: Beat[]; branch: boolean; cards?: { id: string; page: boolean }[] } {
+  if (!of.branchOf) {
+    const siblings = spineOf(of.chapter);
+    return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: false };
+  }
+  const siblings = branchesOf(of.branchOf);
+  const cards = (beat(of.branchOf).props as { items?: { id: string }[] }).items ?? [];
+  const card = cards.findIndex((item) => pageOfFeature.get(item.id) === of.id);
+  if (card < 0) return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: true };
+  // which cards have a page in this walk: the others are told on the main path, and Next passes over them
+  const walked = new Set(siblings.map((b) => b.id));
+  return { index: card, total: cards.length, siblings, branch: true, cards: cards.map((item) => ({ id: item.id, page: walked.has(pageOfFeature.get(item.id) ?? '') })) };
 }
 
 /** For tooling (scripts/shots.mjs, scripts/audit.mjs): every address ?beat= accepts. */

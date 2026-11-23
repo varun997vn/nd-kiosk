@@ -1,0 +1,22 @@
+{
+ "width": 1034,
+ "height": 1548,
+ "variants": [
+  {
+   "width": 480,
+   "height": 719
+  },
+  {
+   "width": 960,
+   "height": 1437
+  },
+  {
+   "width": 1034,
+   "height": 1548
+  }
+ ],
+ "alpha": true,
+ "blur": null,
+ "dominant": null,
+ "sourceHash": "310dd3b3f5cbe1d1"
+}

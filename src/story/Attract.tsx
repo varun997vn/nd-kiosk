@@ -12,6 +12,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FlameMark, LampRule, MantraWeave, StandingLamp } from '../components/motifs/index.ts';
 import { Media, isFilled } from '../components/ui/Media.tsx';
+import { MARK_CORNER, SwamijiMark } from '../components/ui/SwamijiMark.tsx';
 import { label as labelRecipe } from '../theme/recipes.ts';
 import { enterKioskMode } from '../lib/kioskRuntime.js';
 import { centreCountries, centres, chapters, feature, formatNumber, t } from './content.ts';
@@ -74,7 +75,13 @@ function cards(): Card[] {
       needs: [],
       render: () => (
         <div className="relative isolate flex h-full flex-col items-center justify-center pb-40 text-center">
-          <MantraWeave fade="none" mask="linear-gradient(to right, #000 0%, transparent 20%, transparent 80%, #000 100%)" strength={0.1} />
+          {/* the weave stands clear of the lines of the Name and of the portrait at the corner: nothing is laid across the Name */}
+          <MantraWeave
+            fade="none"
+            mask="linear-gradient(to right, #000 0%, transparent 20%, transparent 80%, #000 100%), radial-gradient(circle at 70px 42px, transparent 0, transparent 110px, #000 190px)"
+            strength={0.1}
+            className="[mask-composite:intersect]"
+          />
           {lines.map((line, i) => (
             <motion.p
               key={line}
@@ -189,6 +196,8 @@ export function Attract() {
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && begin()}
       className="sanctum absolute inset-0 overflow-hidden [--lamp-x:68%] [--lamp-y:40%]"
     >
+      {/* the portrait every screen carries, at the corner it has in the journey's top bar; it does not drift with the cards */}
+      <SwamijiMark className={`${MARK_CORNER} z-10`} />
       <div className="absolute inset-0" style={{ transform: `translate(${dx}px, ${dy}px)` }}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

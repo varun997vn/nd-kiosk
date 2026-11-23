@@ -28,6 +28,7 @@ import { ArrowLeft, ArrowRight, ChevronRight, Contrast, Globe as GlobeIcon, Home
 import { QRCodeSVG } from 'qrcode.react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FlameMark } from '../components/motifs/index.ts';
+import { SwamijiMark } from '../components/ui/SwamijiMark.tsx';
 import {
   buttonIcon,
   buttonPrimary,
@@ -37,6 +38,7 @@ import {
   sourcePill,
 } from '../theme/recipes.ts';
 import { debug } from '../debug.ts';
+import { glossScope, glossed } from '../glossary.ts';
 import type { LonLat } from './geo.ts';
 import { buildPlaceLabels, COUNTRY_ISO } from './labels.ts';
 import { MapStage, type MapStageHandle, type StageContent, type StagePadding, type StageStart, type StageView } from './MapStage.tsx';
@@ -182,6 +184,9 @@ const chip =
   'duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint ' +
   'aria-pressed:border-highlight aria-pressed:bg-surface-tint';
 
+/** "44 centres", "1 centre": a count with what it counts. */
+const countOf = (n: number) => `${n} ${t(n === 1 ? 'label.centre' : 'label.centres')}`;
+
 /** Above this many characters a name does not sit beside its count in a half-width chip. */
 const HALF_CHIP_CHARS = 11;
 
@@ -296,7 +301,7 @@ function Directory({
                 className={`${labelRecipe} sticky top-0 z-10 flex items-center justify-between border-b border-line bg-surface-raised py-2.5`}
               >
                 <span>{group.title}</span>
-                <span className={sourcePill}>{group.items.length}</span>
+                <span className={sourcePill}>{countOf(group.items.length)}</span>
               </h3>
             )}
             <ul>
@@ -872,6 +877,9 @@ export function MapScene({
       ? { kind: 'region', scope }
       : { kind: 'world', center: overseasRest.current ? abroad?.front : undefined };
 
+  // Each view of the panel is one screen for the glossary: a term is explained once in it.
+  glossScope(`map:${place ?? ''}`);
+
   const section = (children: ReactNode) => <div className="border-t border-line pt-4">{children}</div>;
 
   /** The plate that switches the list and the chips sits directly above what it switches. */
@@ -962,13 +970,14 @@ export function MapScene({
 
           {/* Left panel: where you are, what it is, and the ways in. */}
           <section
-            className={`${panel} pointer-events-auto absolute flex flex-col gap-3.5 px-7 pb-6 pt-5 shadow-3`}
+            className={`${panel} pointer-events-auto absolute flex flex-col gap-3.5 px-7 pb-6 pt-2.5 shadow-3`}
             style={{ left: EDGE, top: EDGE, width: PANEL_W, height: CANVAS_H - EDGE - FOOT_H - GAP }}
             data-testid="map-panel"
             data-map-obstacle=""
           >
-            <nav className="-mb-1.5 flex min-h-16 flex-wrap items-center" aria-label={t('map.crumb.label')} data-testid="map-crumbs">
+            <nav className="-mb-4 flex min-h-16 items-center" aria-label={t('map.crumb.label')} data-testid="map-crumbs">
               <FlameMark size={22} className="mr-2.5" />
+              <span className="flex min-w-0 flex-wrap items-center">
               {crumbs.map((crumb, i) => {
                 const current = i === crumbs.length - 1;
                 return (
@@ -990,18 +999,26 @@ export function MapScene({
                   </span>
                 );
               })}
+              </span>
             </nav>
 
             <header>
-              <h1 className="flex items-baseline gap-4 text-headline text-ink" data-testid="map-headline">
-                <span className="min-w-0">{place ?? layer.headline}</span>
-                {place && (
-                  <span className="font-display text-accent-ink" style={{ fontFeatureSettings: '"lnum", "tnum"' }} data-testid="map-count">
-                    {scoped.length}
-                  </span>
-                )}
-              </h1>
-              {mode === 'overview' && standfirst && <p className="mt-2 text-body text-ink">{standfirst}</p>}
+              {/* the portrait every screen carries, beside the title so it never moves as the breadcrumb grows */}
+              <div className="flex items-start gap-3.5">
+                <SwamijiMark />
+                <div className="min-w-0">
+                  <h1 className="text-headline text-ink" data-testid="map-headline">
+                    {place ?? layer.headline}
+                  </h1>
+                  {/* a count never stands without what it counts: "44 centres" */}
+                  {place && (
+                    <p className="font-display text-title font-[560] text-accent-ink" style={{ fontFeatureSettings: '"lnum", "tnum"' }} data-testid="map-count">
+                      {countOf(scoped.length)}
+                    </p>
+                  )}
+                </div>
+              </div>
+              {mode === 'overview' && standfirst && <p className="mt-2 text-body text-ink">{glossed(standfirst, 1)}</p>}
             </header>
 
             {mode === 'overview' ? (

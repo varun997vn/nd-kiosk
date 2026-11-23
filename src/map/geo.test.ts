@@ -29,12 +29,12 @@ describe('clustering', () => {
     }
   });
 
-  it('treats the two Senganoor rows as co-located, so they are fanned out, not zoomed apart', () => {
-    const pair = centres.filter((c) => c.id.startsWith('senganoor'));
+  it('treats two centres stored at one point as co-located, so they are fanned out, not zoomed apart', () => {
+    const pair = centres.filter((c) => c.id === 'kalyanasrinivasa' || c.id === 'malaipattu');
     expect(pair).toHaveLength(2);
     expect(coLocated(pair, MAX_ZOOM)).toBe(true);
-    const own = clusterAt(centres, 10.5).find((c) => c.members.some((m) => m.id === 'senganoor1'));
-    expect(own?.members.map((m) => m.id).sort()).toEqual(['senganoor1', 'senganoor2']);
+    const own = clusterAt(centres, 10.5).find((c) => c.members.some((m) => m.id === 'malaipattu'));
+    expect(own?.members.map((m) => m.id).sort()).toEqual(['kalyanasrinivasa', 'malaipattu']);
   });
 
   it('does not call centres a town apart co-located', () => {

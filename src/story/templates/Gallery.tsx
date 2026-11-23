@@ -76,7 +76,7 @@ function Programme({ f }: { f: Feature }) {
           <div key={s.heading} className="border-t border-line pt-3">
             <p className={labelRecipe}>{s.heading}</p>
             {/* read, not touched: a run of words, never pills */}
-            <p className="mt-1 max-w-[540px] text-body text-ink">{s.items.join(' · ')}</p>
+            <p className="mt-1 max-w-[540px] text-body text-ink">{glossed(s.items.join(' · '))}</p>
           </div>
         ))}
 

@@ -121,7 +121,7 @@ export function buildPlaceLabels(layer: MapLayer, places: Places | null): PlaceL
     if (places) {
       // Names exactly as the Survey of India data gives them.
       for (const s of places.states) add(`state:${s.name}`, s.name, 'state', { coords: s.point }, STATE_NAMES_FROM, 99);
-      for (const d of places.districts) add(`district:${d.name}`, d.name, 'district', { coords: d.point }, DISTRICT_NAMES_FROM, 99);
+      for (const d of places.districts) add(`district:${d.name}`, t('label.district', { name: d.name }), 'district', { coords: d.point }, DISTRICT_NAMES_FROM, 99);
     }
   }
 
