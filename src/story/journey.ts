@@ -813,7 +813,8 @@ function chapterSix(): Beat[] {
             title: s.heading,
             body: s.body[0],
             media: strandMedia[i],
-            target: to ? toBeat(to) : undefined,
+            // A strand with no beat of its own opens its section of the story, so every card answers a touch.
+            target: to ? toBeat(to) : { to: 'detail', ref: { kind: 'feature', id: dharma.id, section: i } },
             leadsTo: to ? strandLeadsTo[to] : undefined,
           };
         }),
@@ -1060,23 +1061,14 @@ export function previousStep(from: Beat): Step {
 
 /**
  * Position for the progress row. A spine beat is counted within its chapter.
- * A branch page is counted among the cards of its Index, in the order the
- * cards are drawn there: the fourth of ten places says "Place 4 of 10", the
- * same ten its way back names ("All 10 places"), whether or not the other
- * cards have branch pages of their own.
+ * A branch page is counted among the pages Next walks from its Index: the
+ * first of eight says "Place 1 of 8" and the next "Place 2 of 8", with no
+ * number passed over. (The Index may show more cards than that: a card told
+ * on the main path has no branch page, and its way back still names them all.)
  */
-export function progress(of: Beat): { index: number; total: number; siblings: Beat[]; branch: boolean; cards?: { id: string; page: boolean }[] } {
-  if (!of.branchOf) {
-    const siblings = spineOf(of.chapter);
-    return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: false };
-  }
-  const siblings = branchesOf(of.branchOf);
-  const cards = (beat(of.branchOf).props as { items?: { id: string }[] }).items ?? [];
-  const card = cards.findIndex((item) => pageOfFeature.get(item.id) === of.id);
-  if (card < 0) return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: true };
-  // which cards have a page in this walk: the others are told on the main path, and Next passes over them
-  const walked = new Set(siblings.map((b) => b.id));
-  return { index: card, total: cards.length, siblings, branch: true, cards: cards.map((item) => ({ id: item.id, page: walked.has(pageOfFeature.get(item.id) ?? '') })) };
+export function progress(of: Beat): { index: number; total: number; siblings: Beat[]; branch: boolean } {
+  const siblings = of.branchOf ? branchesOf(of.branchOf) : spineOf(of.chapter);
+  return { index: siblings.findIndex((b) => b.id === of.id), total: siblings.length, siblings, branch: !!of.branchOf };
 }
 
 /** For tooling (scripts/shots.mjs, scripts/audit.mjs): every address ?beat= accepts. */

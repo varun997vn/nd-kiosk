@@ -42,13 +42,13 @@ function Frame({ children, label, controls }: { children: React.ReactNode; label
       {/* the frame covers the top bar, so it carries the portrait itself, at the same corner */}
       <SwamijiMark className={`${MARK_CORNER} z-10`} />
       {children}
-      {/* the way back, within reach: one row where the foot strip is */}
-      <div className="absolute inset-x-0 bottom-5 z-10 flex items-center justify-center gap-5">
-        {controls}
-        <button type="button" className={buttonSecondary} onClick={close}>
-          <X size={26} aria-hidden="true" />
+      {/* the way back where it is on every page and every overlay: the foot, on the left */}
+      <div className="absolute right-0 bottom-3 left-rail z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-edge">
+        <button type="button" className={`${buttonSecondary} justify-self-start`} onClick={close}>
+          <X size={24} aria-hidden="true" />
           {t('action.close')}
         </button>
+        <div className="flex items-center gap-5">{controls}</div>
       </div>
     </motion.div>
   );
@@ -74,14 +74,14 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
       controls={
         many && (
           <>
-            <button type="button" className={`${buttonIcon} h-[72px] w-[72px]`} aria-label={t('action.previousPhoto')} onClick={() => page(-1)}>
-              <ChevronLeft size={32} aria-hidden="true" />
+            <button type="button" className={buttonIcon} aria-label={t('action.previousPhoto')} onClick={() => page(-1)}>
+              <ChevronLeft size={28} aria-hidden="true" />
             </button>
-            <span className={`${labelRecipe} min-w-[230px] text-center [font-feature-settings:'lnum','tnum']`}>
+            <span className={`${labelRecipe} min-w-58 text-center numerals`}>
               {t('label.photoOf', { n: index + 1, total: media.length })}
             </span>
-            <button type="button" className={`${buttonIcon} mr-6 h-[72px] w-[72px]`} aria-label={t('action.nextPhoto')} onClick={() => page(1)}>
-              <ChevronRight size={32} aria-hidden="true" />
+            <button type="button" className={buttonIcon} aria-label={t('action.nextPhoto')} onClick={() => page(1)}>
+              <ChevronRight size={28} aria-hidden="true" />
             </button>
           </>
         )
@@ -100,9 +100,9 @@ export function Lightbox({ media, index }: { media: string[]; index: number }) {
           <Media key={id} id={id} displayWidth={box.width} displayHeight={box.height} className="lamp-raise block h-[var(--h)] w-[var(--w)]" />
         </div>
         {(meta.caption || meta.credit) && (
-          <figcaption className="mt-5 flex max-w-[1200px] flex-col items-center gap-1 text-center">
+          <figcaption className="mt-5 flex max-w-300 flex-col items-center gap-1 text-center">
             {meta.caption && <span className="text-body-lg text-ink">{glossed(meta.caption, 1)}</span>}
-            {meta.credit && <span className="text-[length:var(--text-label)] text-ink-muted">{meta.credit}</span>}
+            {meta.credit && <span className="text-caption text-ink-muted">{meta.credit}</span>}
           </figcaption>
         )}
       </figure>
@@ -118,11 +118,11 @@ export function QRLightbox({ linkId }: { linkId: string }) {
   const link = linkOf(linkId);
   return (
     <Frame label={link.label}>
-      <div className="relative z-10 flex items-center justify-center gap-16 px-16">
+      <div className="relative z-10 flex items-center justify-center gap-16 px-edge">
         <div className="shrine shrink-0">
           <QRCode linkId={linkId} size={640} />
         </div>
-        <div className="flex w-[560px] flex-col gap-4">
+        <div className="flex w-140 flex-col gap-4">
           <p className={labelRecipe}>{t('label.scan')}</p>
           <h2 className="text-display-lg text-ink">{link.label}</h2>
           <p className="text-body-lg text-ink">{link.caption}</p>

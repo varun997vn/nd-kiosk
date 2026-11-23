@@ -70,7 +70,7 @@ export function Gateway({ onAuthenticated }: { onAuthenticated: () => void }) {
       <SwamijiMark className={MARK_CORNER} />
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: m.base, ease: m.emphasis }}>
         <PlinthFrame size={54}>
-          <div className="flex w-[560px] flex-col items-center gap-6 rounded-md border border-line-strong bg-surface-raised px-12 py-10 shadow-3">
+          <div className="flex w-140 flex-col items-center gap-6 rounded-md border border-line-strong bg-surface-raised p-edge shadow-3">
             <div
               className={`grid h-20 w-20 place-items-center rounded-full border-2 ${
                 isSuccess ? 'border-nature text-nature' : 'border-accent text-accent-ink'
@@ -82,21 +82,21 @@ export function Gateway({ onAuthenticated }: { onAuthenticated: () => void }) {
             <div className="text-center">
               <h1 className="text-headline text-ink">{t('app.title')}</h1>
               <p className="mt-2 text-body text-ink-muted">{t('gateway.prompt')}</p>
-              <LampRule className="mx-auto mt-3 w-[260px]" />
+              <LampRule className="mx-auto mt-3 w-65" />
             </div>
 
             <form onSubmit={handleSubmit} className="flex w-full flex-col gap-5">
               {/* the passcode as dots: there is no keyboard on the kiosk */}
               <div
                 aria-live="polite"
-                className={`flex h-[72px] items-center justify-center gap-3 rounded-md border-2 bg-surface-sunk ${error ? 'border-highlight' : 'border-line-strong'}`}
+                className={`flex h-control items-center justify-center gap-3 rounded-md border-2 bg-surface-sunk ${error ? 'border-highlight' : 'border-line-strong'}`}
               >
                 {password.split('').map((_, i) => (
                   <span key={i} className="h-4 w-4 rounded-full bg-ink" />
                 ))}
               </div>
 
-              <p role="alert" className={`flex min-h-[33px] items-center justify-center gap-2 text-body text-ink ${error ? '' : 'invisible'}`}>
+              <p role="alert" className={`flex min-h-8.25 items-center justify-center gap-2 text-body text-ink ${error ? '' : 'invisible'}`}>
                 <AlertCircle size={22} className="text-highlight" aria-hidden="true" />
                 {t('gateway.incorrect')}
               </p>
@@ -108,7 +108,7 @@ export function Gateway({ onAuthenticated }: { onAuthenticated: () => void }) {
                     type="button"
                     onClick={onClick}
                     aria-label={ariaLabel}
-                    className="grid h-[88px] w-[88px] place-items-center rounded-full border-2 border-line-strong bg-surface-sunk font-display text-title font-[560] text-accent-ink shadow-1 transition-[transform,background-color] duration-fast ease-standard active:scale-[0.96] active:bg-surface-tint"
+                    className="grid size-22 place-items-center rounded-full border-2 border-line-strong bg-surface-sunk font-display text-title font-[560] text-accent-ink shadow-1 transition-[transform,background-color] duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint"
                   >
                     {label}
                   </button>

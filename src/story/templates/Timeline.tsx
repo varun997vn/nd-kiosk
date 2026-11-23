@@ -21,7 +21,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { FlameMark } from '../../components/motifs/index.ts';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
-import { buttonIcon, label as labelRecipe, panel } from '../../theme/recipes.ts';
+import { buttonIcon, caption as captionRecipe, label as labelRecipe, panel, thumb, tile } from '../../theme/recipes.ts';
 import {
   dateParts,
   feature,
@@ -39,7 +39,8 @@ import { workDate } from '../detail.ts';
 import { beatOfFeature } from '../journey.ts';
 import { motionTokens, stagger, STILL } from '../motion.ts';
 import { useRemembered, useStore } from '../store.tsx';
-import { BeatHeader, ChipButton, PageChip, Plate, Scroller } from '../ui.tsx';
+import { Body, Stage } from '../layout.tsx';
+import { BeatHeader, ChipButton, Kicker, PageChip, Plate, Scroller } from '../ui.tsx';
 import type { TimelineProps } from '../types.ts';
 
 /** A lamp on the thread: a brass disc, lit; the selected one wears the flame colour's ring. */
@@ -49,7 +50,7 @@ function Lamp({ selected = false, hollow = false, dim = false, large = false }: 
       aria-hidden="true"
       className={`grid place-items-center rounded-full border-2 transition-[opacity,transform] duration-fast ease-standard ${large ? 'h-14 w-14' : 'h-10 w-10'} ${
         hollow ? 'border-accent bg-surface-raised' : 'border-accent bg-accent'
-      } ${selected ? 'scale-110 outline outline-[3px] outline-offset-[3px] outline-highlight' : ''} ${dim ? 'opacity-30' : ''}`}
+      } ${selected ? 'scale-110 outline-3 outline-offset-3 outline-highlight' : ''} ${dim ? 'opacity-30' : ''}`}
     >
       {hollow && <FlameMark size={20} />}
     </span>
@@ -64,8 +65,8 @@ function DateStack({ date, large = false }: { date: string; large?: boolean }) {
   const p = dateParts(date);
   return (
     <span className="flex flex-col items-center leading-tight">
-      <span className={`font-display text-accent-ink [font-feature-settings:'lnum','tnum'] ${large ? 'text-headline' : 'text-title'}`}>{p.year}</span>
-      <span className="h-[26px] text-[length:var(--text-label)] whitespace-nowrap text-ink-muted">{[p.day, p.month].filter(Boolean).join(' ')}</span>
+      <span className={`font-display text-accent-ink numerals ${large ? 'text-headline' : 'text-title'}`}>{p.year}</span>
+      <span className="h-[26px] text-caption whitespace-nowrap text-ink-muted">{[p.day, p.month].filter(Boolean).join(' ')}</span>
     </span>
   );
 }
@@ -96,7 +97,7 @@ export function EventStrip({ items }: StripProps) {
         >
           <DateStack date={event.date} />
           <span aria-hidden="true" className="relative block h-4 w-[3px] rounded-full bg-ornament" />
-          <span className="px-2 text-center text-[length:var(--text-label)] leading-snug text-ink">{glossed(event.label ?? event.title, 1)}</span>
+          <span className="px-2 text-center text-caption leading-snug text-ink">{glossed(event.label ?? event.title, 1)}</span>
         </motion.li>
       ))}
     </ol>
@@ -105,10 +106,10 @@ export function EventStrip({ items }: StripProps) {
 
 /* --- events on a time scale (beat 3.3) ------------------------------------------ */
 
-/** The stage inside its padding, and the band the scale is drawn in. */
-const BAND = { width: 1476, height: 548 };
+/** The band the scale is drawn in: the width of the body, and its height less the card of the selected lamp. */
+const BAND = { width: 1476, height: 556 };
 /** The year strip across the middle of the band. */
-const STRIP = { top: 258, height: 32 };
+const STRIP = { top: 236, height: 32 };
 /** One lamp's column: wide enough for the longest single word of a name at label size. */
 const COLUMN = 224;
 /** From the strip's edge to the lamp. */
@@ -187,10 +188,15 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
   const selectedX = layout.lamp[selected] ?? 0;
 
   return (
-    <div className="flex h-full flex-col px-12 pt-8">
-      <BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} count={props.count} />
-
-      <div className="relative mt-2 shrink-0" style={{ height: BAND.height }}>
+    <Stage
+      header={
+        // the drawing needs the height of the body: the standfirst stands beside the title, not under it
+        <BeatHeader kicker={props.kicker} headline={props.headline} count={props.count}>
+          {props.standfirst && <p className="max-w-measure text-right text-body-lg text-ink">{glossed(props.standfirst)}</p>}
+        </BeatHeader>
+      }
+    >
+      <div className="relative mt-gutter shrink-0" style={{ height: BAND.height }}>
         {/* the scale of years, and each lamp's tie to its own date on it */}
         <svg aria-hidden="true" viewBox={`0 0 ${BAND.width} ${BAND.height}`} className="absolute inset-0 h-full w-full">
           <rect x={0} y={STRIP.top} width={BAND.width} height={STRIP.height} rx={4} fill="var(--color-surface-sunk)" stroke="var(--color-line)" />
@@ -220,7 +226,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
           {layout.years.map((year) => (
             <span
               key={year}
-              className="absolute top-0 flex h-full items-center justify-center text-[length:var(--text-label)] leading-none text-ink-muted [font-feature-settings:'lnum','tnum']"
+              className="absolute top-0 flex h-full items-center justify-center text-caption leading-none text-ink-muted numerals"
               style={{ left: layout.x(year), width: layout.x(year + 1) - layout.x(year) }}
             >
               {year}
@@ -261,7 +267,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
                     <span className={`text-center text-body leading-[1.2] font-semibold [hyphens:none] [overflow-wrap:normal] ${lit ? 'text-ink' : 'text-accent-ink'}`}>
                       {of ? of.title : (event.label ?? event.title)}
                     </span>
-                    {second && <span className="text-center text-[length:var(--text-label)] leading-snug text-ink-muted">{second}</span>}
+                    {second && <span className="text-center text-caption leading-snug text-ink-muted">{second}</span>}
                   </span>
                 </button>
               </motion.li>
@@ -271,7 +277,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
       </div>
 
       {current?.feature && (
-        <div className={`${panel} relative mt-auto mb-5 flex items-center gap-8 px-5 py-3`}>
+        <div data-ui="panel" className={`${panel} relative mt-3 flex min-h-0 flex-1 items-center gap-8 px-tile py-3`}>
           {/* the card belongs to the selected lamp: a notch under it */}
           <span
             aria-hidden="true"
@@ -279,7 +285,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
             style={{ left: `${(Math.min(Math.max(selectedX, 40), BAND.width - 40) / BAND.width) * 100}%` }}
           />
           {current.feature.media[0] && (
-            <Media id={current.feature.media[0]} displayWidth={300} className="h-[132px] w-[198px] shrink-0 rounded-sm border-b-2 border-accent" />
+            <Media id={current.feature.media[0]} displayWidth={300} className="h-thumb-h w-thumb-w shrink-0 rounded-sm border-b-2 border-accent" />
           )}
           <div className="min-w-0 flex-1">
             <p className={labelRecipe}>{formatDate(current.event.date)}</p>
@@ -294,7 +300,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
           )}
         </div>
       )}
-    </div>
+    </Stage>
   );
 }
 
@@ -324,7 +330,7 @@ function UnitChart({ patasala, rows, none }: { patasala: Patasala; rows: number;
             ))}
           </span>
         ) : (
-          none && <span className="text-center text-[length:var(--text-label)] leading-snug text-ink-muted">{none}</span>
+          none && <span className="text-center text-caption leading-snug text-ink-muted">{none}</span>
         )}
       </span>
     </span>
@@ -337,9 +343,9 @@ function Tally({ value, label, qualifier, large = false }: { value?: number | nu
     return (
       <span className="flex h-[72px] flex-col items-center justify-end">
         {/* the book's own qualifier keeps its line, so every numeral shares a baseline */}
-        <span className="h-[22px] text-[length:var(--text-label)] leading-none text-ink-muted">{qualifier ?? ''}</span>
+        <span className="h-[22px] text-caption leading-none text-ink-muted">{qualifier ?? ''}</span>
         <span className="flex items-baseline gap-2 whitespace-nowrap">
-          <span className="font-display text-headline leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{value}</span>
+          <span className="font-display text-headline leading-none text-accent-ink numerals">{value}</span>
           <span className="text-body text-ink">{label}</span>
         </span>
       </span>
@@ -347,14 +353,37 @@ function Tally({ value, label, qualifier, large = false }: { value?: number | nu
   }
   return (
     <span className="flex items-baseline gap-2 whitespace-nowrap">
-      {qualifier && <span className="text-[length:var(--text-label)] text-ink-muted">{qualifier}</span>}
-      <span className={`font-display leading-none text-accent-ink [font-feature-settings:'lnum','tnum'] ${large ? 'text-headline' : 'text-title'}`}>{value}</span>
-      <span className={`${large ? 'text-body text-ink' : 'text-[length:var(--text-label)] text-ink-muted'}`}>{label}</span>
+      {qualifier && <span className="text-caption text-ink-muted">{qualifier}</span>}
+      <span className={`font-display leading-none text-accent-ink numerals ${large ? 'text-headline' : 'text-title'}`}>{value}</span>
+      <span className={`${large ? 'text-body text-ink' : 'text-caption text-ink-muted'}`}>{label}</span>
     </span>
   );
 }
 
 /** Beat 4.3: the patasalas in founding order, each a card that opens; one without a date stands last. */
+/** The photograph of the gathering beside the title: the picture is the touch target; nothing is drawn over it. */
+function Cap({ cap }: { cap: NonNullable<TimelineProps['cap']> }) {
+  const { follow } = useStore();
+  return (
+    <figure className="flex w-150 shrink-0 items-center gap-5">
+      <button
+        type="button"
+        aria-label={t('action.enlargePhoto')}
+        disabled={!isFilled(cap.media)}
+        onClick={() => follow({ to: 'lightbox', media: [cap.media] })}
+        className={thumb}
+      >
+        {/* a wide window, so the crop falls on the gathering round the slot's focal point */}
+        <Media id={cap.media} displayWidth={960} className="h-40 w-80 rounded-sm" />
+      </button>
+      <figcaption className="min-w-0">
+        <p className={labelRecipe}>{cap.date}</p>
+        <p className={`mt-1 leading-snug ${captionRecipe}`}>{glossed(cap.caption, 1)}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function PatasalaTimeline({ props }: { props: TimelineProps }) {
   const { follow } = useStore();
   const m = motionTokens();
@@ -364,39 +393,17 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
   const cap = props.cap;
 
   return (
-    <div className="flex h-full flex-col px-12 pt-7">
-      <div className="flex items-end justify-between gap-10">
-        <div className="min-w-0 flex-1">
-          <BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} count={props.count} />
-          {props.cue && (
-            <p className={`${labelRecipe} mt-3 flex items-center gap-3`}>
-              <FlameMark size={22} className="shrink-0" />
-              {props.cue}
-            </p>
-          )}
+    <Stage
+      header={
+        <div className="flex shrink-0 items-end justify-between gap-10">
+          <BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} count={props.count} className="min-w-0 flex-1" />
+          {cap && <Cap cap={cap} />}
         </div>
-        {cap && (
-          <figure className="flex w-[740px] shrink-0 items-center gap-5">
-            {/* the photograph is the touch target; nothing is drawn over it */}
-            <button
-              type="button"
-              aria-label={t('action.enlargePhoto')}
-              disabled={!isFilled(cap.media)}
-              onClick={() => follow({ to: 'lightbox', media: [cap.media] })}
-              className="shrink-0 rounded-sm border border-line-strong p-1.5 shadow-1 transition-transform duration-fast ease-standard enabled:active:scale-[0.98]"
-            >
-              {/* a wide window, so the crop falls on the gathering round the slot's focal point */}
-              <Media id={cap.media} displayWidth={960} className="h-[160px] w-[440px] rounded-sm" />
-            </button>
-            <figcaption className="min-w-0">
-              <p className={labelRecipe}>{cap.date}</p>
-              <p className="mt-1 text-[length:var(--text-label)] leading-snug text-ink-muted">{glossed(cap.caption, 1)}</p>
-            </figcaption>
-          </figure>
-        )}
-      </div>
+      }
+    >
+      {props.cue && <Kicker className="mt-2 shrink-0">{props.cue}</Kicker>}
 
-      <ol className="relative mt-5 mb-4 grid min-h-0 flex-1 gap-3" style={{ gridTemplateColumns: `repeat(${schools.length}, minmax(0, 1fr))` }}>
+      <ol className="relative mt-2 grid min-h-0 flex-1 gap-3" style={{ gridTemplateColumns: `repeat(${schools.length}, minmax(0, 1fr))` }}>
         {schools.map((school, i) => (
           <motion.li
             key={school.id}
@@ -408,7 +415,8 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
             <button
               type="button"
               onClick={() => follow({ to: 'detail', ref: { kind: 'patasala', id: school.id } })}
-              className="relative flex w-full flex-col items-center overflow-hidden rounded-md border border-line border-t-2 border-t-line-strong bg-surface-raised px-3 pt-3 pb-2 shadow-1 transition-[transform,background-color,border-color] duration-fast ease-standard active:scale-[0.99] active:border-accent active:bg-surface-tint"
+              data-ui="tile"
+              className={`${tile} w-full flex-col items-center overflow-hidden px-3 pt-3 pb-2`}
             >
               {/* the thread of founding order runs through the heads of the dated cards */}
               {school.founded && (
@@ -418,7 +426,7 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
                 {school.founded ? (
                   <DateStack date={school.founded} />
                 ) : (
-                  props.noDate && <span className="text-center text-[length:var(--text-label)] leading-tight text-ink-muted">{props.noDate}</span>
+                  props.noDate && <span className="text-center text-caption leading-tight text-ink-muted">{props.noDate}</span>
                 )}
               </span>
               <span aria-hidden="true" className="relative grid h-7 w-7 place-items-center">
@@ -430,11 +438,11 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
               </span>
               <span className="mt-1 text-center font-display text-title leading-tight text-ink">{school.place.locality}</span>
               <span className="mt-1 flex min-h-[96px] flex-col items-center gap-1">
-                <span className="text-center text-[length:var(--text-label)] leading-[1.25] text-ink-muted">{school.name}</span>
+                <span className="text-center text-caption leading-[1.25] text-ink-muted">{school.name}</span>
               </span>
               <span className="mb-3 flex min-h-[96px] flex-col items-center justify-end">
                 {school.vedas.map((veda) => (
-                  <span key={veda} className="text-center text-[length:var(--text-label)] leading-tight font-semibold text-accent-ink">
+                  <span key={veda} className="text-center text-caption leading-tight font-semibold text-accent-ink">
                     {veda}
                   </span>
                 ))}
@@ -449,7 +457,7 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
           </motion.li>
         ))}
       </ol>
-    </div>
+    </Stage>
   );
 }
 
@@ -533,18 +541,18 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
   const marks = [...years.filter((y) => (y - years[0]!) % 7 === 0 && years.at(-1)! - y > 3), years.at(-1)!];
 
   return (
-    <div className="flex h-full flex-col px-12 pt-8">
-      <BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} />
+    <Stage header={<BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} />}>
+      <Body>
+        <div className="col-span-9 row-span-6 flex min-h-0 min-w-0 flex-col">
       {/* one sentence, and it is true of what is lit on the stage */}
-      <p className="mt-2 flex items-baseline gap-4" aria-live="polite">
-        <span className="min-w-[1.3em] text-right font-display text-display-lg leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{lit}</span>
-        <span className="font-display text-title text-ink [font-feature-settings:'lnum','tnum']">
+      <p className="flex items-baseline gap-4" aria-live="polite">
+        <span className="min-w-[1.3em] text-right font-display text-display-lg leading-none text-accent-ink numerals">{lit}</span>
+        <span className="font-display text-title text-ink numerals">
           {kind ? t('timeline.kindBy', { kind: glossed(kind, 1), year: view.lastYear }) : t('timeline.worksBy', { year: view.lastYear })}
         </span>
       </p>
 
-      <div className="mt-3 flex min-h-0 flex-1 gap-8">
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col">
           {props.legend && (
             <div className="mb-1 flex items-center gap-3" data-no-swipe>
               <p className={`${labelRecipe} mr-1`}>{t('timeline.show')}</p>
@@ -596,7 +604,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
                         );
                       })}
                     </div>
-                    <div className="mt-1 w-full border-t-2 border-ornament pt-1.5 text-center text-[length:var(--text-label)] leading-none text-ink-muted [font-feature-settings:'lnum','tnum']">
+                    <div className="mt-1 w-full border-t-2 border-ornament pt-1.5 text-center text-caption leading-none text-ink-muted numerals">
                       {year}
                     </div>
                   </div>
@@ -620,7 +628,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
               scrub(e.clientX);
             }}
             onPointerMove={(e) => e.buttons > 0 && scrub(e.clientX)}
-            className="relative mt-3 mb-4 h-[76px] shrink-0 touch-none rounded-sm border border-line bg-surface-sunk"
+            className="relative mt-3 h-19 shrink-0 touch-none rounded-sm border border-line bg-surface-sunk"
           >
             <div className="absolute inset-x-0 top-4 flex h-[32px] items-end" aria-hidden="true">
               {years.map((year, column) => (
@@ -636,7 +644,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
               {marks.map((year) => (
                 <span
                   key={year}
-                  className="absolute text-[length:var(--text-label)] leading-none text-ink-muted [font-feature-settings:'lnum','tnum']"
+                  className="absolute text-caption leading-none text-ink-muted numerals"
                   style={{ left: `${((years.indexOf(year) + 0.5) / years.length) * 100}%`, transform: 'translateX(-50%)' }}
                 >
                   {year}
@@ -658,12 +666,13 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
           </div>
         </div>
 
-        <aside className={`${panel} mb-4 flex w-[400px] shrink-0 flex-col p-6`}>
+        </div>
+        <aside data-ui="panel" className={`${panel} col-span-3 row-span-6 flex min-w-0 flex-col p-card`}>
           <p className={labelRecipe}>{t('label.workOf', { n: selected + 1, total: renovations.length })}</p>
           <div aria-hidden="true" className="mt-2 h-1 rounded-full bg-surface-sunk">
             <div className="h-full rounded-full bg-accent transition-[width] duration-fast ease-standard" style={{ width: `${((selected + 1) / renovations.length) * 100}%` }} />
           </div>
-          <p className="mt-5 font-display text-headline text-accent-ink [font-feature-settings:'lnum','tnum']">{workDate(current)}</p>
+          <p className="mt-5 font-display text-headline text-accent-ink numerals">{workDate(current)}</p>
           <h2 className="mt-2 text-title leading-tight text-ink">{current.temple}</h2>
           {current.place && <p className="mt-2 font-display text-body-lg text-ink-muted">{current.place}</p>}
           {current.work && (
@@ -682,7 +691,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
               disabled={selected <= 0}
               onClick={() => select(selected - 1)}
             >
-              <ChevronLeft size={30} aria-hidden="true" />
+              <ChevronLeft size={28} aria-hidden="true" />
             </button>
             <PageChip page={current.page} />
             <button
@@ -692,12 +701,12 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
               disabled={selected >= renovations.length - 1}
               onClick={() => select(selected + 1)}
             >
-              <ChevronRight size={30} aria-hidden="true" />
+              <ChevronRight size={28} aria-hidden="true" />
             </button>
           </div>
         </aside>
-      </div>
-    </div>
+      </Body>
+    </Stage>
   );
 }
 

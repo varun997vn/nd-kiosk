@@ -27,6 +27,8 @@ const MIN_FONT = 18;
 const MIN_CONTRAST_BODY = 7;
 const MIN_CONTRAST_LARGE = 4.5;
 const LARGE_PX = 24;
+/** The layout standard: the values of the `--spacing-*` tokens in src/styles/theme.css. */
+const STANDARD = { edge: 48, top: 32, bottom: 16, band: 100, pads: [24, 16], radius: 8, control: 72, row: 72 };
 
 function srgbToLinear(c) {
   const v = c / 255;
@@ -278,6 +280,86 @@ for (const contrastMode of [null, 'high']) {
       return out.slice(0, 3);
     });
     for (const s of spill ?? []) problems.push(`${label}: outside the stage: ${s}`);
+
+    // The layout standard (docs/DESIGN.md, "Layout standard"): one frame, one header band, padded
+    // containers of standard sizes, controls of one height. Measured, not read from the source.
+    const drift = await page.evaluate((S) => {
+      const main = document.querySelector('main');
+      if (!main) return [];
+      const out = [];
+      const px = (v) => Math.round(parseFloat(v) || 0);
+      const near = (a, b) => Math.abs(a - b) <= 1;
+      const box = main.getBoundingClientRect();
+      const say = (el) => (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 30);
+
+      const stage = main.querySelector('[data-ui="stage"]');
+      if (stage) {
+        const cs = getComputedStyle(stage);
+        const inset = [px(cs.paddingLeft), px(cs.paddingTop), px(cs.paddingRight), px(cs.paddingBottom)];
+        if (inset.join() !== [S.edge, S.top, S.edge, S.bottom].join()) out.push(`stage inset is ${inset.join('/')}, not ${S.edge}/${S.top}/${S.edge}/${S.bottom}`);
+        const header = stage.querySelector('[data-ui="header"]');
+        if (!header) out.push('a content page without the header band');
+        else {
+          const band = header.firstElementChild.getBoundingClientRect();
+          if (!near(band.left, box.left + S.edge) || !near(band.top, box.top + S.top)) out.push(`header band at ${Math.round(band.left - box.left)},${Math.round(band.top - box.top)}, not ${S.edge},${S.top}`);
+          if (!near(band.height, S.band)) out.push(`header band is ${Math.round(band.height)} px tall, not ${S.band}`);
+          const h1 = header.querySelector('h1')?.getBoundingClientRect();
+          if (h1 && (h1.top < band.top - 2 || !near(h1.left, band.left))) out.push('the title does not fit the header band');
+          const whole = header.getBoundingClientRect();
+          for (const p of header.querySelectorAll('p')) {
+            const r = p.getBoundingClientRect();
+            if (r.height > 1 && (r.bottom > whole.bottom + 2 || r.top < whole.top - 2)) out.push(`header text outside its band: "${say(p)}"`);
+          }
+        }
+      }
+
+      for (const el of main.querySelectorAll('[data-ui="text"]')) {
+        const r = el.getBoundingClientRect();
+        for (const child of el.querySelectorAll('p, button')) {
+          const c = child.getBoundingClientRect();
+          if (c.height > 1 && c.bottom > r.bottom + 14) {
+            out.push(`the text beside the photograph overruns its rows at "${say(child)}"`);
+            break;
+          }
+        }
+      }
+
+      for (const el of main.querySelectorAll('[data-ui="panel"], [data-ui="card"], [data-ui="tile"]')) {
+        if (el.closest('footer')) continue;
+        const kind = el.dataset.ui;
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1) continue;
+        if (kind === 'panel' && !S.pads.includes(px(cs.paddingLeft))) out.push(`panel "${say(el)}" is padded ${px(cs.paddingLeft)} px, not one of ${S.pads.join(', ')}`);
+        if (px(cs.borderTopLeftRadius) !== S.radius) out.push(`${kind} "${say(el)}" has a ${px(cs.borderTopLeftRadius)} px radius, not ${S.radius}`);
+        // what a container holds stays inside it: its size is the standard's, not its content's
+        if (el.closest('.overflow-y-auto, .overflow-x-auto')) continue;
+        for (const child of el.querySelectorAll('p, span, li, h2, button')) {
+          if (child.children.length > 0 || !child.textContent.trim()) continue;
+          const c = child.getBoundingClientRect();
+          if (c.height <= 1 || getComputedStyle(child).position === 'absolute') continue;
+          if (c.bottom > r.bottom + 2 || c.right > r.right + 2) {
+            out.push(`${kind} "${say(el)}" is overrun by "${say(child)}"`);
+            break;
+          }
+        }
+      }
+
+      for (const el of document.querySelectorAll('button.min-h-control, span.min-h-control')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 1 && r.height < S.control - 1) out.push(`plate "${say(el)}" is ${Math.round(r.height)} px tall, not ${S.control}`);
+      }
+      for (const el of document.querySelectorAll('button.h-control')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 1 && (!near(r.height, S.control) || !near(r.width, S.control))) out.push(`icon button "${say(el)}" is ${Math.round(r.width)}x${Math.round(r.height)}, not ${S.control}`);
+      }
+      for (const el of main.querySelectorAll('[data-ui="row"]')) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 1 && r.height < S.row - 1) out.push(`row "${say(el)}" is ${Math.round(r.height)} px tall, under ${S.row}`);
+      }
+      return [...new Set(out)].slice(0, 6);
+    }, STANDARD);
+    for (const d of drift) problems.push(`${label}: layout standard: ${d}`);
 
     if (beat.id === '2.4') {
       await page.getByRole('button', { name: 'Read the story' }).click();

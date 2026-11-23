@@ -32,6 +32,7 @@ action.readStory: Read the story
 action.seeOnMap: See on the map
 action.openMap: Explore the map
 action.close: Close
+action.more: More
 action.enlarge: Enlarge
 action.enlargePhoto: Enlarge the photograph
 action.enlargeCode: Enlarge the code for {title}

@@ -37,7 +37,8 @@ The app is the story shell in `src/story/`: `content.ts` (the only module that i
 5. **Theme through tokens only.** No literal colours, shadows or easing curves in components. The map style is built from the same tokens.
 6. **Touch first.** Minimum 64 px touch target (map pins included), no hover-only behaviour, no text under 18 px, body contrast at least 7:1. No scroll wheel assumptions: swipe, drag and tap.
 7. **India's boundary** must follow the official Survey of India depiction. Never ship Natural Earth's default outline. `npm test` asserts this.
-8. **English now, i18n-ready.** No user-facing string hardcoded in a component; copy comes from content files keyed by locale.
+8. **One layout standard.** A content template stands on `<Stage>`, `<BeatHeader>` and the slots of `src/story/layout.tsx` and composes `src/theme/recipes.ts`; it writes no pixel size, margin or type size of its own. `docs/DESIGN.md`, "Layout standard", has the values; `npm test` and `scripts/audit.mjs` both check it.
+9. **English now, i18n-ready.** No user-facing string hardcoded in a component; copy comes from content files keyed by locale.
 
 ## Workflow for a chapter or page
 

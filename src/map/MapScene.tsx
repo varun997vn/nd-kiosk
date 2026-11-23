@@ -24,7 +24,7 @@
  * back at its far left, as on every other screen; the camera controls in a
  * column at the right edge at mid-height; the detail card beside them.
  */
-import { ArrowLeft, ArrowRight, ChevronRight, Contrast, Globe as GlobeIcon, Home, LayoutGrid, List, Minus, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight, Contrast, Globe as GlobeIcon, Home, LayoutGrid, List, Maximize2, Minus, Plus, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FlameMark } from '../components/motifs/index.ts';
@@ -36,6 +36,7 @@ import {
   label as labelRecipe,
   panel as panelRecipe,
   sourcePill,
+  enlargeMark,
 } from '../theme/recipes.ts';
 import { debug } from '../debug.ts';
 import { glossScope, glossed } from '../glossary.ts';
@@ -182,7 +183,7 @@ const chip =
   'touch-target relative flex min-h-16 items-center justify-between gap-2 overflow-hidden rounded-md border-2 py-1.5 ' +
   'border-line-strong bg-surface-raised pl-4 pr-3.5 text-left shadow-1 transition-[transform,background-color] ' +
   'duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint ' +
-  'aria-pressed:border-highlight aria-pressed:bg-surface-tint';
+  'active:border-accent aria-pressed:border-accent aria-pressed:bg-surface-tint';
 
 /** "44 centres", "1 centre": a count with what it counts. */
 const countOf = (n: number) => `${n} ${t(n === 1 ? 'label.centre' : 'label.centres')}`;
@@ -206,10 +207,10 @@ function Chips({ groups, selected, onChoose }: { groups: Group[]; selected: stri
           onClick={() => onChoose(g.name)}
         >
           {/* Selection is the kumkum edge as well as the lit fill: never colour alone. */}
-          {selected === g.name && <span className="absolute inset-y-0 left-0 w-[5px] bg-highlight" />}
-          <span className="min-w-0 text-[20px] font-semibold leading-[24px] text-ink [overflow-wrap:break-word]">{g.name}</span>
+          {selected === g.name && <span className="absolute inset-y-0 left-0 w-bar bg-accent" />}
+          <span className="min-w-0 text-body font-semibold leading-tight text-ink [overflow-wrap:break-word]">{g.name}</span>
           <span
-            className="shrink-0 pl-1 font-display text-[26px] font-[560] leading-none text-accent-ink"
+            className="shrink-0 pl-1 font-display text-body-lg font-[560] leading-none text-accent-ink"
             style={{ fontFeatureSettings: '"lnum", "tnum"' }}
           >
             {g.count}
@@ -315,22 +316,22 @@ function Directory({
                       aria-current={selected || undefined}
                       onClick={() => onPick(item.id)}
                       className={
-                        'relative flex min-h-16 w-full items-center gap-2 py-2 pl-4 pr-1 text-left ' +
+                        'relative flex min-h-row w-full items-center gap-2 py-2 pl-4 pr-1 text-left ' +
                         'transition-colors duration-fast ease-standard active:bg-surface-tint ' +
                         (selected ? 'bg-surface-tint' : '')
                       }
                     >
-                      {selected && <span className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
+                      {selected && <span className="absolute inset-y-0 left-0 w-bar bg-accent" />}
                       <span className="min-w-0 flex-1">
                         {/* The whole name, on two lines if it needs them. The place is in the heading above, not on every row. */}
-                        <span className="block text-body font-semibold leading-[27px] text-ink">
+                        <span className="block text-body font-semibold leading-tight text-ink">
                           {shownName(item, headed ? group.country : country)}
                         </span>
                         {item.distinction && (
-                          <span className="block truncate text-[19px] leading-[24px] text-ink-muted">{item.distinction}</span>
+                          <span className="block truncate text-caption leading-6 text-ink-muted">{item.distinction}</span>
                         )}
                       </span>
-                      <ChevronRight aria-hidden className="shrink-0 text-accent-ink" size={24} />
+                      <ChevronRight aria-hidden className="shrink-0 text-accent-ink" size={28} />
                     </button>
                   </li>
                 );
@@ -363,7 +364,7 @@ function DetailCard({
   const place = item.state ?? item.country;
   return (
     <aside
-      className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-8 shadow-3`}
+      className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-card shadow-3`}
       style={{ right: CARD_RIGHT, top: EDGE, width: CARD_W }}
       data-testid="map-card"
       data-centre={item.id}
@@ -373,9 +374,6 @@ function DetailCard({
         <span className="inline-flex h-9 items-center rounded-full bg-highlight px-4 text-label font-semibold uppercase text-on-accent">
           {t('map.card.selected')}
         </span>
-        <button type="button" className={`${buttonIcon} -mr-2 -mt-2 !h-[72px] !w-[72px]`} aria-label={t('action.close')} onClick={onClose}>
-          <X aria-hidden size={30} />
-        </button>
       </div>
       {/* The name as stored, less a "(USA)" the breadcrumb already says. Only the state is added. */}
       <h2 className="mt-1 text-headline text-ink" data-testid="map-card-title">
@@ -402,7 +400,7 @@ function DetailCard({
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
         {debug && item.page !== null && <span className={sourcePill}>{t('label.bookPage', { n: item.page })}</span>}
         {item.address && item.precision === 'locality' && (
-          <span className="text-[19px] leading-[26px] text-ink-muted">{t('label.pinLocality')}</span>
+          <span className="text-caption text-ink-muted">{t('label.pinLocality')}</span>
         )}
       </div>
 
@@ -418,6 +416,11 @@ function DetailCard({
             <ArrowRight aria-hidden size={24} />
           </button>
         )}
+        {/* the way back where it is on every overlay: at the foot, on the left, and it says Close */}
+        <button type="button" className={`${buttonSecondary} self-start !px-6`} onClick={onClose} data-testid="map-card-close">
+          <X aria-hidden size={24} />
+          {t('action.close')}
+        </button>
       </div>
     </aside>
   );
@@ -469,6 +472,7 @@ export function MapScene({
   const [touched, setTouched] = useState(false);
   const [contrast, setContrast] = useState(highContrast);
   const [crowd, setCrowd] = useState<MapItem[] | null>(null);
+  const [codeOpen, setCodeOpen] = useState(false);
   const [mapKey, setMapKey] = useState(0);
   const [fallback, setFallback] = useState(() => !webgl2Available());
   const [places, setPlaces] = useState<Places | null | undefined>(() => placesNow() ?? undefined);
@@ -890,7 +894,7 @@ export function MapScene({
       </p>
       <button
         type="button"
-        className={`${buttonSecondary} !min-h-16 !px-5`}
+        className={`${buttonSecondary} !px-5`}
         aria-pressed={mode === 'directory'}
         onClick={() => setMode(mode === 'directory' ? 'overview' : 'directory')}
         data-testid="map-mode"
@@ -904,13 +908,13 @@ export function MapScene({
   const zoomButton = (delta: 1 | -1, off: boolean) => (
     <button
       type="button"
-      className={`${buttonIcon} map-control !h-[72px] !w-[72px]`}
+      className={`${buttonIcon} map-control`}
       aria-label={delta > 0 ? t('map.zoomIn') : t('map.zoomOut')}
       aria-disabled={off || undefined}
       onClick={() => !off && stage.current?.zoomBy(delta)}
       data-testid={delta > 0 ? 'map-zoom-in' : 'map-zoom-out'}
     >
-      {delta > 0 ? <Plus aria-hidden size={30} /> : <Minus aria-hidden size={30} />}
+      {delta > 0 ? <Plus aria-hidden size={28} /> : <Minus aria-hidden size={28} />}
     </button>
   );
 
@@ -970,7 +974,7 @@ export function MapScene({
 
           {/* Left panel: where you are, what it is, and the ways in. */}
           <section
-            className={`${panel} pointer-events-auto absolute flex flex-col gap-3.5 px-7 pb-6 pt-2.5 shadow-3`}
+            className={`${panel} pointer-events-auto absolute flex flex-col gap-3.5 px-card pb-card pt-2.5 shadow-3`}
             style={{ left: EDGE, top: EDGE, width: PANEL_W, height: CANVAS_H - EDGE - FOOT_H - GAP }}
             data-testid="map-panel"
             data-map-obstacle=""
@@ -1029,12 +1033,12 @@ export function MapScene({
                       {layer.counters.map((counter, i) => (
                         <div key={counter.label} className={i === 0 ? 'flex-1 pr-5' : 'flex-1 pl-5'}>
                           <dd
-                            className="font-display text-[60px] font-[560] leading-[62px] text-accent-ink"
+                            className="font-display text-display-lg font-[560] leading-none text-accent-ink"
                             style={{ fontFeatureSettings: '"lnum", "tnum"' }}
                           >
                             <CountUp value={counter.value} run={ready} still={fallback} />
                           </dd>
-                          <dt className="mt-1 text-[19px] leading-[24px] text-ink-muted">{counter.label}</dt>
+                          <dt className="mt-1 text-caption leading-6 text-ink-muted">{counter.label}</dt>
                         </div>
                       ))}
                     </dl>,
@@ -1047,7 +1051,14 @@ export function MapScene({
                 )}
                 <div className="flex-1" />
                 {website && (
-                  <div className="flex items-center gap-4 border-t border-line pt-4">
+                  // The code is small here; the whole row is a button that sets it large.
+                  <button
+                    type="button"
+                    className="flex items-center gap-4 border-t border-line pt-4 text-left transition-colors duration-fast ease-standard active:bg-surface-tint"
+                    aria-label={t('action.enlargeCode', { title: website.label })}
+                    onClick={() => setCodeOpen(true)}
+                    data-testid="map-qr-open"
+                  >
                     <div className="map-qr shrink-0 rounded-sm p-1.5" data-testid="map-qr">
                       <QRCodeSVG
                         value={website.url}
@@ -1061,8 +1072,11 @@ export function MapScene({
                         key={String(contrast)}
                       />
                     </div>
-                    <p className="text-[19px] leading-[24px] text-ink-muted">{website.caption}</p>
-                  </div>
+                    <p className="min-w-0 flex-1 text-caption leading-6 text-ink-muted">{website.caption}</p>
+                    <span aria-hidden className={enlargeMark}>
+                      <Maximize2 size={20} />
+                    </span>
+                  </button>
                 )}
               </>
             ) : (
@@ -1115,12 +1129,12 @@ export function MapScene({
               {zoomButton(-1, view.atMin)}
               <button
                 type="button"
-                className={`${buttonIcon} map-control !h-[72px] !w-[72px]`}
+                className={`${buttonIcon} map-control`}
                 aria-label={t('map.wholeGlobe')}
                 onClick={() => goScope(GLOBE)}
                 data-testid="map-reset"
               >
-                <GlobeIcon aria-hidden size={30} />
+                <GlobeIcon aria-hidden size={28} />
               </button>
             </div>
           )}
@@ -1137,20 +1151,43 @@ export function MapScene({
             />
           )}
 
+          {codeOpen && website && (
+            // The website's code set large, over the whole map; Close is where it is on every overlay.
+            <div className="pointer-events-auto absolute inset-0 z-10 flex items-center justify-center gap-16 bg-surface px-edge" role="dialog" aria-label={website.label} data-testid="map-qr-large">
+              <button type="button" aria-label={t('action.close')} className="absolute inset-0 h-full w-full cursor-default" onClick={() => setCodeOpen(false)} />
+              <div className="shrine relative shrink-0">
+                <span className="block rounded-sm bg-ink text-on-accent">
+                  <QRCodeSVG value={website.url} size={640} level="M" marginSize={4} bgColor="transparent" fgColor="currentColor" title={t('label.qrTitle', { title: website.label })} className="block" />
+                </span>
+              </div>
+              <div className="relative flex w-140 flex-col gap-4">
+                <p className={labelRecipe}>{t('label.scan')}</p>
+                <h2 className="text-display-lg text-ink">{website.label}</h2>
+                <p className="text-body-lg text-ink">{website.caption}</p>
+                <p className="text-body-lg font-semibold break-all text-accent-ink">{website.url}</p>
+              </div>
+              <button type="button" className={`${buttonSecondary.replace('relative ', '')} absolute bottom-3 left-12`} onClick={() => setCodeOpen(false)} data-testid="map-qr-close">
+                <X aria-hidden size={24} />
+                {t('action.close')}
+              </button>
+            </div>
+          )}
+
           {crowd && !selected && (
             <aside
-              className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-7 shadow-3`}
+              className={`${panel} map-arrive pointer-events-auto absolute flex flex-col p-card shadow-3`}
               style={{ right: fallback ? EDGE : CARD_RIGHT, top: EDGE, width: CARD_W, maxHeight: CANVAS_H - EDGE - FOOT_H - GAP - EDGE }}
               data-testid="map-crowd"
               data-map-obstacle=""
             >
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="text-title text-ink">{t('map.crowd.title', { n: crowd.length })}</h2>
-                <button type="button" className={`${buttonIcon} -mr-2 -mt-2 !h-[72px] !w-[72px]`} aria-label={t('action.close')} onClick={() => setCrowd(null)}>
-                  <X aria-hidden size={30} />
-                </button>
               </div>
               <Directory items={crowd} selectedId={null} country={null} onPick={(id) => select(id)} />
+              <button type="button" className={`${buttonSecondary} mt-3 shrink-0 self-start !px-6`} onClick={() => setCrowd(null)}>
+                <X aria-hidden size={24} />
+                {t('action.close')}
+              </button>
             </aside>
           )}
 
@@ -1175,7 +1212,7 @@ export function MapScene({
             <button
               type="button"
               // The recipe is `relative`, which would beat `absolute` and put the pill off the screen.
-              className={`${buttonSecondary.replace('relative ', '')} map-arrive pointer-events-auto absolute !min-h-16 -translate-x-1/2 !rounded-full !px-7`}
+              className={`${buttonSecondary.replace('relative ', '')} map-arrive pointer-events-auto absolute -translate-x-1/2 !rounded-full !px-7`}
               style={{ left: freeMiddle, bottom: FOOT_H + GAP - 4 }}
               onClick={() => stage.current?.goTo(nearest.id)}
               data-testid="map-nearest"
@@ -1189,12 +1226,12 @@ export function MapScene({
 
           {/* The foot strip: the way back where it is on every other screen, with Home and Contrast beside it. */}
           <footer
-            className="pointer-events-auto absolute inset-x-0 bottom-0 flex items-center gap-4 border-t border-line-strong bg-surface-sunk px-12"
+            className="pointer-events-auto absolute inset-x-0 bottom-0 flex items-center gap-4 border-t border-line-strong bg-surface-sunk px-edge"
             style={{ height: FOOT_H }}
             data-testid="map-foot"
             data-map-obstacle=""
           >
-            <button type="button" className={`${buttonSecondary} max-w-[560px] !px-6`} onClick={onExit} data-testid="map-exit">
+            <button type="button" className={`${buttonSecondary} max-w-140 !px-6`} onClick={onExit} data-testid="map-exit">
               <ArrowLeft aria-hidden size={24} className="shrink-0" />
               <span className="truncate py-1">{returnLabel ?? t('nav.back')}</span>
             </button>
@@ -1219,14 +1256,14 @@ export function MapScene({
             <div className="flex-1" />
             {!fallback && (
               // What the marks mean. Read, not touched: drawn small and flat, with no brass edge.
-              <ul className="flex items-center gap-8 text-[19px] leading-[24px] text-ink-muted" data-testid="map-legend">
+              <ul className="flex items-center gap-8 text-caption leading-6 text-ink-muted" data-testid="map-legend">
                 <li className="flex items-center gap-3">
-                  <span className="h-[22px] w-[22px] shrink-0 rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)]" />
+                  <span className="size-5.5 shrink-0 rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)]" />
                   {t('map.legend.one')}
                 </li>
                 <li className="flex items-center gap-3">
                   <span
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)] font-display text-[19px] font-[620] leading-none text-on-accent opacity-60"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-[var(--map-label-halo)] bg-[var(--map-pin)] font-display text-caption font-[620] leading-none text-on-accent opacity-60"
                     style={{ fontFeatureSettings: '"lnum", "tnum"' }}
                   >
                     9

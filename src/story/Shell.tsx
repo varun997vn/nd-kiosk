@@ -39,15 +39,13 @@ import type { Beat, DetailRef } from './types.ts';
 
 /* --- top bar ------------------------------------------------------------------- */
 
-const barButton =
-  'touch-target inline-flex h-16 items-center gap-3 rounded-md border-2 border-line-strong bg-surface-raised px-6 text-body font-semibold ' +
-  'whitespace-nowrap text-accent-ink shadow-1 transition-[transform,background-color] duration-fast ease-standard active:scale-[0.98] ' +
-  'active:bg-surface-tint aria-pressed:border-accent aria-pressed:bg-surface-tint aria-pressed:text-ink';
+/** The bar's three controls: the outline of every other action, a little closer set. */
+const barButton = `${buttonSecondary} gap-3! px-6! aria-pressed:text-ink`;
 
 function TopBar() {
   const { state, dispatch } = useStore();
   return (
-    <header className="absolute inset-x-0 top-0 z-20 flex h-[84px] items-center gap-7 border-b border-line-strong bg-surface-sunk pr-12 pl-9">
+    <header className="absolute inset-x-0 top-0 z-20 flex h-topbar items-center gap-7 border-b border-line-strong bg-surface-sunk pr-edge pl-9">
       <p className="flex items-center gap-3.5 font-display text-title font-[560] text-ink">
         {/* the portrait every screen carries at this corner */}
         <SwamijiMark />
@@ -95,9 +93,9 @@ function Rail({ current }: { current: Beat }) {
   return (
     <nav
       aria-label={t('nav.journey')}
-      className="absolute top-[84px] bottom-0 left-0 z-20 isolate flex w-[348px] flex-col border-r border-line-strong bg-surface-sunk"
+      className="absolute top-topbar bottom-0 left-0 z-20 isolate flex w-rail flex-col border-r border-line-strong bg-surface-sunk"
     >
-      <p className={`${labelRecipe} flex h-[60px] shrink-0 items-center px-8`}>{t('nav.journey')}</p>
+      <p className={`${labelRecipe} flex h-15 shrink-0 items-center px-8`}>{t('nav.journey')}</p>
       <ul className="flex flex-col">
         {chapters.map((c) => {
           const here = c.id === current.chapter;
@@ -113,7 +111,7 @@ function Rail({ current }: { current: Beat }) {
                 }`}
               >
                 {/* selection is never colour alone: the lit row also carries a brass bar */}
-                {here && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
+                {here && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-bar bg-accent" />}
                 <span
                   className={`w-10 shrink-0 font-display leading-none text-accent-ink [font-feature-settings:'lnum'] ${here ? 'text-headline' : 'text-title'}`}
                 >
@@ -167,14 +165,14 @@ function Foot({ current }: { current: Beat }) {
       : null;
 
   return (
-    <footer className="absolute inset-x-0 bottom-0 z-10 grid h-24 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-12">
+    <footer className="absolute inset-x-0 bottom-0 z-10 grid h-nav grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-edge">
       <div className="flex min-w-0 items-center gap-4">
         {back ? (
           // A return plate never truncates: a short label, wrapped to two lines if it must.
           <button
             type="button"
             aria-label={t('nav.backTo', { title: back.name })}
-            className={`${sideDoor ? buttonPrimary : buttonSecondary} max-w-[400px] min-w-0 px-6! text-left leading-tight! whitespace-normal!`}
+            className={`${sideDoor ? buttonPrimary : buttonSecondary} max-w-100 min-w-0 px-6! text-left leading-tight! whitespace-normal!`}
             onClick={() => dispatch({ type: 'back' })}
           >
             <ArrowLeft size={24} className="shrink-0" aria-hidden="true" />
@@ -183,7 +181,7 @@ function Foot({ current }: { current: Beat }) {
         ) : (
           previous.beatId && (
             <button type="button" className={buttonSecondary} onClick={() => dispatch({ type: 'previous' })}>
-              <ArrowLeft size={24} aria-hidden="true" />
+              <ArrowLeft size={24} className="shrink-0" aria-hidden="true" />
               {t('nav.previous')}
             </button>
           )
@@ -212,7 +210,7 @@ function Foot({ current }: { current: Beat }) {
                 >
                   <span
                     className={`block rounded-full transition-all duration-fast ease-standard ${
-                      i === at.index ? 'h-5 w-5 bg-accent outline outline-2 outline-offset-[3px] outline-highlight' : 'h-3 w-3 bg-ornament'
+                      i === at.index ? 'h-5 w-5 bg-accent outline-2 outline-offset-3 outline-highlight' : 'h-3 w-3 bg-ornament'
                     }`}
                   />
                 </button>
@@ -220,32 +218,22 @@ function Foot({ current }: { current: Beat }) {
             ))}
           </ol>
         )}
-        {at.branch && at.cards && (
-          // One mark for each card of the index this page hangs from. A ring is a card told on the
-          // main path: Next passes over it, and the count is seen to skip it. Read, not touched.
+        {at.branch && (
+          // One mark for each page of this walk: read, not touched (Next and Previous page through them).
           <ol className="mr-2 flex items-center gap-2.5" aria-hidden="true">
-            {at.cards.map((c, i) => (
-              <li
-                key={c.id}
-                className={`block rounded-full ${
-                  i === at.index
-                    ? 'h-5 w-5 bg-accent outline outline-2 outline-offset-[3px] outline-highlight'
-                    : c.page
-                      ? 'h-3 w-3 bg-ornament'
-                      : 'h-3 w-3 border-2 border-ornament'
-                }`}
-              />
+            {at.siblings.map((b, i) => (
+              <li key={b.id} className={`block rounded-full ${i === at.index ? 'h-5 w-5 bg-accent outline-2 outline-offset-3 outline-highlight' : 'h-3 w-3 bg-ornament'}`} />
             ))}
           </ol>
         )}
-        <p className="text-body font-semibold whitespace-nowrap text-ink-muted [font-feature-settings:'lnum','tnum']">
+        <p className="text-body font-semibold whitespace-nowrap text-ink-muted numerals">
           {places ? t('nav.placeOf', { n: at.index + 1, total: at.total }) : t('nav.beatOf', { n: at.index + 1, total: at.total })}
         </p>
       </div>
 
       <div className="flex min-w-0 justify-end">
         {/* On the last beat the lit things are the Name and the code; the way out is an outline. */}
-        <button type="button" className={`${last || sideDoor ? buttonSecondary : buttonPrimary} max-w-[560px] min-w-0`} onClick={() => dispatch({ type: 'next' })}>
+        <button type="button" className={`${last || sideDoor ? buttonSecondary : buttonPrimary} max-w-140 min-w-0`} onClick={() => dispatch({ type: 'next' })}>
           {last ? (
             <>
               <RotateCcw size={24} className="shrink-0" aria-hidden="true" />
@@ -254,10 +242,10 @@ function Foot({ current }: { current: Beat }) {
           ) : (
             <>
               <span className="flex min-w-0 flex-col items-start gap-1">
-                <span className="text-[length:var(--text-label)] leading-none tracking-[0.13em] uppercase">{nextKicker}</span>
+                <span className="text-label leading-none uppercase">{nextKicker}</span>
                 <span className="max-w-full truncate pb-0.5 leading-tight">{next.title}</span>
               </span>
-              <ArrowRight size={26} className="shrink-0" aria-hidden="true" />
+              <ArrowRight size={24} className="shrink-0" aria-hidden="true" />
             </>
           )}
         </button>
@@ -373,7 +361,7 @@ function Stage({ current, children }: { current: Beat; children?: ReactNode }) {
 
   return (
     <main
-      className={`sanctum absolute top-[84px] right-0 bottom-0 left-[348px] overflow-hidden ${
+      className={`sanctum absolute top-topbar right-0 bottom-0 left-rail overflow-hidden ${
         current.template === 'Place' ? '[--lamp-x:24%] [--lamp-y:30%]' : '[--lamp-x:70%] [--lamp-y:38%]'
       }`}
     >
@@ -382,7 +370,7 @@ function Stage({ current, children }: { current: Beat; children?: ReactNode }) {
           <motion.div
             key={current.id}
             custom={direction}
-            className="absolute inset-x-0 top-0 bottom-24"
+            className="absolute inset-x-0 top-0 bottom-nav"
             variants={{
               // the outgoing scene dims before the incoming one is lit; at most 12 px of travel
               enter: (d: number) => ({ opacity: 0, x: 12 * d }),

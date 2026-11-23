@@ -59,10 +59,10 @@ function cards(): Card[] {
       render: () => (
         // The portrait ends well above the invitation, and the one sentence that says what this is can be read from across the hall.
         <div className="flex h-full items-center justify-between gap-16 px-28 pb-56">
-          <div className="max-w-[900px]">
-            <h1 className="text-[length:calc(var(--text-display-xl)*1.45)] leading-[1.05] text-ink">{t('app.title')}</h1>
-            <LampRule align="start" className="mt-7 max-w-[520px]" />
-            <p className="mt-7 font-body text-[length:var(--text-headline)] leading-[var(--text-headline--line-height)] font-normal text-ink">
+          <div className="max-w-225">
+            <h1 className="text-poster text-ink">{t('app.title')}</h1>
+            <LampRule align="start" className="mt-7 max-w-130" />
+            <p className="mt-7 font-body text-headline font-normal text-ink">
               {chapters[0]!.standfirst}
             </p>
           </div>
@@ -107,7 +107,7 @@ function cards(): Card[] {
           <StandingLamp height={420} />
           <div className="flex flex-col gap-8">
             <p className={`${labelRecipe} flex items-center gap-3`}>
-              <FlameMark size={24} />
+              <FlameMark size={22} />
               {chapters.find((c) => c.id === feature('namadwaar').chapter)?.title}
             </p>
             <div className="flex gap-20">
@@ -116,10 +116,10 @@ function cards(): Card[] {
                 { value: centreCountries().length, label: t('attract.countries') },
               ].map((n) => (
                 <div key={n.label}>
-                  <p className="font-display text-[length:calc(var(--text-display-xl)*2.2)] leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">
+                  <p className="numerals font-display text-numeral font-[560] text-accent-ink">
                     {formatNumber(n.value)}
                   </p>
-                  <p className="mt-2 max-w-[330px] text-body-lg text-ink">{n.label}</p>
+                  <p className="mt-2 max-w-82.5 text-body-lg text-ink">{n.label}</p>
                 </div>
               ))}
             </div>
@@ -133,9 +133,9 @@ function cards(): Card[] {
       render: () => (
         <div className="flex h-full items-center justify-center gap-16 px-28 pb-36">
           <Plate id={hall.media[0]!} maxWidth={940} maxHeight={640} />
-          <div className="max-w-[560px]">
+          <div className="max-w-140">
             <h2 className="text-display-lg text-ink">{hall.title}</h2>
-            <LampRule align="start" className="mt-5 max-w-[420px]" />
+            <LampRule align="start" className="mt-5 max-w-115" />
             <p className="mt-5 text-body-lg text-ink">{hall.standfirst}</p>
           </div>
         </div>
@@ -147,9 +147,9 @@ function cards(): Card[] {
       show: tiles.length === 6,
       render: () => (
         <div className="flex h-full items-center justify-center gap-20 px-28 pb-36">
-          <div className="max-w-[620px]">
+          <div className="max-w-155">
             <p className={`${labelRecipe} flex items-center gap-3`}>
-              <FlameMark size={24} />
+              <FlameMark size={22} />
               {chapters.find((c) => c.id === activities.chapter)?.title}
             </p>
             <h2 className="mt-4 text-display-xl text-ink">{activities.standfirst}</h2>
@@ -157,7 +157,7 @@ function cards(): Card[] {
           <div className="grid grid-cols-3 gap-3">
             {tiles.map((id) => (
               <div key={id} className="rounded-sm border border-line-strong p-1.5 shadow-2">
-                <Media id={id} displayWidth={280} displayHeight={250} fit="cover" decorative className="h-[250px] w-[280px] rounded-sm" />
+                <Media id={id} displayWidth={280} displayHeight={250} fit="cover" decorative className="h-62.5 w-70 rounded-sm" />
               </div>
             ))}
           </div>
@@ -215,7 +215,7 @@ export function Attract() {
         {/* the invitation: a brass plate, bottom centre, on every card */}
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2">
           <span aria-hidden="true" className="motif-lamp-rings absolute -inset-3 rounded-lg border-2 border-accent" />
-          <span className="relative flex h-28 w-[520px] items-center justify-center gap-5 rounded-md bg-accent-strong font-display text-headline font-[560] text-on-accent shadow-3 after:pointer-events-none after:absolute after:inset-[6px] after:rounded-sm after:border after:border-on-accent/45">
+          <span className="relative flex h-28 w-130 items-center justify-center gap-5 rounded-md bg-accent-strong font-display text-headline font-[560] text-on-accent shadow-3 after:pointer-events-none after:absolute after:inset-[6px] after:rounded-sm after:border after:border-on-accent/45">
             <FlameMark size={34} />
             {t('attract.cta')}
           </span>

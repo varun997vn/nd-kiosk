@@ -7,11 +7,13 @@
  * nothing here is brass but the code.
  */
 import { t } from '../content.ts';
-import { label as labelRecipe } from '../../theme/recipes.ts';
-import { Kicker, Rise } from '../ui.tsx';
+import { caption as captionRecipe, label as labelRecipe, rowRule } from '../../theme/recipes.ts';
+import { Body, Stage } from '../layout.tsx';
+import { BeatHeader, Rise } from '../ui.tsx';
 import { LeadCode } from './QRWall.tsx';
 import type { TrustsProps } from '../types.ts';
 
+/** Three columns, as the grid below is drawn. */
 const COLUMNS = 3;
 
 export function TrustsBeat({ props }: { props: TrustsProps }) {
@@ -23,34 +25,38 @@ export function TrustsBeat({ props }: { props: TrustsProps }) {
   const columns = Array.from({ length: COLUMNS }, (_, c) => props.items.slice(at, (at += base + (c < extra ? 1 : 0))));
 
   return (
-    <div className="flex h-full items-center gap-14 px-14 py-8 [--lamp-x:18%] [--lamp-y:46%]">
-      <Rise className="flex shrink-0 flex-col pl-4">
-        <Kicker className="mb-9">{t('label.scan')}</Kicker>
-        <div data-no-swipe>
-          <LeadCode linkId={props.qr} size={360} />
-        </div>
-      </Rise>
+    <Stage className="[--lamp-x:18%] [--lamp-y:46%]" header={
+        <BeatHeader headline={props.headline} standfirst={props.standfirst}>
+          <p className="text-body-lg text-ink">{t('label.scan')}</p>
+        </BeatHeader>
+      }
+    >
+      <Body>
+        <Rise className="col-span-4 row-span-6 flex min-w-0 flex-col pt-6">
+          <div data-no-swipe>
+            <LeadCode linkId={props.qr} size={360} />
+          </div>
+        </Rise>
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h1 className="text-display-lg text-ink">{props.headline}</h1>
-        {props.standfirst && <p className="mt-2 max-w-[760px] text-body-lg text-ink">{props.standfirst}</p>}
-        <div className="mt-7 grid gap-x-8 border-t border-line-strong" style={{ gridTemplateColumns: `repeat(${COLUMNS}, minmax(0, 1fr))` }}>
-          {columns.map((column, c) => (
-            <ul key={c}>
-              {column.map((trust) => (
-                <li key={trust.name} className="flex min-h-[104px] flex-col justify-center border-b border-line py-2.5">
-                  <span className="text-body leading-snug font-medium text-ink">{trust.name}</span>
-                  {trust.tags.length > 0 && (
-                    <span className={`${labelRecipe} mt-0.5`}>{trust.tags.map((tag) => t(`tag.${tag}`)).join(' · ')}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ))}
+        <div className="col-span-8 row-span-6 flex min-w-0 flex-col">
+          <div className="grid grid-cols-3 gap-x-gutter border-t border-line-strong">
+            {columns.map((column, c) => (
+              <ul key={c}>
+                {column.map((trust) => (
+                  <li key={trust.name} className={`flex min-h-26 flex-col justify-center py-2.5 ${rowRule}`}>
+                    <span className="text-body leading-snug font-medium text-ink">{trust.name}</span>
+                    {trust.tags.length > 0 && (
+                      <span className={`${labelRecipe} mt-0.5`}>{trust.tags.map((tag) => t(`tag.${tag}`)).join(' · ')}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          {/* what the two registrations printed beside the names mean */}
+          <p className={`mt-4 leading-snug ${captionRecipe}`}>{t('trusts.tagNote')}</p>
         </div>
-        {/* what the two registrations printed beside the names mean */}
-        <p className="mt-4 max-w-[1040px] text-[length:var(--text-label)] leading-snug text-ink-muted">{t('trusts.tagNote')}</p>
-      </div>
-    </div>
+      </Body>
+    </Stage>
   );
 }

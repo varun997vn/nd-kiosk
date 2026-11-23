@@ -59,7 +59,11 @@ Fonts are self-hosted under an open licence and must cover Latin with the diacri
 
 ## Layout constants (not themed)
 
-`--space-gutter` 32px, `--space-edge` 48px, `--touch-min` 64px, `--nav-height`, `--topbar-height`.
+`--space-gutter` 24px, `--space-edge` 48px, `--touch-min` 64px, `--nav-height` 96px, `--topbar-height` 84px.
+
+The layout standard adds the values a page is built from, as `--spacing-*` keys so that each has a utility (`px-edge`, `gap-gutter`, `p-card`, `h-control`): `edge` 48, `gutter` 24, `stage-top` 32, `stage-bottom` 16, `band` 100, `lede` 82, `card` 24, `tile` 16, `control` 72, `row` 72, `door` 112, `plate` 152, `thumb-w` 198, `thumb-h` 132, `mark` 44, `bar` 5, `measure` 820, `topbar` 84, `rail` 348, `nav` 96. The first five contract names above are aliases of these. A theme does not change them. `docs/DESIGN.md`, "Layout standard", says how they are used.
+
+Three type steps sit beside the scale for the same reason: `--text-caption` (the label's size in sentence case), `--text-numeral` (the one figure a stage is built round) and `--text-poster` (the book's title on the attract screen).
 
 ## Motifs
 

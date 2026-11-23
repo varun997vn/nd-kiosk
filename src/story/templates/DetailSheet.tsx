@@ -1,22 +1,22 @@
 /**
  * Overlay O1, the Detail sheet: rises from the foot of the stage, as tall as
- * its content needs (between 45 % and 80 % of the stage), and holds the rest
- * of one record. Closes with the Close plate at its foot, the close button
- * in its header, a touch on the dimmed stage, or a downward drag on its
- * header: the sheet follows the finger and the release is heard wherever it
+ * its content needs (between 40 % and 80 % of the stage), and holds the rest
+ * of one record. Closes with the Close plate at its foot (the one close
+ * control of every overlay), a touch on the dimmed stage, or a downward drag
+ * on its header: the sheet follows the finger and the release is heard wherever it
  * happens, because the pointer is captured on the press.
  */
-import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from 'react';
-import { ChevronRight, MapPin, X } from 'lucide-react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { ChevronDown, ChevronRight, MapPin, X } from 'lucide-react';
 import { animate, motion, useMotionValue } from 'framer-motion';
 import { FlameMark, LampRule } from '../../components/motifs/index.ts';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
-import { buttonIcon, buttonSecondary, label as labelRecipe } from '../../theme/recipes.ts';
+import { buttonSecondary, label as labelRecipe, row as rowRecipe, rowRule, thumb } from '../../theme/recipes.ts';
 import { formatDate, glossScope, glossed, t } from '../content.ts';
 import { sheetModel } from '../detail.ts';
-import { motionTokens } from '../motion.ts';
+import { motionTokens, STILL } from '../motion.ts';
 import { useStore } from '../store.tsx';
-import { Chip, FactRow, Kicker, PageChip, Plate, Scroller } from '../ui.tsx';
+import { Bullet, Chip, FactRow, Kicker, PageChip, Plate, Scroller } from '../ui.tsx';
 import { Counters } from './Counters.tsx';
 import type { DetailRef } from '../types.ts';
 
@@ -31,6 +31,8 @@ function Heading({ children }: { children: string }) {
 
 export function DetailSheet({ detail }: { detail: DetailRef }) {
   const { dispatch, follow } = useStore();
+  const well = useRef<HTMLDivElement | null>(null);
+  const [more, setMore] = useState(false);
   const m = motionTokens();
   const model = sheetModel(detail);
   glossScope(`sheet:${model.title}`);
@@ -88,7 +90,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
       <motion.section
         role="dialog"
         aria-label={model.title}
-        className="absolute inset-x-0 bottom-0 flex max-h-[80%] min-h-[45%] flex-col"
+        className="absolute inset-x-0 bottom-0 flex max-h-4/5 min-h-2/5 flex-col"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 12 }}
@@ -98,11 +100,11 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
         style={{ y: pull }}
         className="flex min-h-0 flex-1 flex-col rounded-t-lg border border-line border-t-2 border-t-line-strong bg-surface-raised shadow-3"
        >
-        <header className="relative flex shrink-0 touch-none items-start justify-between gap-8 border-b border-line px-12 pt-8 pb-5" {...handle}>
+        <header className="relative flex shrink-0 touch-none items-start justify-between gap-8 border-b border-line px-edge pt-8 pb-5" {...handle}>
           {/* the grab handle: the header can be drawn down to close */}
           <span aria-hidden="true" className="absolute top-2.5 left-1/2 h-1.5 w-16 -translate-x-1/2 rounded-full bg-accent" />
           <div className="min-w-0">
-            {model.kicker && <Kicker className="mb-1">{model.kicker}</Kicker>}
+            {model.kicker && <Kicker className="mb-2">{model.kicker}</Kicker>}
             <h2 className="text-headline text-ink">{model.title}</h2>
             {model.subtitle && <p className="font-display text-title text-accent-ink">{model.subtitle}</p>}
           </div>
@@ -112,17 +114,22 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                 {t('action.seeOnMap')}
               </Plate>
             )}
-            <button type="button" className={`${buttonIcon} h-[72px] w-[72px]`} aria-label={t('action.close')} onClick={close}>
-              <X size={30} aria-hidden="true" />
-            </button>
           </div>
         </header>
 
-        <Scroller fit className="min-h-0 flex-1">
-          <div className="flex gap-14 px-12 pt-7 pb-10">
+        <div className="relative flex min-h-0 flex-1 flex-col">
+        <Scroller
+          fit
+          className="min-h-0 flex-1"
+          onReady={(el) => {
+            well.current = el;
+          }}
+          onScroll={(el) => setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 8)}
+        >
+          <div className="flex gap-12 px-edge pt-6 pb-10">
             <div className="flex min-w-0 flex-1 flex-col gap-6">
               {model.paragraphs.length > 0 && (
-                <div className="flex max-w-[900px] flex-col gap-4">
+                <div className="flex max-w-measure flex-col gap-4">
                   {model.paragraphs.map((p, i) => (
                     <p key={i} className={i === 0 ? 'text-body-lg text-ink' : 'text-body text-ink'}>
                       {glossed(p)}
@@ -134,19 +141,20 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
               {model.rows.length > 0 && (
                 <ul className="flex flex-col">
                   {model.rows.map((row) => (
-                    <li key={row.label} className="border-b border-line">
+                    <li key={row.label} className={rowRule}>
                       <button
                         type="button"
                         disabled={!row.target}
                         onClick={() => row.target && follow(row.target)}
-                        className="flex min-h-[88px] w-full items-center gap-6 py-3 text-left transition-colors duration-fast ease-standard enabled:active:bg-surface-tint"
+                        data-ui="row"
+                        className={`${rowRecipe} gap-6`}
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block font-display text-title text-accent-ink">{row.label}</span>
                           <span className="block text-body text-ink">{glossed(row.value)}</span>
                         </span>
                         {row.page ? <PageChip page={row.page} /> : null}
-                        {row.target && <ChevronRight size={30} className="shrink-0 text-accent-ink" aria-hidden="true" />}
+                        {row.target && <ChevronRight size={28} className="shrink-0 text-accent-ink" aria-hidden="true" />}
                       </button>
                     </li>
                   ))}
@@ -156,7 +164,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
               {model.figures.length > 0 && <Counters figures={model.figures} size="panel" playKey={`sheet:${model.title}`} />}
 
               {model.sections.map((section, i) => (
-                <section key={section.heading + i} ref={i === model.openAt ? (el) => void (openAt.current = el) : undefined} className="max-w-[900px] scroll-mt-4">
+                <section key={section.heading + i} ref={i === model.openAt ? (el) => void (openAt.current = el) : undefined} className="max-w-measure scroll-mt-4">
                   {section.heading && <Heading>{section.heading}</Heading>}
                   {section.body.map((p) => (
                     <p key={p} className="mb-2 text-body text-ink">
@@ -167,7 +175,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                     <ul className="flex flex-col gap-1.5">
                       {section.items.map((item) => (
                         <li key={item} className="flex gap-3 text-body text-ink">
-                          <span aria-hidden="true" className="mt-[13px] h-2 w-2 shrink-0 rounded-full bg-accent" />
+                          <Bullet />
                           {glossed(item, 1)}
                         </li>
                       ))}
@@ -184,9 +192,9 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                       type="button"
                       aria-label={t('action.enlargePhoto')}
                       onClick={() => follow({ to: 'lightbox', media: filled, index })}
-                      className="rounded-sm border border-line-strong p-1.5 shadow-1 transition-transform duration-fast ease-standard active:scale-[0.98]"
+                      className={thumb}
                     >
-                      <Media id={id} displayWidth={210} className="h-[132px] w-[198px] rounded-sm" />
+                      <Media id={id} displayWidth={210} className="h-thumb-h w-thumb-w rounded-sm" />
                     </button>
                   ))}
                 </div>
@@ -194,10 +202,10 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
             </div>
 
             {aside && (
-              <aside className="flex w-[470px] shrink-0 flex-col gap-5 border-l border-line pl-10">
+              <aside className="flex w-119 shrink-0 flex-col gap-5 border-l border-line pl-12">
                 {model.note && <p className="text-body text-ink-muted">{glossed(model.note)}</p>}
                 {model.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-3">
                     {model.tags.map((tag) => (
                       <Chip key={tag}>{tag}</Chip>
                     ))}
@@ -222,7 +230,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                     <p className={labelRecipe}>{t('label.dates')}</p>
                     {model.events.map((event) => (
                       <p key={event.date + event.title} className="mb-1 text-body text-ink">
-                        <span className="font-semibold text-accent-ink [font-feature-settings:'lnum','tnum']">{formatDate(event.date)}</span> {glossed(event.title, 1)}
+                        <span className="font-semibold text-accent-ink numerals">{formatDate(event.date)}</span> {glossed(event.title, 1)}
                       </p>
                     ))}
                   </div>
@@ -239,12 +247,26 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
             )}
           </div>
         </Scroller>
+        {/* more below: the text fades out at the foot instead of being cut through */}
+        {more && <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface-raised to-transparent" />}
+        </div>
         {/* the way back where every other way back is: the foot, on the left */}
-        <footer className="flex shrink-0 items-center justify-between gap-6 border-t border-line px-12 py-3">
-          <button type="button" className={buttonSecondary} onClick={close}>
-            <X size={24} aria-hidden="true" />
-            {t('action.close')}
-          </button>
+        <footer className="flex shrink-0 items-center justify-between gap-6 border-t border-line px-edge py-3">
+          <div className="flex items-center gap-4">
+            <button type="button" className={buttonSecondary} onClick={close}>
+              <X size={24} aria-hidden="true" />
+              {t('action.close')}
+            </button>
+            {more && (
+              // a sheet that runs on says so, and one touch brings the next screenful
+              <Plate
+                onPress={() => well.current?.scrollBy({ top: well.current.clientHeight * 0.8, behavior: STILL ? 'auto' : 'smooth' })}
+                trailing={<ChevronDown size={24} aria-hidden="true" />}
+              >
+                {t('action.more')}
+              </Plate>
+            )}
+          </div>
           <div className="flex flex-wrap items-center justify-end gap-3">
             {pages.map((page) => (
               <PageChip key={page} page={page} />

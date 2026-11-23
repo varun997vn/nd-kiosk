@@ -14,10 +14,10 @@
 import { Maximize2 } from 'lucide-react';
 import { LampRule, MantraWeave, StandingLamp } from '../../components/motifs/index.ts';
 import { Media, coverScale, isFilled, mediaMeta } from '../../components/ui/Media.tsx';
-import { label as labelRecipe } from '../../theme/recipes.ts';
+import { label as labelRecipe, numeral } from '../../theme/recipes.ts';
 import { chapter, glossed, t } from '../content.ts';
 import { useStore } from '../store.tsx';
-import { Hero, Rise } from '../ui.tsx';
+import { Hero, Rise, EnlargeMark } from '../ui.tsx';
 import { DoorsOpener } from './Doors.tsx';
 import type { OpenerProps } from '../types.ts';
 
@@ -49,18 +49,18 @@ function PlainOpener({ props, chapterId }: { props: OpenerProps; chapterId: stri
 
   return (
     <div className="relative isolate flex h-full items-center">
-      <div className={`relative z-10 flex shrink-0 flex-col justify-center pl-16 ${picture ? 'w-[640px] pr-6' : 'w-[900px]'}`}>
+      <div className={`relative z-10 flex shrink-0 flex-col justify-center pl-edge ${picture ? 'w-160 pr-6' : 'w-225'}`}>
         <div className="flex items-end gap-8">
-          <p className="font-display text-[length:calc(var(--text-display-xl)*1.5)] leading-[0.9] text-accent-ink [font-feature-settings:'lnum']">{c.order}</p>
+          <p className={numeral.stage}>{c.order}</p>
           {picture && <StandingLamp height={190} />}
         </div>
         <h1 className="mt-8 text-display-xl text-ink">{props.headline}</h1>
-        <LampRule align="start" className="mt-5 max-w-[460px]" />
-        {props.standfirst && <p className="mt-5 max-w-[560px] text-body-lg text-ink">{glossed(props.standfirst)}</p>}
+        <LampRule align="start" className="mt-5 max-w-115" />
+        {props.standfirst && <p className="mt-5 max-w-140 text-body-lg text-ink">{glossed(props.standfirst)}</p>}
       </div>
 
       {props.mosaic ? (
-        <div className="flex flex-1 flex-col items-center justify-center pr-12 pl-6" data-no-swipe>
+        <div className="flex flex-1 flex-col items-center justify-center pr-edge pl-6" data-no-swipe>
           {/* one object, as in the book: nine photographs in a single frame */}
           <div className="grid grid-cols-3 gap-1.5 rounded-sm border border-line-strong bg-surface-raised p-2.5 shadow-3">
             {props.mosaic.map((id, i) => (
@@ -72,14 +72,14 @@ function PlainOpener({ props, chapterId }: { props: OpenerProps; chapterId: stri
                   onClick={() => follow({ to: 'lightbox', media: tiles, index: tiles.indexOf(id) })}
                   className="block transition-transform duration-fast ease-standard enabled:active:scale-[0.98]"
                 >
-                  <Media id={id} displayWidth={TILE.width} displayHeight={TILE.height} fit="cover" className="h-[250px] w-[274px]" />
+                  <Media id={id} displayWidth={TILE.width} displayHeight={TILE.height} fit="cover" className="h-62.5 w-68.5" />
                 </button>
               </Rise>
             ))}
           </div>
           {tiles.length > 0 && (
             <p className={`${labelRecipe} mt-4 flex items-center gap-3 self-end`}>
-              <Maximize2 size={22} aria-hidden="true" />
+              <Maximize2 size={24} aria-hidden="true" />
               {t('action.touchPhoto')}
             </p>
           )}
@@ -95,16 +95,11 @@ function PlainOpener({ props, chapterId }: { props: OpenerProps; chapterId: stri
           style={{ width: BLEED.width }}
         >
           <Media id={hero} displayWidth={BLEED.width} displayHeight={BLEED.height} className="h-full w-full" />
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[220px] bg-gradient-to-r from-surface to-transparent" />
-          <span
-            aria-hidden="true"
-            className="absolute top-8 left-8 grid h-14 w-14 place-items-center rounded-full border-2 border-line-strong bg-surface-raised text-accent-ink shadow-1"
-          >
-            <Maximize2 size={24} />
-          </span>
+          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-55 bg-gradient-to-r from-surface to-transparent" />
+          <EnlargeMark className="absolute top-8 left-8" />
         </button>
       ) : hero ? (
-        <div className="flex flex-1 items-center justify-center pr-14 pl-6">
+        <div className="flex flex-1 items-center justify-center pr-edge pl-6">
           <Hero id={hero} maxWidth={820} maxHeight={720} gallery={gallery} fallbackAspect={1.6} />
         </div>
       ) : (

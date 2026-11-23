@@ -117,7 +117,7 @@ In `docs/reviews/ux-clarity-ch1-4-2026-11-23.md` and `docs/reviews/ux-clarity-ch
 
 **Still open**
 
-1. Question 3, the web address on the p. 69 banner: no answer was given, so it is still not shown.
+1. Question 3, the web address on the p. 69 banner: no answer was given, so it is still not shown. - www.godindia.org
 2. The 80G / FCRA wording on 7.4.
 3. The 36 empty picture slots: you will fill them later.
 4. Inferred states: you confirmed the list. Only Dommasandra carried a flag about it, and that flag now records your confirmation; the other states are stored without a flag.

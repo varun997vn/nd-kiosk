@@ -10,6 +10,8 @@ import { dateParts, glossedEach, t, type DatedEvent, type Timing } from '../cont
 import { parseHours } from '../hours.ts';
 import { motionTokens, STILL } from '../motion.ts';
 import { useStore } from '../store.tsx';
+import { numeral } from '../../theme/recipes.ts';
+import { Body, Slot, Stage } from '../layout.tsx';
 import { BeatHeader } from '../ui.tsx';
 import { feature } from '../content.ts';
 import type { DayDialProps } from '../types.ts';
@@ -43,15 +45,15 @@ export function DayDial({ timings, size, since, playKey }: Props) {
   return (
     <div className={`flex min-h-0 items-stretch ${stage ? 'gap-14' : 'gap-8'}`}>
       {since && date && (
-        <div className={`flex shrink-0 flex-col justify-center border-r border-line ${stage ? 'w-[330px] pr-12' : 'w-[218px] pr-7'}`}>
+        <div className={`flex shrink-0 flex-col justify-center border-r border-line ${stage ? 'w-80 pr-12' : 'w-56 pr-card'}`}>
           <p className="text-body text-ink-muted">{since.label}</p>
-          <p className={`font-display text-accent-ink [font-feature-settings:'lnum','tnum'] ${stage ? 'text-display-xl' : 'text-display-lg'}`}>
+          <p className={stage ? numeral.large : numeral.panel}>
             {date.year}
           </p>
           {date.month && <p className="font-display text-title text-ink">{[date.day, date.month].filter(Boolean).join(' ')}</p>}
         </div>
       )}
-      <div className="flex min-w-0 flex-1 flex-col justify-center">
+      <div className="@container flex min-w-0 flex-1 flex-col justify-center">
         <div className={`flex flex-col ${stage ? 'gap-7' : 'gap-4'}`}>
           {timings.map((timing, row) => {
             const spans = parseHours(timing.hours);
@@ -90,7 +92,7 @@ export function DayDial({ timings, size, since, playKey }: Props) {
           {TICKS.map(([at, key], i) => (
             <span
               key={at}
-              className="absolute top-0 flex flex-col text-[length:var(--text-label)] leading-none text-ink-muted"
+              className="absolute top-0 flex flex-col text-caption leading-none text-ink-muted"
               style={{
                 left: `${(at / DAY) * 100}%`,
                 transform: i === 0 ? undefined : i === TICKS.length - 1 ? 'translateX(-100%)' : 'translateX(-50%)',
@@ -98,7 +100,8 @@ export function DayDial({ timings, size, since, playKey }: Props) {
               }}
             >
               <span className="mb-1.5 block h-2 w-px bg-line-strong" />
-              {t(key)}
+              {/* a narrow band keeps every tick and names midnight and noon */}
+              <span className={i % 2 === 1 ? '@max-md:hidden' : ''}>{t(key)}</span>
             </span>
           ))}
         </div>
@@ -111,11 +114,12 @@ export function DayDial({ timings, size, since, playKey }: Props) {
 export function DayDialBeat({ props, beatId }: { props: DayDialProps; beatId: string }) {
   const record = feature(props.feature);
   return (
-    <div className="flex h-full flex-col gap-10 px-12 pt-10">
-      <BeatHeader headline={props.headline} standfirst={props.standfirst} />
-      <div className="flex flex-1 flex-col justify-center pb-10">
-        <DayDial timings={record.timings} size="stage" playKey={`${beatId}:dial`} />
-      </div>
-    </div>
+    <Stage header={<BeatHeader headline={props.headline} standfirst={props.standfirst} />}>
+      <Body>
+        <Slot span={12} rows={4} className="flex flex-col justify-center">
+          <DayDial timings={record.timings} size="stage" playKey={`${beatId}:dial`} />
+        </Slot>
+      </Body>
+    </Stage>
   );
 }

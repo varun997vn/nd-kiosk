@@ -16,6 +16,7 @@ import { glossed, t } from '../content.ts';
 import { BOUNDARY, PLACES, PLAN, type Glyph } from '../data/ashramPlan.ts';
 import { useRemembered, useStore } from '../store.tsx';
 import { BeatHeader, Plate, fitBox, leadsToPage } from '../ui.tsx';
+import { Stage } from '../layout.tsx';
 import type { IndexItem, IndexProps } from '../types.ts';
 
 /** Line drawings of the nine kinds of building, on a 40 px grid. */
@@ -90,9 +91,8 @@ export function PlanIndex({ props }: { props: IndexProps }) {
     `M${gate.left} ${gate.y - inset}H${b.x + inset}V${b.y + inset}H${b.x + b.width - inset}V${gate.y - inset}H${gate.right}`;
 
   return (
-    <div className="flex h-full flex-col px-12 pt-8 pb-3">
-      <BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} />
-      <div className="mt-4 flex min-h-0 flex-1 gap-10">
+    <Stage header={<BeatHeader kicker={props.kicker} headline={props.headline} standfirst={props.standfirst} />}>
+      <div className="mt-gutter flex min-h-0 flex-1 gap-gutter">
         <div className="relative shrink-0" style={{ width: PLAN.width, height: PLAN.height }}>
           <svg aria-hidden="true" viewBox={`0 0 ${PLAN.width} ${PLAN.height}`} className="absolute inset-0 h-full w-full">
             {/* the compound: lit ground inside a double wall, open at the entrance */}
@@ -133,12 +133,12 @@ export function PlanIndex({ props }: { props: IndexProps }) {
                 <span
                   className={`grid h-[76px] w-[76px] place-items-center rounded-full border-2 shadow-2 transition-[background-color,transform] duration-fast ease-standard group-active:scale-95 ${
                     hasPage ? 'border-accent bg-accent text-on-accent' : 'border-line-strong bg-surface-raised text-accent-ink hc:border-[3px]'
-                  } ${isSelected ? 'scale-110 outline outline-[3px] outline-offset-4 outline-highlight' : ''}`}
+                  } ${isSelected ? 'scale-110 outline-3 outline-offset-3 outline-highlight' : ''}`}
                 >
                   <GlyphMark glyph={at.glyph} size={46} />
                 </span>
                 <span
-                  className={`mt-4 inline-flex items-center gap-0.5 rounded-sm px-2 py-0.5 text-center text-[length:var(--text-label)] leading-tight font-semibold ${
+                  className={`mt-4 inline-flex items-center gap-0.5 rounded-sm px-2 py-0.5 text-center text-caption leading-tight font-semibold ${
                     isSelected ? 'bg-surface-tint text-ink shadow-1' : 'bg-surface text-accent-ink'
                   }`}
                 >
@@ -148,17 +148,17 @@ export function PlanIndex({ props }: { props: IndexProps }) {
               </button>
             );
           })}
-          {props.caption && <p className="absolute right-0 bottom-0 text-[length:var(--text-label)] text-ink-muted">{glossed(props.caption, 1)}</p>}
+          {props.caption && <p className="absolute right-0 bottom-0 text-caption text-ink-muted">{glossed(props.caption, 1)}</p>}
         </div>
 
         {selected && (
-          <aside key={selected.id} className={`${card} lamp-raise min-w-0 flex-1`} style={{ height: PLAN.height }}>
+          <aside key={selected.id} data-ui="card" className={`${card} lamp-raise min-w-0 flex-1`} style={{ height: PLAN.height }}>
             <CardPicture item={selected} glyph={PLACES[selected.id]!.glyph} />
-            <div className="flex min-h-0 flex-1 flex-col gap-1.5 px-6 pt-4 pb-5">
+            <div className="flex min-h-0 flex-1 flex-col gap-1.5 p-card">
               <h2 className="text-title leading-tight text-ink">{selected.title}</h2>
               {selected.subtitle && <p className="font-display text-body-lg leading-tight text-accent-ink">{selected.subtitle}</p>}
               {selected.body && <p className="text-body leading-snug text-ink">{glossed(selected.body, 1)}</p>}
-              <div className="mt-auto flex flex-wrap gap-3 pt-2">
+              <div className="mt-auto flex flex-wrap gap-4 pt-2">
                 {leadsToPage(selected.target) && (
                   <Plate onPress={() => go(selected)} trailing={<ChevronRight size={24} aria-hidden="true" />}>
                     {t('action.stepInside')}
@@ -174,6 +174,6 @@ export function PlanIndex({ props }: { props: IndexProps }) {
           </aside>
         )}
       </div>
-    </div>
+    </Stage>
   );
 }

@@ -67,6 +67,42 @@
   --text-label: 19px;
   --text-label--line-height: 26px;
   --text-label--letter-spacing: 0.13em;
+  /* A caption or a second line: the label's size in sentence case, untracked. */
+  --text-caption: 19px;
+  --text-caption--line-height: 26px;
+  /* The title of the book on the attract screen. */
+  --text-poster: 122px;
+  --text-poster--line-height: 128px;
+  /* The one numeral a whole stage is built round (a counter, a chapter number). */
+  --text-numeral: 160px;
+  --text-numeral--line-height: 160px;
+
+  /* --- Layout standard (docs/DESIGN.md, "Layout standard") ---------------
+     Not themed: the same in both contrast sets. They sit in @theme so each
+     has a utility (px-edge, gap-gutter, p-card, h-control, min-h-row), and no
+     template writes a pixel size of its own. src/story/layout.tsx holds the
+     same numbers for the photograph boxes it has to compute; tests/
+     ui-standard.test.ts keeps the two in step. */
+  --spacing-topbar: 84px; /* the story shell's top bar                      */
+  --spacing-rail: 348px; /* the chapter rail                                */
+  --spacing-nav: 96px; /* the foot strip: Previous, progress, Next          */
+  --spacing-edge: 48px; /* stage side inset: every page starts at x = 396   */
+  --spacing-gutter: 24px; /* between containers, and under the header band  */
+  --spacing-stage-top: 32px;
+  --spacing-stage-bottom: 16px;
+  --spacing-band: 100px; /* header band: kicker line, 8 px, one title line  */
+  --spacing-lede: 82px; /* 8 px and two lines of standfirst under the band  */
+  --spacing-card: 24px; /* padding of a panel or a card body                */
+  --spacing-tile: 16px; /* padding of a compact tile                        */
+  --spacing-control: 72px; /* height of every button, plate and icon button */
+  --spacing-row: 72px; /* least height of a list row that can be touched    */
+  --spacing-door: 112px; /* a row that is a door: label over a title        */
+  --spacing-plate: 152px; /* the title plate under a card's photograph      */
+  --spacing-thumb-w: 198px; /* a small photograph: 3 to 2                   */
+  --spacing-thumb-h: 132px;
+  --spacing-mark: 44px; /* the enlarge sign                                 */
+  --spacing-bar: 5px; /* the brass bar of the selected row                  */
+  --spacing-measure: 820px; /* the longest line of running text             */
 
   /* --- Shape: small radii, like cut stone and beaten metal -------------- */
   --radius-sm: 4px;
@@ -103,11 +139,11 @@
   --duration-slow: 950ms; /* scene changes and camera moves              */
 
   /* --- Layout constants (not themed) ------------------------------------ */
-  --space-gutter: 32px;
-  --space-edge: 48px; /* bezel safety margin                             */
+  --space-gutter: var(--spacing-gutter);
+  --space-edge: var(--spacing-edge); /* bezel safety margin              */
   --touch-min: 64px; /* every interactive element clears this            */
-  --nav-height: 96px; /* the story shell's foot strip: Previous, progress, Next */
-  --topbar-height: 84px; /* the story shell's top bar                           */
+  --nav-height: var(--spacing-nav);
+  --topbar-height: var(--spacing-topbar);
 
   /* --- Map: the globe as a dark jewel with points of light --------------
      src/map/tokens.ts reads exactly these names. */

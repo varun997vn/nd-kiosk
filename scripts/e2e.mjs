@@ -405,13 +405,17 @@ await run('portrait', async () => {
 
 /* 11 ---------------------------------------------------------------------- */
 await run('counts', async () => {
+  // A branch page is counted among the pages Next walks: 1 of N, 2 of N ... with no number passed over.
+  // Its way back names every card of the index, which may be more.
   for (const [index, noun] of [['2.3', 'places'], ['3.2', 'places'], ['4.2', 'activities']]) {
-    for (const branch of beats.filter((b) => b.branchOf === index)) {
+    const walk = beats.filter((b) => b.branchOf === index);
+    for (const [n, branch] of walk.entries()) {
       await open(branch.id);
       const text = (await page.locator('main footer').innerText()).replace(/\s+/g, ' ');
       const all = text.match(new RegExp(`All (\\d+) ${noun}`, 'i'));
       const of = text.match(/(\d+) of (\d+)/i);
-      expect(!!all && !!of && all[1] === of[2] && Number(of[1]) <= Number(of[2]), `${branch.id}: the counter and the way back name the same total ("${text}")`);
+      expect(!!of && Number(of[1]) === n + 1 && Number(of[2]) === walk.length, `${branch.id}: the counter runs ${n + 1} of ${walk.length} ("${text}")`);
+      expect(!!all && Number(all[1]) >= walk.length, `${branch.id}: the way back names every card of its index ("${text}")`);
     }
   }
   await open('3.2');

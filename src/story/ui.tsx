@@ -9,7 +9,7 @@ import { motion } from 'framer-motion';
 import { FlameMark, PlinthFrame } from '../components/motifs/index.ts';
 import { Media, isFilled, mediaMeta } from '../components/ui/Media.tsx';
 import { debug } from '../debug.ts';
-import { buttonPrimary, buttonSecondary, label as labelRecipe, sourcePill } from '../theme/recipes.ts';
+import { buttonPrimary, buttonSecondary, caption as captionRecipe, enlargeMark, label as labelRecipe, sourcePill } from '../theme/recipes.ts';
 import { glossed, t } from './content.ts';
 import { motionTokens, stagger } from './motion.ts';
 import { beatOfFeature } from './journey.ts';
@@ -92,6 +92,11 @@ export function FactRow({ label, value, className = '' }: { label: string; value
   );
 }
 
+/** The brass dot of a plain list, set on the first line of its entry. */
+export function Bullet() {
+  return <span aria-hidden="true" className="mt-3 h-2 w-2 shrink-0 rounded-full bg-accent" />;
+}
+
 /** A small tag that is only read: a square cream outline, no brass, so it is not mistaken for a round touchable chip. */
 export function Chip({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
@@ -102,26 +107,34 @@ export function Chip({ children, className = '' }: { children: ReactNode; classN
 }
 
 /** A chip that leads somewhere: brass, and a full touch target. */
-export function ChipButton({ children, onPress, pressed }: { children: ReactNode; onPress: () => void; pressed?: boolean }) {
+export function ChipButton({ children, onPress, pressed, count }: { children: ReactNode; onPress: () => void; pressed?: boolean; count?: number }) {
   return (
     <button
       type="button"
       onClick={onPress}
       aria-pressed={pressed}
-      className="touch-target inline-flex items-center gap-2 rounded-full border-2 border-line-strong bg-surface-raised px-5 text-body font-semibold text-accent-ink shadow-1 transition-[transform,background-color] duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint aria-pressed:border-highlight aria-pressed:bg-surface-tint aria-pressed:text-ink"
+      data-ui="chip"
+      className="group touch-target inline-flex items-center gap-2.5 rounded-full border-2 border-line-strong bg-surface-raised px-5 text-body leading-tight font-semibold whitespace-nowrap text-accent-ink shadow-1 transition-[transform,background-color,border-color] duration-fast ease-standard active:scale-[0.98] active:border-accent active:bg-surface-tint aria-pressed:border-accent aria-pressed:bg-surface-tint aria-pressed:text-ink"
     >
       {children}
+      {count !== undefined && (
+        // the count of what the chip holds; filled when the chip is the selected one, so selection is not colour alone
+        <span className="numerals grid h-8 min-w-8 place-items-center rounded-full border border-line-strong px-2 font-display text-caption leading-none text-ink-muted group-aria-pressed:border-highlight group-aria-pressed:bg-highlight group-aria-pressed:text-on-accent">
+          {count}
+        </span>
+      )}
     </button>
   );
 }
 
 /** Content that is lit, not flown in: opacity with at most 12 px of travel, optionally staggered. */
-export function Rise({ children, index = 0, className = '', style }: { children: ReactNode; index?: number; className?: string; style?: CSSProperties }) {
+export function Rise({ children, index = 0, className = '', style, ui }: { children: ReactNode; index?: number; className?: string; style?: CSSProperties; ui?: string }) {
   const m = motionTokens();
   return (
     <motion.div
       className={className}
       style={style}
+      data-ui={ui}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: m.base, ease: m.emphasis, delay: stagger(index) }}
@@ -132,6 +145,15 @@ export function Rise({ children, index = 0, className = '', style }: { children:
 }
 
 /* --- photographs ------------------------------------------------------------ */
+
+/** The sign that a picture or a code enlarges. The figure it belongs to is the button. */
+export function EnlargeMark({ className = '' }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`${enlargeMark} ${className}`}>
+      <Maximize2 size={20} />
+    </span>
+  );
+}
 
 /** Never enlarge a photograph beyond this factor of its original width. */
 const MAX_UPSCALE = 1.3;
@@ -222,12 +244,10 @@ export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption 
         </span>
         {caption && (text || page || meta.filled) && (
           <span className={`flex items-start gap-4 ${plinth ? 'mt-7' : 'mt-3'}`}>
-            <span className="min-w-0 flex-1 text-[length:var(--text-label)] leading-[var(--text-label--line-height)] text-ink-muted">{text}</span>
+            <span className={`min-w-0 flex-1 ${captionRecipe}`}>{text}</span>
             {page ? <PageChip page={page} /> : null}
             {meta.filled && (
-              <span aria-hidden="true" className="-mt-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-line-strong bg-surface-raised text-accent-ink shadow-1">
-                <Maximize2 size={20} />
-              </span>
+              <EnlargeMark className="-mt-1.5" />
             )}
           </span>
         )}
@@ -329,25 +349,36 @@ type HeaderProps = {
   children?: ReactNode;
 };
 
-/** Kicker, headline, subtitle and standfirst of a stage beat. */
+/**
+ * The header band of a content page: kicker, headline, count or subtitle, on
+ * one fixed height, so the title stands at the same place on every page
+ * whether or not a kicker is above it. A standfirst adds one more fixed
+ * block beneath, two lines at most.
+ */
 export function BeatHeader({ kicker, headline, subtitle, standfirst, count, className = '', children }: HeaderProps) {
   return (
-    <header className={`flex items-end justify-between gap-10 ${className}`}>
-      <div className="min-w-0">
-        {kicker && <Kicker className="mb-2">{kicker}</Kicker>}
-        <div className="flex flex-wrap items-baseline gap-x-6">
-          <h1 className={`${headline.length > 44 ? 'text-headline' : 'text-display-lg'} text-ink`}>{headline}</h1>
-          {count && (
-            <p className="flex items-baseline gap-3 font-display text-headline text-accent-ink [font-feature-settings:'lnum','tnum']">
-              {count.value}
-              <span className={labelRecipe}>{count.label}</span>
-            </p>
-          )}
-          {subtitle && <p className="font-display text-title text-accent-ink">{subtitle}</p>}
+    <header data-ui="header" className={`shrink-0 ${className}`}>
+      <div className="flex h-band items-end justify-between gap-10">
+        <div className="min-w-0">
+          {kicker && <Kicker className="mb-2">{kicker}</Kicker>}
+          <div className="flex flex-wrap items-baseline gap-x-6">
+            <h1 className={`${headline.length > 44 ? 'text-headline' : 'text-display-lg'} text-ink`}>{headline}</h1>
+            {count && (
+              <p className="numerals flex items-baseline gap-3 font-display text-headline text-accent-ink">
+                {count.value}
+                <span className={labelRecipe}>{count.label}</span>
+              </p>
+            )}
+            {subtitle && <p className="font-display text-title text-accent-ink">{subtitle}</p>}
+          </div>
         </div>
-        {standfirst && <p className="mt-2 max-w-[820px] text-body-lg text-ink">{glossed(standfirst)}</p>}
+        {children}
       </div>
-      {children}
+      {standfirst && (
+        <div className="h-lede pt-2">
+          <p className="max-w-measure text-body-lg text-ink">{glossed(standfirst)}</p>
+        </div>
+      )}
     </header>
   );
 }

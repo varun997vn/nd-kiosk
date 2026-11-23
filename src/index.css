@@ -171,6 +171,11 @@
   min-height: var(--touch-min);
 }
 
+/* Figures: lining, tabular numerals, so a count does not shift as it runs. */
+@utility numerals {
+  font-feature-settings: "lnum", "tnum";
+}
+
 /* Reduced motion. The duration tokens already collapse (theme.css); this
    catches anything timed by hand and stops every loop outright, because a
    looping animation with a collapsed duration would strobe. */

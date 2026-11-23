@@ -97,7 +97,7 @@ export function IdleWatch() {
         {prompt?.docked && (
           <motion.div
             key="dock"
-            className={`pointer-events-none absolute z-[45] flex justify-center ${overlaid ? 'inset-x-0 top-6' : 'right-0 bottom-3 left-[348px]'}`}
+            className={`pointer-events-none absolute z-45 flex justify-center ${overlaid ? 'inset-x-0 top-6' : 'right-0 bottom-3 left-rail'}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -107,7 +107,7 @@ export function IdleWatch() {
               type="button"
               data-idle-prompt="dock"
               onClick={dismiss}
-              className="pointer-events-auto relative flex h-[72px] w-[440px] items-center justify-center overflow-hidden rounded-md border-2 border-accent bg-surface-raised font-display text-title text-ink shadow-3"
+              className="pointer-events-auto relative flex h-control w-110 items-center justify-center overflow-hidden rounded-md border-2 border-accent bg-surface-raised font-display text-title text-ink shadow-3"
             >
               {t('idle.prompt')}
               <motion.span
@@ -129,13 +129,13 @@ export function IdleWatch() {
               type="button"
               data-idle-prompt="centre"
               onClick={dismiss}
-              className="fixed inset-0 z-[80] grid h-full w-full cursor-default place-items-center bg-scrim/60"
+              className="fixed inset-0 z-80 grid h-full w-full cursor-default place-items-center bg-scrim/60"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: m.base, ease: m.standard }}
             >
-              <span className="relative grid h-[340px] w-[340px] place-items-center rounded-full border border-line-strong bg-surface-raised shadow-3">
+              <span className="relative grid size-85 place-items-center rounded-full border border-line-strong bg-surface-raised shadow-3">
                 <svg aria-hidden="true" viewBox="0 0 340 340" className="absolute inset-0 h-full w-full -rotate-90">
                   <circle cx={170} cy={170} r={150} fill="none" stroke="var(--color-line)" strokeWidth={6} />
                   <motion.circle
@@ -152,7 +152,7 @@ export function IdleWatch() {
                     transition={{ duration: prompt.seconds, ease: 'linear' }}
                   />
                 </svg>
-                <span className="max-w-[240px] text-center font-display text-headline text-ink">{t('idle.prompt')}</span>
+                <span className="max-w-60 text-center font-display text-headline text-ink">{t('idle.prompt')}</span>
               </span>
             </motion.button>
           )}

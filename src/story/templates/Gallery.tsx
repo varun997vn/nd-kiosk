@@ -12,13 +12,17 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { feature, figure, formatNumber, glossOf, glossScope, glossed, proseOf, type Feature } from '../content.ts';
 import { isFilled } from '../../components/ui/Media.tsx';
-import { label as labelRecipe } from '../../theme/recipes.ts';
+import { caption as captionRecipe, label as labelRecipe, numeral, rowRule, selectedBar } from '../../theme/recipes.ts';
+import { Body, Stage, slotBox } from '../layout.tsx';
 import { motionTokens } from '../motion.ts';
 import { useRemembered, useStore } from '../store.tsx';
-import { FactRow, Hero, PageChip } from '../ui.tsx';
+import { BeatHeader, FactRow, Hero, PageChip } from '../ui.tsx';
 import type { GalleryProps } from '../types.ts';
 
 const KEY = 'gallery:selected';
+
+/** The picture of a programme: four columns of the eight the programme is told in. */
+const PICTURE = slotBox(4, 5, true);
 
 const contains = (whole: string, part: string) => whole.toLowerCase().includes(part.trim().toLowerCase());
 
@@ -37,8 +41,8 @@ function Programme({ f }: { f: Feature }) {
   const hero = f.media[0];
 
   return (
-    <div className="flex h-full min-h-0 gap-10">
-      {hero && isFilled(hero) && <Hero id={hero} maxWidth={470} maxHeight={470} gallery={f.media} plinth caption={false} className="mt-3 ml-3" />}
+    <div className="flex h-full min-h-0 gap-gutter pl-gutter">
+      {hero && isFilled(hero) && <Hero id={hero} maxWidth={PICTURE.width - 44} maxHeight={PICTURE.height - 44} gallery={f.media} plinth caption={false} className="mt-6 ml-6" />}
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div>
           <h2 className="text-headline text-ink">{f.title}</h2>
@@ -48,18 +52,18 @@ function Programme({ f }: { f: Feature }) {
         {figures.map((fig) => (
           <div key={fig.label}>
             <p className={`${labelRecipe} h-7`}>{fig.qualifier ?? ''}</p>
-            <p className="font-display text-display-xl font-[560] whitespace-nowrap text-accent-ink [font-feature-settings:'lnum','tnum']">
+            <p className={`whitespace-nowrap ${numeral.large}`}>
               {fig.decimals ? fig.value.toFixed(fig.decimals) : formatNumber(fig.value)}
               {fig.unit && <span className="ml-4 text-display-lg">{fig.unit}</span>}
             </p>
-            <p className="mt-1 max-w-[520px] text-body-lg text-ink">{glossed(fig.label)}</p>
-            {fig.unit && fig.whole !== undefined && <p className="text-[length:var(--text-label)] text-ink-muted [font-feature-settings:'lnum','tnum']">{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
+            <p className="mt-1 text-body-lg text-ink">{glossed(fig.label)}</p>
+            {fig.unit && fig.whole !== undefined && <p className={`numerals ${captionRecipe}`}>{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
           </div>
         ))}
 
-        {standfirst && <p className="max-w-[520px] text-body-lg text-ink">{glossed(standfirst)}</p>}
+        {standfirst && <p className="text-body-lg text-ink">{glossed(standfirst)}</p>}
         {body.map((p) => (
-          <p key={p} className="max-w-[520px] text-body text-ink-muted">
+          <p key={p} className="text-body text-ink-muted">
             {glossed(p)}
           </p>
         ))}
@@ -76,7 +80,7 @@ function Programme({ f }: { f: Feature }) {
           <div key={s.heading} className="border-t border-line pt-3">
             <p className={labelRecipe}>{s.heading}</p>
             {/* read, not touched: a run of words, never pills */}
-            <p className="mt-1 max-w-[540px] text-body text-ink">{glossed(s.items.join(' · '))}</p>
+            <p className="mt-1 text-body text-ink">{glossed(s.items.join(' · '))}</p>
           </div>
         ))}
 
@@ -101,37 +105,33 @@ export function GalleryBeat({ props }: { props: GalleryProps }) {
   if (!selected) return null;
 
   return (
-    <div className="flex h-full flex-col px-12 pt-6 pb-2">
-      <header>
-        <h1 className="text-headline text-ink">{props.headline}</h1>
-        {props.standfirst && <p className="text-body text-ink-muted">{props.standfirst}</p>}
-      </header>
-
-      <div className="mt-3 flex min-h-0 flex-1 gap-9">
-        <ul className="flex w-[400px] shrink-0 flex-col border-t border-line-strong">
+    <Stage header={<BeatHeader headline={props.headline} standfirst={props.standfirst} />}>
+      <Body>
+        <ul className="col-span-4 row-span-6 flex min-h-0 flex-col border-t border-line-strong">
           {programmes.map((f) => {
             const here = f.id === selected.id;
             return (
-              <li key={f.id} className="min-h-0 flex-1 border-b border-line">
+              <li key={f.id} className={`min-h-0 flex-1 ${rowRule}`}>
                 <button
                   type="button"
+                  data-ui="row"
                   aria-pressed={here}
                   onClick={() => choose(f.id)}
-                  className={`relative flex h-full min-h-16 w-full flex-col justify-center pr-3 pl-6 text-left transition-colors duration-fast ease-standard active:bg-surface-tint ${
+                  className={`relative flex h-full min-h-16 w-full flex-col justify-center pr-3 pl-card text-left transition-colors duration-fast ease-standard active:bg-surface-tint ${
                     here ? 'bg-surface-tint' : ''
                   }`}
                 >
                   {/* selection is never colour alone: the lit row carries the brass bar */}
-                  {here && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
+                  {here && <span aria-hidden="true" className={selectedBar} />}
                   <span className={`font-display text-body-lg leading-tight font-[560] ${here ? 'text-ink' : 'text-accent-ink'}`}>{f.title}</span>
-                  {f.subtitle && <span className="truncate text-[length:var(--text-label)] leading-snug text-ink-muted">{f.subtitle}</span>}
+                  {f.subtitle && <span className={`truncate leading-snug ${captionRecipe}`}>{f.subtitle}</span>}
                 </button>
               </li>
             );
           })}
         </ul>
 
-        <div className="min-w-0 flex-1 pt-3">
+        <div className="col-span-8 row-span-6 min-h-0 min-w-0">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={selected.id}
@@ -145,7 +145,7 @@ export function GalleryBeat({ props }: { props: GalleryProps }) {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
-    </div>
+      </Body>
+    </Stage>
   );
 }

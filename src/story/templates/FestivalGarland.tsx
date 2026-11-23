@@ -12,10 +12,11 @@ import { beatOfFeature } from '../journey.ts';
 import { useStore } from '../store.tsx';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
 import { label as labelRecipe } from '../../theme/recipes.ts';
-import { BeatHeader, PageChip, Plate } from '../ui.tsx';
+import { Stage } from '../layout.tsx';
+import { BeatHeader, ChipButton, PageChip, Plate } from '../ui.tsx';
 import type { GarlandProps } from '../types.ts';
 
-type Props = { festivals: readonly Festival[]; size: 'stage' | 'panel'; /** Panel: how many threads to hang the beads on. */ threads?: number };
+type Props = { festivals: readonly Festival[]; size: 'stage' | 'panel' | 'flow'; /** Panel: how many threads to hang the beads on. */ threads?: number };
 
 /**
  * A bead is ornament on the thread, not a lamp: a small unlit dot with no
@@ -56,13 +57,28 @@ export function FestivalGarland({ festivals, size, threads }: Props) {
     );
   }
 
+  if (size === 'flow') {
+    // A short, wide panel: the beads run on along one thread that wraps, as a string of beads laid down.
+    return (
+      <ul className="flex flex-wrap gap-x-6 gap-y-1.5">
+        {festivals.map((festival, i) => (
+          <li key={festival.name} className="flex items-center gap-2.5">
+            <Bead />
+            <span className="text-body leading-tight font-medium text-ink">{names[i]}</span>
+            {festival.detail && <span className="text-caption leading-tight text-ink-muted">{festival.detail}</span>}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
   const columns = threads ?? (festivals.length > 5 ? 2 : 1);
   const perColumn = Math.ceil(festivals.length / columns);
   return (
     <div className="grid gap-x-8" style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
       {Array.from({ length: columns }, (_, c) => (
         <ul key={c} className="relative flex flex-col gap-3">
-          <span aria-hidden="true" className="absolute top-2 bottom-2 left-1 border-l-2 border-ornament/60" />
+          <span aria-hidden="true" className="absolute top-2 bottom-2 left-1 border-l-2 border-ornament" />
           {festivals.slice(c * perColumn, (c + 1) * perColumn).map((festival, i) => (
             <motion.li
               key={festival.name}
@@ -71,7 +87,7 @@ export function FestivalGarland({ festivals, size, threads }: Props) {
               animate={{ opacity: 1 }}
               transition={{ duration: m.base, ease: m.emphasis, delay: stagger(c * perColumn + i, 0.12, 1.2) }}
             >
-              <span className="mt-[11px]">
+              <span className="mt-2.5">
                 <Bead />
               </span>
               <BeadText festival={festival} name={names[c * perColumn + i]!} />
@@ -87,32 +103,8 @@ function BeadText({ festival, name, large = false }: { festival: Festival; name:
   return (
     <span className={`flex flex-col ${large ? 'my-3 items-center' : ''}`}>
       <span className={`${large ? 'text-body-lg' : 'text-body'} leading-tight font-medium text-ink`}>{name}</span>
-      {festival.detail && <span className="text-[length:var(--text-label)] leading-snug text-ink-muted">{festival.detail}</span>}
+      {festival.detail && <span className="text-caption leading-snug text-ink-muted">{festival.detail}</span>}
     </span>
-  );
-}
-
-/** A place chip: the selected one carries the brass bar and a filled count, never colour alone. */
-function PlaceChip({ title, count, selected, onPress }: { title: string; count: number; selected: boolean; onPress: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={selected}
-      onClick={onPress}
-      className={`touch-target relative inline-flex items-center gap-3 overflow-hidden rounded-md border-2 py-1 pr-4 pl-5 text-body leading-tight font-semibold shadow-1 transition-[transform,background-color] duration-fast ease-standard active:scale-[0.98] active:bg-surface-tint ${
-        selected ? 'border-accent bg-surface-tint text-ink' : 'border-line-strong bg-surface-raised text-accent-ink'
-      }`}
-    >
-      {selected && <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-accent" />}
-      {title}
-      <span
-        className={`grid h-8 min-w-8 place-items-center rounded-full px-2 font-display text-[length:var(--text-label)] leading-none [font-feature-settings:'lnum','tnum'] ${
-          selected ? 'bg-highlight text-on-accent' : 'border border-line-strong text-ink-muted'
-        }`}
-      >
-        {count}
-      </span>
-    </button>
   );
 }
 
@@ -127,49 +119,52 @@ export function GarlandBeat({ props }: { props: GarlandProps }) {
   const band = props.hero && isFilled(props.hero) ? props.hero : undefined;
 
   return (
-    <div className="flex h-full flex-col px-12 pt-6 pb-3">
-      {props.hero && (
-        <button
-          type="button"
-          disabled={!band}
-          aria-label={t('action.enlargePhoto')}
-          onClick={() => band && follow({ to: 'lightbox', media: [band] })}
-          className="shrine shrine-soften block w-full shrink-0 transition-transform duration-fast ease-standard enabled:active:scale-[0.995]"
-        >
-          <Media id={props.hero} displayWidth={1452} className="block h-[212px] w-full" />
-        </button>
-      )}
-      <BeatHeader headline={props.headline} standfirst={props.standfirst} className="mt-4" />
-
-      <div className="flex min-h-0 flex-1 flex-col justify-center">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={place.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: m.fast, ease: m.standard }}
+    <Stage header={<BeatHeader headline={props.headline} standfirst={props.standfirst} />}>
+      <div className="mt-gutter flex min-h-0 flex-1 flex-col">
+        {props.hero && (
+          <button
+            type="button"
+            disabled={!band}
+            aria-label={t('action.enlargePhoto')}
+            onClick={() => band && follow({ to: 'lightbox', media: [band] })}
+            className="shrine shrine-soften block w-full shrink-0 transition-transform duration-fast ease-standard enabled:active:scale-[0.98]"
           >
-            <FestivalGarland festivals={place.festivals} size="stage" />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+            <Media id={props.hero} displayWidth={1452} className="block h-53 w-full" />
+          </button>
+        )}
 
-      {/* the controls of the garland, directly beneath it: the places, then the way to the selected one */}
-      <p className={`${labelRecipe} mb-2`}>{t('garland.choose')}</p>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5" data-no-swipe>
-        {places.map((f) => (
-          <PlaceChip key={f.id} title={f.title} count={f.festivals.length} selected={f.id === place.id} onPress={() => setSelected(f.id)} />
-        ))}
-        <span className="ml-auto flex items-center gap-4">
-          {place.festivals[0] && <PageChip page={place.festivals[0].page} />}
-          {beatOfFeature(place.id) && (
-            <Plate onPress={() => follow({ to: 'feature', id: place.id })} trailing={<ChevronRight size={24} aria-hidden="true" />} className="max-w-[520px]">
-              {t('action.visitPlace', { title: place.title })}
-            </Plate>
-          )}
-        </span>
+        <div className="flex min-h-0 flex-1 flex-col justify-center">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={place.id}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: m.fast, ease: m.standard }}
+            >
+              <FestivalGarland festivals={place.festivals} size="stage" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* the controls of the garland, directly beneath it: the places, then the way to the selected one */}
+        <p className={`${labelRecipe} mb-2`}>{t('garland.choose')}</p>
+        <div className="flex flex-wrap items-center gap-3" data-no-swipe>
+          {places.map((f) => (
+            <ChipButton key={f.id} count={f.festivals.length} pressed={f.id === place.id} onPress={() => setSelected(f.id)}>
+              {f.title}
+            </ChipButton>
+          ))}
+          <span className="ml-auto flex items-center gap-4">
+            {place.festivals[0] && <PageChip page={place.festivals[0].page} />}
+            {beatOfFeature(place.id) && (
+              <Plate onPress={() => follow({ to: 'feature', id: place.id })} trailing={<ChevronRight size={24} aria-hidden="true" />} className="max-w-130">
+                {t('action.visitPlace', { title: place.title })}
+              </Plate>
+            )}
+          </span>
+        </div>
       </div>
-    </div>
+    </Stage>
   );
 }

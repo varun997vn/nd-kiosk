@@ -131,13 +131,54 @@ Class recipes are in [`src/theme/recipes.ts`](../src/theme/recipes.ts) so a chap
 |---|---|---|
 | `buttonPrimary` | A brass plate with an inner keyline, 72 px tall | One per screen: the way forward (in the story shell, the Next plate) |
 | `buttonSecondary` | Brass outline on maroon wood. `aria-pressed` shows it lit | Every other action |
-| `buttonIcon` | 68 px round outline | Close, zoom, enlarge. Always has an `aria-label` |
-| `card` | Photograph, a 2 px brass rule (`border-b-2 border-accent` on the media), then a title plate | The title sits *below* the picture, never on it |
-| `panel` | Facts, timings, a detail drawer | Lit from above: only the top edge is brass |
+| `buttonIcon` | 72 px round outline | Previous and next, zoom, closing a card. Always has an `aria-label` |
+| `card` | Photograph, a 2 px brass rule (`border-b-2 border-accent` on the media), then a title plate | The title sits *below* the picture, never on it. Its body takes `p-card` or `p-tile`; a touched card adds `cardPress` |
+| `panel` | Facts, timings, a detail drawer | Lit from above: only the top edge is brass. Padded with `p-card` (`p-tile` for a list) |
+| `tile` | A touched container that is not a picture card: a door, a code, a linked figure | The brass outline of a secondary button at the size of a container |
+| `row` + `rowRule` | A touched line of a list, 72 px at least, on a hairline | Title in `text-body` semibold, second line in `caption`, a 28 px chevron |
+| `thumb` | The frame of a small photograph (198 x 132) that opens the Lightbox | One frame for every thumbnail |
+| `enlargeMark` | The 44 px sign that a picture or a code enlarges | Read, not touched: the figure it belongs to is the button |
+| `selectedBar` | The 5 px brass bar of the selected row, tile or chip | Selection is never colour alone |
+| `caption` | Label size, sentence case, `ink-muted` | Captions and second lines |
+| `numeral.stage`, `.large`, `.panel` | A figure at 160, 84 or 60 px | Three sizes and no others |
 | `label` | Tracked gold capitals | Above a title or a fact, never a sentence |
 | `sourcePill` | Quiet outlined pill | Page references and counts. It is not a control and must not look like one: no fill, no brass |
 
-A selected row is `bg-surface-tint` plus a 5 px brass bar on its leading edge. A filled badge is `bg-highlight text-on-accent`. Every control clears 64 px in both axes with the `touch-target` utility; the recipes already do.
+A selected row is `bg-surface-tint` plus a 5 px brass bar on its leading edge; a selected lamp or disc wears a 3 px `highlight` ring, 3 px off. A pressed button, tile or chip takes `border-accent` and `bg-surface-tint`. A filled badge is `bg-highlight text-on-accent`. Every control clears 64 px in both axes with the `touch-target` utility; the recipes already do. Every plate and icon button is 72 px tall, in the top bar and on the map as on the stage; a chip is 64 px.
+
+The shared pieces built from the recipes are in [`src/story/ui.tsx`](../src/story/ui.tsx): `Plate`, `ChipButton` (with an optional count), `Chip`, `Kicker`, `BeatHeader`, `Hero`, `EnlargeMark`, `Bullet`, `FactRow`, `Scroller`. A page uses these and does not rebuild them.
+
+## Layout standard
+
+Every content page has the same frame, so a title, a photograph and a panel are found in the same place and at the same size whatever the page says. A template has no margins or sizes of its own: it puts a header in the band and slots on the grid, through [`src/story/layout.tsx`](../src/story/layout.tsx). The values are tokens (`--spacing-*` in `theme.css`), each with a utility.
+
+| Part | Value | Token and utility |
+|---|---|---|
+| Stage | 1572 x 900, beside the rail and above the foot strip | `--spacing-rail` 348, `--spacing-topbar` 84, `--spacing-nav` 96 |
+| Inset | 48 left and right, 32 top, 16 bottom. Content is 1476 x 852 and starts at x = 396 | `px-edge`, `pt-stage-top`, `pb-stage-bottom` |
+| Header band | 100 px: the kicker line, 8 px, one title line. The title stands on the band's foot, so it is at the same height with or without a kicker | `h-band` |
+| Standfirst | With one, 82 px more: 8 px and two lines at most, 820 px wide at most | `h-lede`, `max-w-measure` |
+| Body | The rest, 24 px under the band: 12 columns of 101 px by 6 rows, 24 px gaps. 728 px tall, or 646 under a standfirst | `gap-gutter` |
+| Slot | A column span (2, 3, 4, 5, 6, 7, 8, 9 or 12) by a row span (a third, a half, two thirds, the whole) | `<Slot span rows>` |
+| Panel padding | 24 px; 16 px for a compact tile or a list | `p-card`, `p-tile` |
+| Controls | Plates and icon buttons 72 px; rows 72 px at least; a row that is a door 112 px | `min-h-control`, `h-control`, `min-h-row`, `min-h-door` |
+
+Rules:
+
+- **A container's size never follows its content.** Content starts at the top of its slot and a short one leaves quiet space. If content does not fit a slot, it takes the next step or moves to the Detail sheet; it does not get a size of its own and the type does not shrink.
+- **The title is in the band.** `BeatHeader` is the only heading of a content page: `text-display-lg`, or `text-headline` above 44 characters. Nothing else on the page is set in those sizes above it.
+- **Picture cards** stand four, five or six to a row, with one title plate height (`h-plate`, 152 px).
+- **A Place page has three arrangements and no others**, chosen from what its panels need, never set by hand. Each panel declares the rows it needs in a six-column stack (a date or a single figure two, Timings and a long Festivals list three) and whether it can stand under the photograph.
+  - *Large*: the photograph in the left six columns (five for an upright one) for the height of the body; the text and the panels stacked beside it. Used when everything fits beside the photograph.
+  - *Two thirds*: the photograph in the left six columns for four rows; one or two short panels in the two rows under it, the rest beside it. Used when that makes everything fit.
+  - *Compact*: the photograph in the top left four columns, the text beside it, the panels in one row of half the body beneath, their spans adding to twelve. Only for pages whose panels need the whole width or more rows than the other two give (3.5, 4.6, Flora and Fauna today).
+  The photograph is always whole, never cropped to fill. The text takes the rows it needs and what is left goes to the last panel of the stack.
+- **Poster screens are outside the grid** and share their own few values: the chapter Openers, the Statement screens and the attract loop keep their centred compositions, with the same 48 px inset, one chapter numeral (`numeral.stage`), one rule width and one standfirst width.
+- **Overlays** have one close control each: a labelled Close plate at the foot, on the left, where Previous stands on a page. That holds for the Detail sheet, the Lightbox, an enlarged code, and the cards of the map. A sheet that runs on fades at its foot and offers More beside Close.
+- **A branch page is counted among the pages Next walks** ("Place 2 of 8"), one dot a page, with no number passed over; its way back names every card of the index ("All 10 places").
+- **Drawn things keep their own geometry**: the year band and unit charts of the timelines, the ashram plan, the festival thread, the map picture. Their sizes are the drawing's, and they are the only files exempt from the source check.
+
+Two checks hold the standard. `tests/ui-standard.test.ts` reads the source: it fails when a page writes a pixel size, a margin or a type size by hand, when a content template does not stand on `<Stage>` and `<BeatHeader>`, and when the numbers `layout.tsx` computes with part from the tokens. `scripts/audit.mjs` measures every beat in a browser: the inset, the position and height of the header band, the padding and radius of every panel, card and tile, that nothing overruns its container, and the height of every plate, icon button and row.
 
 ## Motifs
 
@@ -145,9 +186,9 @@ All in [`src/components/motifs/`](../src/components/motifs/), SVG and CSS only, 
 
 | Motif | Component | Use it for | Do not |
 |---|---|---|---|
-| Heading mark: one flame | `<FlameMark size={24} />` | Before a kicker, a section head, the book's name; the lit bead on a timeline | Scatter it. One per heading |
+| Heading mark: one flame | `<FlameMark size={22} />` | Before a kicker, a section head, the book's name; the lit bead on a timeline | Scatter it. One per heading |
 | Divider: the bowl lamp (agal vilakku) | `<LampRule />`, `<LampRule align="start" />` | Under a chapter or page title; between two major sections | Use more than two on a screen, or use it between list rows (that is `border-line`) |
-| Frame: the stepped plinth | `<PlinthFrame size={60}>…</PlinthFrame>` | The one framed object of a screen: the hero photograph, a QR tile, a pull quote | Frame two things side by side. It needs 0.4 x `size` of clear space on every side |
+| Frame: the stepped plinth | `<PlinthFrame size={54}>…</PlinthFrame>` | The one framed object of a screen: the hero photograph, a QR tile, a pull quote | Frame two things side by side. It needs 0.4 x `size` of clear space on every side |
 | Chapter opening: the standing lamp (kuthuvilakku) | `<StandingLamp height={372} />` | Once, at the opening of a chapter, beside the title | Shrink it under about 140 px (use the flame), or place it behind text |
 | Texture: the woven Mahamantra | `<MantraWeave fade="to-top" />` | The empty foot of a rail, the margin of a chapter opening, a pool behind the standing lamp | **Run it behind copy.** `fade` is required for that reason: every use says where the weave dies away. Keep `strength` at or under 0.1 |
 | Empty media slot: the unlit niche | drawn by `<Media>` for an unfilled slot (`<Niche />`) | Nothing else. It means "a photograph belongs here" | Use it as decoration |

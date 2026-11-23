@@ -8,7 +8,8 @@ import { Globe2 } from 'lucide-react';
 import { feature, figure, formatNumber, glossOf, glossed, proseOf, t, type Figure } from '../content.ts';
 import { useCountUp } from '../motion.ts';
 import { useStore } from '../store.tsx';
-import { label as labelRecipe, panel } from '../../theme/recipes.ts';
+import { caption as captionRecipe, label as labelRecipe, numeral, panel } from '../../theme/recipes.ts';
+import { Body, Stage, slotBox } from '../layout.tsx';
 import { BeatHeader, ChipButton, Hero, LinkPlates, PageChip, Plate } from '../ui.tsx';
 import { MantraWeave, StandingLamp } from '../../components/motifs/index.ts';
 import type { CountersProps } from '../types.ts';
@@ -34,14 +35,9 @@ export function figuresOf(featureId: string, stats?: number[], short = false): P
   });
 }
 
-const NUMERAL = {
-  stage: 'text-[length:calc(var(--text-display-xl)*1.9)] leading-none',
-  panel: 'text-display-lg',
-} as const;
+type CounterProps = { fig: PageFigure; size: 'stage' | 'panel'; playKey: string; delay: number; still: boolean; rest: boolean; qualified: boolean };
 
-type CounterProps = { fig: PageFigure; size: 'stage' | 'panel'; playKey: string; delay: number; still: boolean; rest: boolean };
-
-function Counter({ fig, size, playKey, delay, still, rest }: CounterProps) {
+function Counter({ fig, size, playKey, delay, still, rest, qualified }: CounterProps) {
   const { played } = useStore();
   const counted = useCountUp(fig.value, playKey, played, delay);
   // A figure that is only being re-read (in a Detail sheet) is never seen at a wrong value.
@@ -49,15 +45,15 @@ function Counter({ fig, size, playKey, delay, still, rest }: CounterProps) {
   const text = fig.decimals ? shown.toFixed(fig.decimals) : formatNumber(Math.round(shown));
   return (
     <div className="flex min-w-0 flex-col">
-      {/* the qualifier keeps its line even when absent, so numerals share a baseline */}
-      <p className={`${labelRecipe} ${size === 'stage' ? 'h-8' : 'h-7'}`}>{fig.qualifier ?? ''}</p>
-      <p className={`font-display font-[560] whitespace-nowrap text-accent-ink [font-feature-settings:'lnum','tnum'] ${NUMERAL[size]}`}>
+      {/* where any figure of the row has a qualifier, each keeps its line, so the numerals share a baseline */}
+      {qualified && <p className={`${labelRecipe} ${size === 'stage' ? 'h-8' : 'h-7'}`}>{fig.qualifier ?? ''}</p>}
+      <p className={`whitespace-nowrap ${numeral[size]}`}>
         {text}
         {fig.unit && <span className={size === 'stage' ? 'ml-4 text-display-lg' : 'ml-2 text-title'}>{fig.unit}</span>}
       </p>
       <p className={`mt-1 text-ink ${size === 'stage' ? 'text-body-lg' : 'text-body leading-snug'}`}>{glossed(fig.label)}</p>
-      {rest && fig.rest && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{glossed(fig.rest)}</p>}
-      {fig.unit && fig.whole !== undefined && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
+      {rest && fig.rest && <p className={`mt-0.5 ${captionRecipe}`}>{glossed(fig.rest)}</p>}
+      {fig.unit && fig.whole !== undefined && <p className={`mt-0.5 ${captionRecipe}`}>{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
     </div>
   );
 }
@@ -76,11 +72,11 @@ type RowProps = {
 export function Counters({ figures, size, playKey, still = false, rest = false }: RowProps) {
   return (
     <div
-      className={`grid items-start ${size === 'stage' ? 'gap-16' : 'gap-8'}`}
+      className={`grid items-start ${size === 'stage' ? 'gap-12' : 'gap-gutter'}`}
       style={{ gridTemplateColumns: `repeat(${figures.length}, minmax(0, 1fr))` }}
     >
       {figures.map((fig, i) => (
-        <Counter key={fig.label + i} fig={fig} size={size} playKey={`${playKey}:${i}`} delay={i * 0.25} still={still} rest={rest} />
+        <Counter key={fig.label + i} fig={fig} size={size} playKey={`${playKey}:${i}`} delay={i * 0.25} still={still} rest={rest} qualified={figures.some((f) => f.qualifier)} />
       ))}
     </div>
   );
@@ -94,52 +90,56 @@ export function CountersBeat({ props, beatId }: { props: CountersProps; beatId: 
     : (props.derived ?? []).map((d) => ({ value: d.value, decimals: 0, label: d.label, page: 0 }));
   const gallery = props.feature ? feature(props.feature).media : undefined;
 
+  const photo = slotBox(5, 6);
   return (
-    <div className="relative isolate flex h-full items-center gap-16 px-12 py-10">
-      {props.hero ? (
-        <Hero id={props.hero} maxWidth={560} maxHeight={640} gallery={gallery} round={props.heroRound} />
-      ) : (
-        <div className="relative isolate grid h-full w-[300px] shrink-0 place-items-center">
-          <MantraWeave fade="pool" strength={0.1} className="[--weave-r:260px]" />
-          <StandingLamp height={372} />
-        </div>
-      )}
-      <div className="flex min-w-0 flex-1 flex-col gap-8">
-        <BeatHeader kicker={props.kicker} headline={props.headline} subtitle={props.subtitle} standfirst={props.standfirst} />
-        <Counters figures={figures} size="stage" playKey={`${beatId}:counters`} />
-        {props.plate && (
-          <div className={`${panel} flex items-center justify-between gap-6 px-8 py-5`}>
-            <div>
-              <p className={labelRecipe}>{glossed(props.plate.label)}</p>
-              <p className="font-display text-headline text-ink">{props.plate.value}</p>
-            </div>
-            {props.plate.page ? <PageChip page={props.plate.page} /> : null}
+    <Stage className="relative isolate" header={<BeatHeader kicker={props.kicker} headline={props.headline} subtitle={props.subtitle} />}>
+      <Body>
+        {props.hero ? (
+          <div data-ui="photo" className="col-span-5 row-span-6 flex min-h-0 justify-center pt-6">
+            <Hero id={props.hero} maxWidth={photo.width - 22} maxHeight={photo.height - 124} gallery={gallery} round={props.heroRound} />
+          </div>
+        ) : (
+          <div className="relative isolate col-span-5 row-span-6 grid place-items-center">
+            <MantraWeave fade="pool" strength={0.1} className="[--weave-r:260px]" />
+            <StandingLamp height={372} />
           </div>
         )}
-        {props.chips && (
-          <div className="flex flex-wrap gap-3" data-no-swipe>
-            {props.chips.map((chip) => (
-              <ChipButton key={chip.label} onPress={() => chip.target && follow(chip.target)}>
-                {chip.label}
-                {chip.count !== undefined && <span className="font-display text-ink [font-feature-settings:'lnum','tnum']">{chip.count}</span>}
-              </ChipButton>
-            ))}
-          </div>
-        )}
-        <div className="flex flex-wrap gap-4">
-          {props.map && (
-            <Plate onPress={() => dispatch({ type: 'openMap' })} icon={<Globe2 size={26} aria-hidden="true" />}>
-              {t('action.openMap')}
-            </Plate>
-          )}
-          {!!props.links?.length && (
-            <div>
-              <p className={`${labelRecipe} mb-2`}>{t('label.seeAlso')}</p>
-              <LinkPlates links={props.links} />
+        <div className="col-span-7 row-span-6 flex min-w-0 flex-col gap-6">
+          {props.standfirst && <p className="max-w-measure text-body-lg text-ink">{glossed(props.standfirst)}</p>}
+          <Counters figures={figures} size="stage" playKey={`${beatId}:counters`} />
+          {props.plate && (
+            <div data-ui="panel" className={`${panel} flex items-center justify-between gap-6 p-card`}>
+              <div>
+                <p className={labelRecipe}>{glossed(props.plate.label)}</p>
+                <p className="font-display text-headline text-ink">{props.plate.value}</p>
+              </div>
+              {props.plate.page ? <PageChip page={props.plate.page} /> : null}
             </div>
           )}
+          {props.chips && (
+            <div className="flex flex-wrap gap-3" data-no-swipe>
+              {props.chips.map((chip) => (
+                <ChipButton key={chip.label} onPress={() => chip.target && follow(chip.target)} count={chip.count}>
+                  {chip.label}
+                </ChipButton>
+              ))}
+            </div>
+          )}
+          <div className="flex flex-wrap gap-4">
+            {props.map && (
+              <Plate onPress={() => dispatch({ type: 'openMap' })} icon={<Globe2 size={24} aria-hidden="true" />}>
+                {t('action.openMap')}
+              </Plate>
+            )}
+            {!!props.links?.length && (
+              <div>
+                <p className={`${labelRecipe} mb-2`}>{t('label.seeAlso')}</p>
+                <LinkPlates links={props.links} />
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </div>
+      </Body>
+    </Stage>
   );
 }
