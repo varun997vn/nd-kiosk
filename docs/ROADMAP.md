@@ -1,6 +1,8 @@
 # In the Path of Love kiosk: overhaul roadmap
 
-## Status (2026-11-20)
+## Status (2026-11-23)
+
+Book coverage and clarity pass, 2026-11-23: every page of the book re-read against the kiosk, gaps closed, glossary added, `scripts/e2e.mjs` added. What the owner needs to approve or settle is in `docs/reviews/owner-approval-2026-11-23.md`; the two UX reviews of the same date list what is still open.
 
 | Task | State |
 |---|---|
