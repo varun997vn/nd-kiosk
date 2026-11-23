@@ -105,12 +105,12 @@ function chapterOne(): Beat[] {
   /** The derived figures each chapter shows on the path of lamps (beat 1.5): a numeral over its noun. */
   const stat = (value: number, labelKey: string) => ({ value: formatNumber(value), label: t(labelKey) });
   const figures: Record<string, { value: string; label: string }[] | undefined> = {
-    [CH.ashram]: [stat(childrenOf('madhurapuri-ashram').length, 'label.places')],
-    [CH.institutions]: [stat(institutions.length, 'label.places')],
-    [CH.activities]: [stat(patasalas.length, 'label.patasalas'), stat(renovations.length, 'label.works')],
+    [CH.ashram]: [stat(childrenOf('madhurapuri-ashram').length, 'label.placesInAshram')],
+    [CH.institutions]: [stat(institutions.length, 'label.institutions')],
+    [CH.activities]: [stat(patasalas.length, 'label.vedaSchools'), stat(renovations.length, 'label.templeWorks')],
     [CH.namadwaars]: [stat(centres.length, 'label.centres'), stat(countries.length, 'attract.countries')],
-    [CH.path]: [stat(childrenOf('utsavs-and-satsangs').length, 'label.programmes')],
-    [CH.join]: [stat(connect.trusts.length, 'label.trusts')],
+    [CH.path]: [stat(childrenOf('utsavs-and-satsangs').length, 'label.youthProgrammes')],
+    [CH.join]: [stat(connect.trusts.length, 'label.registeredTrusts')],
   };
 
   return [
@@ -213,7 +213,7 @@ function chapterOne(): Beat[] {
           .filter((other) => other.order > c.order)
           .map((other) => ({
             id: other.id,
-            keyPhrase: String(other.order),
+            keyPhrase: t('nav.chapter', { n: other.order }),
             title: other.title,
             stats: figures[other.id],
             target: { to: 'chapter', id: other.id },
@@ -410,7 +410,8 @@ function chapterThree(): Beat[] {
         items: institutions.map((f) => ({
           id: f.id,
           title: f.title,
-          subtitle: f.subtitle ?? f.place?.locality,
+          // Where it is: the town and the state, not the page's tagline.
+          subtitle: f.place ? [f.place.locality.split(',').at(-1)!.trim(), f.place.state].filter(Boolean).join(', ') : f.subtitle,
           media: f.media[0],
           target: toFeature(f.id),
         })),
@@ -424,6 +425,7 @@ function chapterThree(): Beat[] {
       props: {
         variant: 'events',
         headline: copy(c.id, 'year-by-year').headline!,
+        standfirst: copy(c.id, 'year-by-year').standfirst,
         features: institutions.map((f) => f.id),
         skip: ['sri-sundara-anjaneya-swami-temple:2023'],
       },
@@ -432,7 +434,8 @@ function chapterThree(): Beat[] {
       facts: [],
       // The rule runs from the feet to the crown of the figure in `jaya-hanuman-full-figure`.
       measure: { stat: 0, top: 0.155, bottom: 0.745 },
-      panels: [{ kind: 'counters', stats: [0, 1, 2] }, { kind: 'dayDial' }, { kind: 'garland' }],
+      // `rest` keeps what each short label left off: on which day the seven weeks are counted.
+      panels: [{ kind: 'counters', stats: [0, 1, 2], rest: true }, { kind: 'dayDial' }, { kind: 'garland' }],
     }),
     place('3.5', c.id, 'chaitanya-kuteeram', {
       standfirst: copy(c.id, 'chaitanya-kuteeram-short').standfirst,
@@ -472,9 +475,9 @@ function chapterFour(): Beat[] {
   const cardFigure: Record<string, string | undefined> = {
     'veda-patasalas': count(patasalas.length, 'label.patasalas'),
     'temple-renovation': count(renovations.length, 'label.works'),
-    'deiva-tamizh-isai-vizha': isai.events[0] && t('label.since', { year: yearOf(isai.events[0].date) }),
+    'deiva-tamizh-isai-vizha': isai.events[0] && t('label.heldSince', { year: yearOf(isai.events[0].date) }),
     'animal-welfare': welfare.stats[0] && `${welfare.stats[0].value} ${welfare.stats[0].label.split(' ')[0]}`,
-    'health-care': health.events[0] && t('label.since', { year: yearOf(health.events[0].date) }),
+    'health-care': health.events[0] && t('label.campsSince', { year: yearOf(health.events[0].date) }),
     'god-clean-up-day': cleanUp.timings[0]?.hours,
     annadhaanam: count(section('annadhaanam', 0).items.length, 'label.koodams'),
     'model-villages': count(villages.sections.length, 'label.villages'),
@@ -568,8 +571,8 @@ function chapterFour(): Beat[] {
         headline: section(works.id, 1).heading,
         standfirst: fill(need(copy(c.id, 'completed-works').standfirst, 'copy completed-works'), {
           count: renovations.length,
-          first: formatDate(firstWork, true),
-          last: formatDate(lastWork, true),
+          first: formatDate(firstWork),
+          last: formatDate(lastWork),
         }),
         legend: { primary: commonest, other: need(copy(c.id, 'other-works').headline, 'copy other-works') },
         detail: { kind: 'feature', id: works.id },
@@ -592,6 +595,8 @@ function chapterFour(): Beat[] {
       title: cleanUp.title,
       template: 'Counters',
       props: {
+        // "GOD" is said in full once on this screen.
+        kicker: feature('global-organisation-for-divinity').title,
         headline: cleanUp.title,
         standfirst: cleanUp.standfirst,
         hero: cleanUp.media[0],
@@ -704,6 +709,7 @@ function chapterFive(): Beat[] {
             id: `state-${state.name}`,
             keyPhrase: String(state.count),
             title: state.name,
+            subtitle: t(state.count === 1 ? 'label.centre' : 'label.centres'),
             // A short list is shown whole; the largest state has its own stop.
             chips:
               state.name === topState.name
@@ -727,7 +733,8 @@ function chapterFive(): Beat[] {
         standfirst: need(namadwaar.body[1], 'namadwaar.body[1]'),
         items: centres
           .filter((x) => x.country === home && x.state === topState.name)
-          .map((x) => centreRow(x.id, x.name, undefined)),
+          // Two centres that share a name are told apart by the first line of their printed address.
+          .map((x, _, all) => centreRow(x.id, x.name, all.filter((y) => y.name === x.name).length > 1 ? x.address?.split(',')[0]?.trim() : undefined)),
       },
     },
     {
@@ -857,7 +864,7 @@ function chapterSeven(): Beat[] {
   const doors: Target[] = [toBeat('7.2'), { to: 'qr', link: 'youtube' }, { to: 'map' }, toBeat('7.4')];
   // Where each verb leads, in the destination's own existing title.
   const trustsTitle = need(copy(c.id, 'registered-trusts').headline, 'copy registered-trusts');
-  const destinations = [journal.title, linkOf('youtube').label, chapter(CH.namadwaars).title, trustsTitle];
+  const destinations = [journal.title, linkOf('youtube').label, t('action.openMap'), trustsTitle];
   const mantra = need(
     feature('mahamantra-and-nama-kirtan').sections.find((x) => x.items.length === 4),
     'the four lines of the Mahamantra',
@@ -889,7 +896,7 @@ function chapterSeven(): Beat[] {
       chapter: c.id,
       title: stores.title,
       template: 'Publication',
-      props: { id: stores.id, links: ['store'], facts: [0], codeFact: 1 },
+      props: { id: stores.id, links: ['store'], facts: [0, 1], codeFact: 2 },
     },
     {
       id: '7.4',

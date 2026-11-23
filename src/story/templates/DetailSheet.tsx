@@ -12,7 +12,7 @@ import { animate, motion, useMotionValue } from 'framer-motion';
 import { FlameMark, LampRule } from '../../components/motifs/index.ts';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
 import { buttonIcon, buttonSecondary, label as labelRecipe } from '../../theme/recipes.ts';
-import { formatDate, t } from '../content.ts';
+import { formatDate, glossScope, glossed, t } from '../content.ts';
 import { sheetModel } from '../detail.ts';
 import { motionTokens } from '../motion.ts';
 import { useStore } from '../store.tsx';
@@ -33,6 +33,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
   const { dispatch, follow } = useStore();
   const m = motionTokens();
   const model = sheetModel(detail);
+  glossScope(`sheet:${model.title}`);
   const close = () => dispatch({ type: 'closeOverlay' });
   const drag = useRef<{ y: number; time: number; scale: number } | null>(null);
   const pull = useMotionValue(0);
@@ -124,7 +125,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                 <div className="flex max-w-[900px] flex-col gap-4">
                   {model.paragraphs.map((p, i) => (
                     <p key={i} className={i === 0 ? 'text-body-lg text-ink' : 'text-body text-ink'}>
-                      {p}
+                      {i === 0 ? glossed(p) : p}
                     </p>
                   ))}
                 </div>
@@ -211,7 +212,7 @@ export function DetailSheet({ detail }: { detail: DetailRef }) {
                     <p className={labelRecipe}>{t('label.timings')}</p>
                     {model.timings.map((timing) => (
                       <p key={timing.label + timing.hours} className="text-body text-ink">
-                        <span className="font-semibold">{timing.label}</span> <span className="text-accent-ink">{timing.hours}</span>
+                        <span className="font-semibold">{glossed(timing.label)}</span> <span className="text-accent-ink">{timing.hours}</span>
                       </p>
                     ))}
                   </div>

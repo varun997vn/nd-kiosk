@@ -4,7 +4,7 @@ app.title: In the Path of Love
 
 # Attract loop
 attract.cta: Touch to explore
-attract.centres: centres in the book's directory
+attract.centres: Namadwaar centres
 attract.countries: countries
 
 # The frame
@@ -12,7 +12,7 @@ nav.back: Back
 nav.home: Home
 nav.map: Map
 nav.contrast: Contrast
-nav.journey: The journey
+nav.journey: Chapters
 nav.chapter: Chapter {n}
 nav.next: Next
 nav.previous: Previous
@@ -34,8 +34,8 @@ action.enlarge: Enlarge
 action.enlargePhoto: Enlarge the photograph
 action.enlargeCode: Enlarge the code for {title}
 action.stepInside: Step inside
-action.visit: Visit
-action.visitPlace: Visit {title}
+action.visit: Go to this place
+action.visitPlace: Go to {title}
 action.ourOffices: Our offices
 action.previousPhoto: Previous photograph
 action.nextPhoto: Next photograph
@@ -48,7 +48,7 @@ label.bookPage: Book page {n}
 label.photoOf: Photograph {n} of {total}
 label.workOf: Work {n} of {total}
 label.students: students
-label.adhyapaks: adhyapaks
+label.adhyapaks: teachers
 label.approx: about
 label.since: Since {year}
 label.address: Address
@@ -58,8 +58,8 @@ label.scan: Point your phone's camera at the code
 label.qrTitle: QR code linking to {title}
 label.worksCompleted: Works completed
 label.places: places
-label.patasalas: patasalas
-label.works: works
+label.patasalas: schools
+label.works: completed works
 label.centres: centres
 label.villages: villages
 label.koodams: koodams
@@ -68,7 +68,7 @@ label.timings: Timings
 label.festivals: Festivals
 label.dates: Dates
 label.figures: In figures
-label.pinLocality: Pin placed at the locality
+label.pinLocality: The pin marks the town, not the exact address
 
 # Trust tags, as the book words them
 tag.80G: 80G exempted
@@ -83,7 +83,7 @@ dial.sixPm: 6 pm
 # Map (the scene's own strings live with the map)
 map.loading: Opening the map
 map.unavailable: The map is being prepared
-map.backToJourney: Back to the journey
+map.backToJourney: Close the map
 
 # Attendant passcode screen
 gateway.prompt: Enter the attendant passcode to open this kiosk
@@ -106,18 +106,18 @@ map.layer.patasalas: Patasalas
 map.layer.templeWorks: Temple works
 map.crumb.label: Where you are
 map.crumb.globe: Globe
-map.counter.centres: centres in the book's directory
+map.counter.centres: Namadwaar centres
 map.counter.countries: countries
 map.counter.places: places
 map.card.selected: Selected
 map.card.noAddress: No address is recorded for this centre.
-map.card.allIn: All {n} in {place}
+map.card.allIn: All {n} centres in {place}
 map.crowd.title: "{n} centres here"
 map.cluster.label: "{n} centres close together"
-map.hint.globe: Drag to turn the globe · touch a light to visit
-map.hint.flat: Drag to move · pinch to zoom · touch a light to visit
+map.hint.globe: Drag to turn the globe · touch a centre to see its address
+map.hint.flat: Drag to move · pinch to zoom · touch a centre to see its address
 map.hint.tour: Touch anywhere to explore
-map.hint.still: Touch a light, or choose from the list
+map.hint.still: Touch a centre, or choose from the list
 map.static.label: Map of the centres
 # Names on the map around India. Geography, not facts from the book.
 map.place.afghanistan: Afghanistan
@@ -135,10 +135,10 @@ map.legend.one: One centre. Touch it for the address.
 map.legend.many: Several close together. Touch to open them out.
 
 # Timelines
-timeline.touchPatasala: Touch a patasala
-timeline.show: Show
-timeline.worksBy: works by the end of {year}
-timeline.kindBy: "{kind} by the end of {year}"
+timeline.touchPatasala: Touch a school to read about it
+timeline.show: Show only
+timeline.worksBy: works completed by the end of {year}
+timeline.kindBy: "works completed by the end of {year}: {kind}"
 
 # Chapters 6 and 7
 qr.follow: Follow
@@ -150,7 +150,7 @@ plan.entrance: Entrance
 
 # Place pages
 label.seeAlso: See also
-label.andMore: and {n} more
+label.andMore: and {n} more in Read the story
 
 # The frame, after the first UX review (2026-11-19). New copy: awaiting the owner.
 nav.contrastStandard: "Contrast: standard"
@@ -165,8 +165,25 @@ label.seeAtWork: See these at work
 label.programmes: programmes
 
 # Map scene, second pass (UX review of 2026-11-19). New copy: awaiting the owner's review.
-map.nearest: "Nearest light: {name}"
+map.nearest: "Nearest centre: {name}"
 map.chips.countries: Countries
 map.chips.states: States
 map.place.southPacific: South Pacific Ocean
 map.static.view: Map of the centres, a still picture
+
+# Clarity pass of 2026-11-23: every figure says what it counts. New copy: awaiting the owner.
+label.vedaSchools: Veda schools
+label.templeWorks: completed works
+label.placesInAshram: places in the ashram
+label.institutions: institutions
+label.centre: centre
+label.youthProgrammes: programmes for students and children
+label.registeredTrusts: registered trusts
+label.sinceDate: Since {date}
+label.district: "{name} District"
+label.heldSince: Held since {year}
+label.campsSince: Medical camps since {year}
+map.card.next: Next centre
+mapStop.byCountry: Centres in each country
+garland.choose: Festivals celebrated at
+trusts.tagNote: "80G exempted: donations qualify for income-tax deduction in India. FCRA approved: registered to receive contributions from foreign sources."

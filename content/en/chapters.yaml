@@ -46,6 +46,7 @@
       needsReview: true
     - id: year-by-year
       headline: Year by year
+      standfirst: When each place was consecrated, inaugurated or established.
       needsReview: true
     # Beat 3.5: the stored standfirst runs over 25 words; cut from the same sentence.
     - id: chaitanya-kuteeram-short
@@ -66,20 +67,20 @@
       needsReview: true
     # Beat 4.4: the count and both dates are filled from the renovations table.
     - id: completed-works
-      standfirst: "{count} works at temples, from {first} to {last}."
+      standfirst: "{count} completed works, from {first} to {last}. Drag the years, or touch a lamp."
       pages: [50, 51, 52, 53]
       needsReview: true
     # Beat 4.4: the legend entry for every work that is not a Kumbhabhishekam.
     - id: other-works
       headline: Other works
       needsReview: true
-    # Beat 4.3: printed where a patasala's page gives no figure or no date. Statements about the book only.
+    # Beat 4.3: printed where a patasala's page gives no figure or no date.
     - id: patasala-no-students
-      standfirst: The book gives no student figure for this patasala.
+      standfirst: Number of students not stated.
       pages: [43]
       needsReview: true
     - id: patasala-no-date
-      standfirst: The book gives no founding date.
+      standfirst: Founding date not stated.
       pages: [44]
       needsReview: true
 

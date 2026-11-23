@@ -5,10 +5,11 @@ chapter: activities
 parent: heritage-art-and-culture
 order: 3
 title: Veda Patasalas
-standfirst: Patasalas from Madhurapuri to Gurugram preserve Vaidhika Dharma by imparting Vedic knowledge to students.
+# A cut of the sentence on p. 40; the whole sentence is body[0].
+standfirst: Sri Sandeepani Gurukula Trust strives to preserve our Vaidhika Dharma by imparting Vedic knowledge to students.
 body:
   - Sri Sandeepani Gurukula Trust strives to preserve our Vaidhika Dharma by imparting Vedic knowledge to students, supporting Vedic scholars and conducting Veda parayanam/conferences.
-  - On 5 Nov 2023, adhyapaks and vidyarthis from all our Vedapatashalas gathered with Sri Guruji in Hyderabad.
+  - Sri Guruji with adhyapaks and vidyarthis from all our Vedapatashalas, Hyderabad, 5 Nov 2023.
 events:
   - date: 1995-06-12
     title: Sri Sandeepani Gurukulam, Madhurapuri inaugurated

@@ -21,7 +21,7 @@
  */
 import { useMemo, useState } from 'react';
 import { MapScene, type MapView } from './MapScene.tsx';
-import { buildLayers, type MapLayer } from './model.ts';
+import { buildLayers, t, type MapLayer } from './model.ts';
 
 export default function MapSpike() {
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
@@ -63,7 +63,7 @@ export default function MapSpike() {
         onExit={() => setExits((n) => n + 1)}
         focusCentreId={params.get('focus') ?? undefined}
         initialView={(params.get('view') as MapView | null) ?? undefined}
-        returnLabel={params.get('return') ?? undefined}
+        returnLabel={params.get('return') ? t('nav.backTo', { title: params.get('return')! }) : undefined}
         onHome={kiosk ? () => setHomes((n) => n + 1) : undefined}
         onToggleContrast={kiosk ? toggleContrast : undefined}
         layers={layers}

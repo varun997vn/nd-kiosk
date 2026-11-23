@@ -11,6 +11,7 @@
  *   content/<locale>/features/**\/*.yaml     one feature per file
  *   content/<locale>/connect.yaml
  *   content/<locale>/strings.yaml
+ *   content/<locale>/glossary.yaml          words explained in brackets on screen
  *   content/data/patasalas.json
  *   content/data/renovations.json
  *   content/data/centres.json
@@ -28,7 +29,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { z } from 'zod';
-import { chapter, centre, connect, content, feature, mediaSlot, patasala, renovation, strings } from '../../content/schema/index.ts';
+import { chapter, centre, connect, content, feature, glossaryEntry, mediaSlot, patasala, renovation, strings } from '../../content/schema/index.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const contentDir = join(root, 'content');
@@ -150,6 +151,11 @@ for (const locale of locales) {
     });
   const connectData = load(join(dir, 'connect.yaml'), connect, emptyConnect);
   const uiStrings = load(join(dir, 'strings.yaml'), strings, {});
+  const glossary = load(join(dir, 'glossary.yaml'), z.array(glossaryEntry), []);
+  unique(`${locale} glossary`, glossary.flatMap((g) => g.match.map((m) => m.toLowerCase())));
+  for (const g of glossary) {
+    if (g.needsReview) review.push(`needsReview  ${locale}/glossary "${g.match[0]}" = "${g.gloss}" (source: ${g.source})`);
+  }
 
   unique(`${locale} chapters`, chapters.map((c) => c.id));
   unique(`${locale} features`, features.map((f) => f.id));
@@ -195,6 +201,7 @@ for (const locale of locales) {
     centres,
     connect: connectData,
     strings: uiStrings,
+    glossary,
   });
   if (!built.success) {
     errors.push(...built.error.issues.map((i) => `${locale}: ${i.path.join('.')}: ${i.message}`));

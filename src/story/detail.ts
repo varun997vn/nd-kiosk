@@ -15,6 +15,7 @@ import {
   renovation,
   t,
   type DatedEvent,
+  type Renovation,
   type Festival,
   type Figure,
   type Timing,
@@ -87,13 +88,14 @@ export function sheetModel(ref: DetailRef): SheetModel {
       const p = patasala(ref.id);
       const facts: SheetModel['facts'] = [];
       if (p.students !== undefined) {
-        facts.push({ label: t('label.students'), value: p.studentsApprox ? `${t('label.approx')} ${p.students}` : String(p.students) });
+        facts.push({ label: t('label.students'), value: p.studentsQualifier ? `${p.studentsQualifier} ${p.students}` : String(p.students) });
       }
       if (p.adhyapaks !== undefined) facts.push({ label: t('label.adhyapaks'), value: String(p.adhyapaks) });
       return {
         ...empty(p.name),
-        kicker: p.founded ? formatDate(p.founded) : undefined,
-        subtitle: p.place.locality,
+        kicker: p.founded ? t('label.sinceDate', { date: formatDate(p.founded) }) : undefined,
+        // Where the school is, as far as its page says: the building, the town, the district, the state.
+        subtitle: [p.premises, p.place.locality, p.place.district && t('label.district', { name: p.place.district }), p.place.state].filter(Boolean).join(', '),
         paragraphs: p.foundedNote ? [p.foundedNote] : [],
         sections: p.notes.length ? [{ heading: '', body: [], items: p.notes }] : [],
         facts,
@@ -106,7 +108,7 @@ export function sheetModel(ref: DetailRef): SheetModel {
       const r = renovation(ref.id);
       return {
         ...empty(r.temple),
-        kicker: formatDate(r.date, true),
+        kicker: workDate(r),
         subtitle: r.place,
         paragraphs: r.work ? [r.work] : [],
         pages: [r.page],
@@ -120,7 +122,6 @@ export function sheetModel(ref: DetailRef): SheetModel {
         // Where the book prints no address (or a wrong one) nothing is put in its place.
         facts: c.address ? [{ label: t('label.address'), value: c.address }] : [],
         pages: [c.page],
-        note: c.precision === 'locality' ? t('label.pinLocality') : undefined,
         mapCentreId: c.id,
       };
     }
@@ -128,7 +129,8 @@ export function sheetModel(ref: DetailRef): SheetModel {
       const trust = connect.trusts[ref.index];
       if (!trust) throw new Error(`detail: no trust ${ref.index}`);
       // An office is shown only when the book's contact page names this trust in its heading.
-      const offices = connect.offices.filter((o) => o.name.includes(trust.name));
+      // (The trusts page adds a state to a name the contact page prints without one: "..., AP".)
+      const offices = connect.offices.filter((o) => o.name.includes(trust.name.replace(/,\s*[A-Z.]{2,4}$/, '')));
       return {
         ...empty(trust.name),
         tags: trust.tags.map((tag) => t(`tag.${tag}`)),
@@ -146,6 +148,9 @@ export function sheetModel(ref: DetailRef): SheetModel {
       return { ...empty(ref.title), rows: ref.rows, pages: [...new Set(ref.rows.flatMap((r) => (r.page ? [r.page] : [])))] };
   }
 }
+
+/** The date of a completed work as its page prints it. */
+export const workDate = (r: Renovation) => r.datePrinted ?? formatDate(r.date);
 
 function officeSection(office: (typeof connect.offices)[number]) {
   return { heading: office.name, body: [office.address.join(' ')], items: office.phones, page: office.page };

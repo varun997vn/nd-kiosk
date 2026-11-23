@@ -66,9 +66,11 @@ festivals:
 events:
   - date: 2007-09-26
     title: Chaitanya Kuteeram inaugurated by Paranur Mahatma Sri Sri Krishna Premi Maharaj
+    label: Chaitanya Kuteeram inaugurated
     page: 19
   - date: 2018-09-24
     title: Sri Premika Jagannatha Prasada Koodam inaugurated by Paranur Mahatma Sri Krishna Premi Swamigal
+    label: Sri Premika Jagannatha Prasada Koodam inaugurated
     page: 20
 media:
   - chaitanya-kuteeram-satsang

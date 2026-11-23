@@ -6,7 +6,7 @@
     "founded": "1995-06-12",
     "foundedNote": "Inaugurated on the 101st Jayanti Mahotsav of Kanchi Sri Chandrasekharendra Saraswathi Swami, who dedicated his life to propagation of Vedic Dharma",
     "students": 28,
-    "studentsApprox": true,
+    "studentsQualifier": "nearly",
     "adhyapaks": 4,
     "vedas": ["Yajur Veda", "Sama Veda"],
     "notes": [
@@ -25,6 +25,7 @@
   {
     "id": "dravida-veda-agama-patasala-thirunangur",
     "name": "Smt. Jayanthi Janakiraman Ninaivu Dravida Veda Agama Patasala",
+    "premises": "Sri Periya Vachan Pillai Thirumaligai",
     "place": { "locality": "Thirunangur" },
     "founded": "2001-10-26",
     "foundedNote": "Later named after Late Smt. Jayanthi Janakiraman, an ardent devotee of Sri Swamiji",
@@ -32,7 +33,6 @@
     "adhyapaks": 5,
     "vedas": ["Vaishnava Agama Shastra", "Divya Prabandhams", "Vedas"],
     "notes": [
-      "Heading continues: Sri Periya Vachan Pillai Thirumaligai, Thirunangur",
       "This patasala near Sirgazhi now functions in a new complex called Swami Sri Periyavachan Pillai Thirumaligai",
       "This holy kshetra hosts the famous 11 Garuda Seva and has been sanctified by the incarnation of Thirumangai Azhwar",
       "Trains its students to become Vaishnava priests adept in Vaishnava Agama Shastra, Divya Prabandhams and Vedas",
@@ -44,8 +44,8 @@
     "media": ["thirunangur-patasala-group", "thirunangur-patasala-building"],
     "page": 41,
     "flags": [
-      { "field": "notes.0", "note": "Heading prints \"Sri Periya Vachan Pillai Thirumaligai\"; the body prints \"Swami Sri Periyavachan Pillai Thirumaligai\"." },
-      { "field": "notes.1", "note": "p. 41 prints \"Sirgazhi\"; the Completed Works table prints both \"Sirgazhi\" and \"Sirkazhi\" (p. 50)." }
+      { "field": "premises", "note": "Heading prints \"Sri Periya Vachan Pillai Thirumaligai\"; the body prints \"Swami Sri Periyavachan Pillai Thirumaligai\"." },
+      { "field": "notes.0", "note": "p. 41 prints \"Sirgazhi\"; the Completed Works table prints both \"Sirgazhi\" and \"Sirkazhi\" (p. 50)." }
     ]
   },
   {
@@ -89,6 +89,7 @@
     "notes": [
       "A Yajur Vedapatasala functions here",
       "Paranur Mahatma Sri Sri Krishna Premi Maharaj has bestowed several divine works in the form of stotras, kirtans, kavyas, granthas and lectures, to establish the path of Hari Nama Kirtan in Kali Yuga",
+      "To have even a small glimpse at the ocean of the divine works of our Sadguru is a blessing indeed!",
       "Shuddha Premika Vidya Kendra imparts knowledge of these Divine Works to students in a gurukulam system of school"
     ],
     "media": ["shuddha-premika-vidya-kendra-shrine"],
@@ -104,7 +105,7 @@
     "vedas": ["Krishna Yajur Veda"],
     "notes": [
       "Under the management of Sri Sandeepani Gurukula Seva Trust (A.P.)",
-      "Runs a Krishna Yajur Veda Patasala in Hyderabad",
+      "Runs a Krishna Yajur Veda Patasala in Hyderabad, Andhra Pradesh",
       "40 vidyarthis pursue their Vedic studies under the guidance of 3 efficient adhyapaks"
     ],
     "media": ["hyderabad-vedashramam-group"],

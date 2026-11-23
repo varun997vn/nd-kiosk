@@ -36,6 +36,7 @@ import {
   panel as panelRecipe,
   sourcePill,
 } from '../theme/recipes.ts';
+import { debug } from '../debug.ts';
 import type { LonLat } from './geo.ts';
 import { buildPlaceLabels, COUNTRY_ISO } from './labels.ts';
 import { MapStage, type MapStageHandle, type StageContent, type StagePadding, type StageStart, type StageView } from './MapStage.tsx';
@@ -92,7 +93,7 @@ const designPadding = (card: boolean, layerSwitch: boolean) => ({
 });
 
 /** M7: the map tours itself after this long without a touch. `?maptour=<ms>` overrides it for testing. */
-const IDLE_MS = 10_000;
+const IDLE_MS = 25_000;
 /** A visitor reading an address or the directory is given longer before the map moves under them. */
 const IDLE_READING_MS = 25_000;
 const TOUR_REST_MS = 6000;
@@ -110,7 +111,7 @@ export type MapSceneProps = {
    * at rest with the centres abroad and their arcs facing front.
    */
   initialView?: MapView;
-  /** Where "Back" returns to: the plate reads "Back to <returnLabel>". Without it, plain "Back". */
+  /** The words on the way back, already complete ("Back to Tamil Nadu"). Without it, plain "Back". */
   returnLabel?: string;
   /** Shown as "Home" beside the way back when given. */
   onHome?(): void;
@@ -394,22 +395,24 @@ function DetailCard({
       )}
 
       <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-        {item.page !== null && <span className={sourcePill}>{t('label.bookPage', { n: item.page })}</span>}
-        {item.precision === 'locality' && (
+        {debug && item.page !== null && <span className={sourcePill}>{t('label.bookPage', { n: item.page })}</span>}
+        {item.address && item.precision === 'locality' && (
           <span className="text-[19px] leading-[26px] text-ink-muted">{t('label.pinLocality')}</span>
         )}
       </div>
 
-      <div className="mt-7 flex gap-3">
+      <div className="mt-7 flex flex-col gap-3">
         {place && groupCount > 1 && (
-          <button type="button" className={`${buttonSecondary} min-w-0 flex-1 !px-4`} onClick={onAll} data-testid="map-card-all">
+          <button type="button" className={`${buttonSecondary} min-w-0 !px-4`} onClick={onAll} data-testid="map-card-all">
             <span className="truncate">{t('map.card.allIn', { n: groupCount, place })}</span>
           </button>
         )}
-        <button type="button" className={`${buttonPrimary} !px-6`} onClick={onNext} data-testid="map-card-next">
-          {t('nav.next')}
-          <ArrowRight aria-hidden size={24} />
-        </button>
+        {groupCount > 1 && (
+          <button type="button" className={`${buttonPrimary} !px-6`} onClick={onNext} data-testid="map-card-next">
+            {t('map.card.next')}
+            <ArrowRight aria-hidden size={24} />
+          </button>
+        )}
       </div>
     </aside>
   );
@@ -1176,7 +1179,7 @@ export function MapScene({
           >
             <button type="button" className={`${buttonSecondary} max-w-[560px] !px-6`} onClick={onExit} data-testid="map-exit">
               <ArrowLeft aria-hidden size={24} className="shrink-0" />
-              <span className="truncate py-1">{returnLabel ? t('nav.backTo', { title: returnLabel }) : t('nav.back')}</span>
+              <span className="truncate py-1">{returnLabel ?? t('nav.back')}</span>
             </button>
             {onHome && (
               <button type="button" className={`${buttonSecondary} !px-6`} onClick={onHome} data-testid="map-home">
@@ -1193,7 +1196,7 @@ export function MapScene({
                 data-testid="map-contrast"
               >
                 <Contrast aria-hidden size={24} />
-                {t('nav.contrast')}
+                {t(contrast ? 'nav.contrastHigh' : 'nav.contrastStandard')}
               </button>
             )}
             <div className="flex-1" />

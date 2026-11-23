@@ -12,7 +12,7 @@ body:
 sections:
   - heading: Goshalas
     items:
-      - Sri Gokulam Goshala, Madhurapuri Ashram houses 82 cows and calves.
+      - Sri Gokulam Goshala, Madhurapuri Ashram houses about 80 cows and calves.
       - Mahatma Sri Sri Krishnapremi Swamigal Pasumadam, Senganoor houses 57 cows and calves.
       - Goshala at Thirunangur
     page: 56
@@ -28,9 +28,10 @@ stats:
     label: Goshalas in rural parts of Tamil Nadu
     short: Goshalas
     page: 56
-  - value: 82
+  - value: 80
     label: cows and calves at Sri Gokulam Goshala, Madhurapuri Ashram
     short: cows and calves
+    approx: true
     page: 56
   - value: 57
     label: cows and calves at Mahatma Sri Sri Krishnapremi Swamigal Pasumadam, Senganoor
@@ -39,3 +40,8 @@ stats:
 media:
   - goshala-herd
 pages: [55, 56]
+flags:
+  - field: sections.0.items.0
+    note: p. 56 prints "houses 82 cows and calves". Changed to "about 80" (the wording of p. 10) by the owner's decision of 2026-11-23; see stats.1.
+  - field: stats.1
+    note: p. 56 prints "houses 82 cows and calves"; p. 10 prints "about 80 cows and calves" for the same goshala. The owner decided on 2026-11-23 that the kiosk says "about 80 cows and calves" everywhere.

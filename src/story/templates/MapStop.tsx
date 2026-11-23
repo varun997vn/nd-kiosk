@@ -10,7 +10,7 @@
  */
 import { ChevronRight, Globe2 } from 'lucide-react';
 import { buttonSecondary, label as labelRecipe, panel } from '../../theme/recipes.ts';
-import { formatNumber, t } from '../content.ts';
+import { formatNumber, glossed, t } from '../content.ts';
 import { useCountUp } from '../motion.ts';
 import { useStore } from '../store.tsx';
 import { ChipButton, Kicker, Rise, Scroller } from '../ui.tsx';
@@ -73,6 +73,7 @@ function Groups({ items, follow }: { items: IndexItem[]; follow: (target: Target
               <h2 className="flex items-baseline gap-3">
                 <span className="font-display text-headline leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{item.keyPhrase}</span>
                 <span className="font-display text-title text-ink">{item.title}</span>
+                {item.subtitle && <span className={labelRecipe}>{item.subtitle}</span>}
               </h2>
               <Rows rows={item.chips.map((chip) => ({ key: chip.label, title: chip.label, target: chip.target }))} follow={follow} />
             </section>
@@ -101,7 +102,7 @@ export function MapStopBeat({ props, beatId }: { props: MapStopProps; beatId: st
   const items = props.items ?? [];
   const grouped = items.some((item) => item.keyPhrase);
   const rows = items.map((item) => ({ key: item.id, title: item.title, subtitle: item.subtitle, target: item.target }));
-  const open = () => dispatch({ type: 'openMap', view: props.view, returnLabel: t('nav.backTo', { title: props.headline }) });
+  const open = () => dispatch({ type: 'openMap', view: props.view });
 
   return (
     <div className="flex h-full gap-10 px-12 pt-8 pb-8 [--lamp-x:30%]">
@@ -133,7 +134,7 @@ export function MapStopBeat({ props, beatId }: { props: MapStopProps; beatId: st
             </p>
           )}
         </div>
-        {props.standfirst && <p className="mt-2 text-body-lg text-ink">{props.standfirst}</p>}
+        {props.standfirst && <p className="mt-2 text-body-lg text-ink">{glossed(props.standfirst)}</p>}
 
         {props.derived && (
           <div className="mt-8 flex items-start gap-10">
@@ -143,8 +144,9 @@ export function MapStopBeat({ props, beatId }: { props: MapStopProps; beatId: st
           </div>
         )}
 
+        {props.chips && <p className={`${labelRecipe} mt-8`}>{t('mapStop.byCountry')}</p>}
         {props.chips && (
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-3 flex flex-wrap gap-3">
             {props.chips.map((chip) => (
               <ChipButton key={chip.label} onPress={() => chip.target && follow(chip.target)}>
                 {chip.label}

@@ -26,7 +26,7 @@ sections:
       - The hall is also rented out for weddings, family functions, conferences, seminars, traditional performing arts events, etc.
     page: 28
 facts:
-  - label: Presiding deity
+  - label: An exquisite temple for
     value: Sri Sundara Anjaneya Swami
     page: 27
   - label: Where
@@ -64,9 +64,11 @@ festivals:
 events:
   - date: 2008-04-25
     title: Kumbhabhishekham performed by Sri Swamiji
+    label: Kumbhabhishekham performed
     page: 27
   - date: 2014-09-24
     title: Seetha Rama Hall inaugurated
+    label: Seetha Rama Hall inaugurated
     page: 28
   - date: "2023"
     title: The first kumbhabhishekam of the temple was done

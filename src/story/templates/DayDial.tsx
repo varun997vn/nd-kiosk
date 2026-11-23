@@ -6,7 +6,7 @@
  * "open now".
  */
 import { motion } from 'framer-motion';
-import { dateParts, t, type DatedEvent, type Timing } from '../content.ts';
+import { dateParts, glossedEach, t, type DatedEvent, type Timing } from '../content.ts';
 import { parseHours } from '../hours.ts';
 import { motionTokens, STILL } from '../motion.ts';
 import { useStore } from '../store.tsx';
@@ -38,6 +38,7 @@ export function DayDial({ timings, size, since, playKey }: Props) {
   const animate = !STILL && !played.has(playKey);
   const stage = size === 'stage';
   const date = since && dateParts(since.event.date);
+  const labels = glossedEach(timings.map((timing) => timing.label));
 
   return (
     <div className={`flex min-h-0 items-stretch ${stage ? 'gap-14' : 'gap-8'}`}>
@@ -57,7 +58,7 @@ export function DayDial({ timings, size, since, playKey }: Props) {
             return (
               <div key={timing.label + timing.hours}>
                 <p className={`flex flex-wrap items-baseline gap-x-4 ${stage ? 'text-body-lg' : 'text-body'}`}>
-                  <span className="font-semibold text-ink">{timing.label}</span>
+                  <span className="font-semibold text-ink">{labels[row]}</span>
                   <span className="font-semibold text-accent-ink">{timing.hours}</span>
                 </p>
                 {spans ? (

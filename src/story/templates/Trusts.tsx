@@ -48,6 +48,8 @@ export function TrustsBeat({ props }: { props: TrustsProps }) {
             </ul>
           ))}
         </div>
+        {/* what the two registrations printed beside the names mean */}
+        <p className="mt-4 max-w-[1040px] text-[length:var(--text-label)] leading-snug text-ink-muted">{t('trusts.tagNote')}</p>
       </div>
     </div>
   );

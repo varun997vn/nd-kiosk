@@ -12,7 +12,7 @@ import { FlameMark, LampRule } from '../../components/motifs/index.ts';
 import { Niche } from '../../components/motifs/NichePlaceholder.tsx';
 import { Media } from '../../components/ui/Media.tsx';
 import { card, label as labelRecipe, panel } from '../../theme/recipes.ts';
-import { t } from '../content.ts';
+import { glossed, t } from '../content.ts';
 import { useStore } from '../store.tsx';
 import { BeatHeader, ChipButton, LinkPlates, Rise } from '../ui.tsx';
 import { PlanIndex } from './Plan.tsx';
@@ -73,14 +73,14 @@ function Grid({ props }: { props: IndexProps }) {
               <span className={`flex shrink-0 flex-col px-4 py-3 ${columns > 5 ? 'h-[150px]' : 'h-[138px]'}`}>
                 <span className="font-display text-body leading-tight font-[560] text-ink">{item.title}</span>
                 {item.subtitle && <span className="mt-1 text-[length:var(--text-label)] leading-snug text-ink-muted">{item.subtitle}</span>}
-                {item.figure && <span className="mt-1 text-[length:var(--text-label)] leading-snug font-semibold text-accent-ink">{item.figure}</span>}
+                {item.figure && <span className="mt-1 text-[length:var(--text-label)] leading-snug font-semibold text-accent-ink">{glossed(item.figure, 1)}</span>}
               </span>
             </button>
           </Rise>
         ))}
         {tile && (
           <Rise index={items.length} className="flex min-h-0 items-center px-4">
-            <p className="text-body-lg text-ink-muted">{tile}</p>
+            <p className="text-body-lg text-ink-muted">{glossed(tile)}</p>
           </Rise>
         )}
       </div>
@@ -96,7 +96,10 @@ const COLUMN_PICTURE = { many: 150, few: 232 };
 function ColumnBody({ item, many }: { item: IndexItem; many: boolean }) {
   return (
     <>
-      {item.keyPhrase && (
+      {item.keyPhrase && item.stats?.length ? (
+        // beside a figure the key phrase is only a label ("Chapter 4"), so one numeral leads the card
+        <span className={labelRecipe}>{item.keyPhrase}</span>
+      ) : item.keyPhrase && (
         // one size for every key phrase of a set, so the cards line up
         <span className="font-display text-display-lg leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{item.keyPhrase}</span>
       )}
@@ -114,7 +117,7 @@ function ColumnBody({ item, many }: { item: IndexItem; many: boolean }) {
           ))}
         </span>
       )}
-      {item.body && <span className={`text-ink ${many ? 'text-body leading-snug' : 'text-body-lg'}`}>{item.body}</span>}
+      {item.body && <span className={`text-ink ${many ? 'text-body leading-snug' : 'text-body-lg'}`}>{glossed(item.body)}</span>}
       {item.list && (
         // two columns that flow, so a long entry does not open a gap beside a short one
         <span className="block columns-2 gap-x-8">

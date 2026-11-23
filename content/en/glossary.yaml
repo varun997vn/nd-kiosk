@@ -1,0 +1,54 @@
+# Words a first-time visitor may not know. Where one of the `match` forms
+# first stands in a line the kiosk prints (a standfirst, a label, a fact, a
+# timing), the gloss follows it in brackets:
+#   "Three Goshalas (cow shelters) are dedicated ...".
+# Titles and names (of places, people, festivals) are never glossed.
+#
+# Two entries are the book's own wording (adhyapaks, Oushadalaya). Every other gloss is the
+# kiosk's wording, written 2026-11-23, and is needsReview (the schema's
+# default) until the owner approves it: then set `source: owner` and
+# `needsReview: false`.
+
+- match: [adhyapaks]
+  gloss: teachers
+  pages: [40]
+  source: pdf
+  needsReview: false
+
+- { match: [patasala], gloss: traditional school }
+- { match: [patasalas], gloss: traditional schools }
+- { match: [vidyarthis], gloss: students }
+- { match: [parayanam], gloss: recitation }
+- { match: [Vaidhika Dharma], gloss: the Vedic way of life }
+- { match: [darshan], gloss: seeing the deity }
+- { match: [Ekadasi, Ekadasis], gloss: the 11th day of each lunar fortnight }
+- { match: [Amavasya], gloss: new moon }
+- { match: [Poornima], gloss: full moon }
+- { match: [Pratishta], gloss: consecration }
+- { match: [Kumbhabhishekam, Kumbhabhishekham], gloss: ceremony that consecrates or renews a temple }
+- { match: [Sannidhi], gloss: shrine }
+- { match: [Rajagopuram], gloss: main gateway tower }
+- { match: [Theertham], gloss: sacred tank }
+- { match: [moorthi], gloss: sacred image }
+- { match: [moorthis], gloss: sacred images }
+- { match: [slokas], gloss: verses }
+- { match: [Akhanda], gloss: continuous }
+- { match: [kirtan], gloss: chanting in song }
+- { match: [kirtans], gloss: devotional songs }
+- { match: [bhajan], gloss: devotional singing }
+- { match: [satsang], gloss: spiritual gathering }
+- { match: [satsangs], gloss: spiritual gatherings }
+- { match: [utsavs], gloss: festivals }
+- { match: [Rishis], gloss: sages }
+- { match: [tapas], gloss: austerities }
+- { match: [crores], gloss: 1 crore is 10 million }
+- { match: [lakh], gloss: in figures }
+- { match: [goshala, Pasumadam], gloss: cow shelter }
+- { match: [Goshalas], gloss: cow shelters }
+- { match: [koodam], gloss: hall }
+- { match: [koodams], gloss: halls }
+- { match: [Annadhaanam, Anna Dhaanam], gloss: offering of food }
+- { match: [Nandavanams], gloss: flower gardens }
+# p. 62: "Sri Premika Varadan Oushadalaya - free clinic".
+- { match: [Oushadalaya, Oushadalayam], gloss: clinic, pages: [62], source: pdf, needsReview: false }
+- { match: [Swacch Bhaarat], gloss: Clean India }

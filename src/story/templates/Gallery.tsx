@@ -10,7 +10,8 @@
  */
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { feature, figure, formatNumber, proseOf, type Feature } from '../content.ts';
+import { feature, figure, formatNumber, glossOf, glossScope, glossed, proseOf, type Feature } from '../content.ts';
+import { isFilled } from '../../components/ui/Media.tsx';
 import { label as labelRecipe } from '../../theme/recipes.ts';
 import { motionTokens } from '../motion.ts';
 import { useRemembered, useStore } from '../store.tsx';
@@ -22,6 +23,8 @@ const KEY = 'gallery:selected';
 const contains = (whole: string, part: string) => whole.toLowerCase().includes(part.trim().toLowerCase());
 
 function Programme({ f }: { f: Feature }) {
+  // Each programme is read by itself: its terms are explained whichever was read before.
+  glossScope(`programme:${f.id}`);
   const prose = proseOf(f);
   const figures = f.stats.map((s) => figure(s, prose));
   // A sentence the page already prints is not printed again: a figure's own
@@ -35,7 +38,7 @@ function Programme({ f }: { f: Feature }) {
 
   return (
     <div className="flex h-full min-h-0 gap-10">
-      {hero && <Hero id={hero} maxWidth={470} maxHeight={470} gallery={f.media} plinth caption={false} className="mt-3 ml-3" />}
+      {hero && isFilled(hero) && <Hero id={hero} maxWidth={470} maxHeight={470} gallery={f.media} plinth caption={false} className="mt-3 ml-3" />}
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div>
           <h2 className="text-headline text-ink">{f.title}</h2>
@@ -49,14 +52,15 @@ function Programme({ f }: { f: Feature }) {
               {fig.decimals ? fig.value.toFixed(fig.decimals) : formatNumber(fig.value)}
               {fig.unit && <span className="ml-4 text-display-lg">{fig.unit}</span>}
             </p>
-            <p className="mt-1 max-w-[520px] text-body-lg text-ink">{fig.label}</p>
+            <p className="mt-1 max-w-[520px] text-body-lg text-ink">{glossed(fig.label)}</p>
+            {fig.unit && fig.whole !== undefined && <p className="text-[length:var(--text-label)] text-ink-muted [font-feature-settings:'lnum','tnum']">{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
           </div>
         ))}
 
-        {standfirst && <p className="max-w-[520px] text-body-lg text-ink">{standfirst}</p>}
+        {standfirst && <p className="max-w-[520px] text-body-lg text-ink">{glossed(standfirst)}</p>}
         {body.map((p) => (
           <p key={p} className="max-w-[520px] text-body text-ink-muted">
-            {p}
+            {glossed(p)}
           </p>
         ))}
 

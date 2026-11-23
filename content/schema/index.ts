@@ -146,12 +146,15 @@ export const chapter = z
 export const patasala = z.strictObject({
   id,
   name: text,
+  /** The line of the printed heading that names the building the school is in (p. 41). */
+  premises: text.optional(),
   place,
   founded: partialDate.optional(),
   foundedNote: text.optional(),
   students: z.number().int().positive().optional(),
   adhyapaks: z.number().int().positive().optional(),
-  studentsApprox: z.boolean().default(false),
+  /** The qualifier the book prints before the figure ("nearly 28 students"), in its own word. */
+  studentsQualifier: text.optional(),
   vedas: z.array(text).default([]),
   notes: z.array(text).default([]),
   media: z.array(id).default([]),
@@ -164,6 +167,8 @@ export const renovation = z.strictObject({
   /** Row order as printed, so the table can be checked against the page. */
   row: z.number().int().positive(),
   date: partialDate,
+  /** The date as the page prints it, where a single stored date cannot say it ("5,6 March 2022"). */
+  datePrinted: text.optional(),
   temple: text,
   place: text.optional(),
   work: text.optional(),
@@ -231,6 +236,28 @@ export const connect = z.strictObject({
   flags: z.array(flag).default([]),
 });
 
+/**
+ * A word a first-time visitor may not know, and the few plain words printed
+ * in brackets after it where it first stands on a screen. `match` lists the
+ * exact forms the word takes in content (singular, plural, spellings). A gloss
+ * the book prints itself cites its page; any other is the kiosk's own wording
+ * and stays `needsReview` until the owner approves it (then `source: owner`).
+ */
+export const glossaryEntry = z
+  .strictObject({
+    match: z.array(text).min(1),
+    gloss: text.max(48),
+    pages: z.array(page).default([]),
+    source: z.enum(['pdf', 'owner', 'editorial']).default('editorial'),
+    needsReview: z.boolean().default(true),
+  })
+  .superRefine((value, ctx) => {
+    if (value.source === 'pdf' && value.pages.length === 0) ctx.addIssue({ code: 'custom', message: 'a gloss the book prints must cite its page' });
+    if (value.source === 'editorial' && !value.needsReview) {
+      ctx.addIssue({ code: 'custom', message: 'an editorial gloss must be needsReview until the owner approves it (then set source: owner)' });
+    }
+  });
+
 /** UI strings: chapter rail labels, buttons, hints. Flat key to string. */
 export const strings = z.record(z.string().regex(/^[a-z][a-zA-Z0-9.]*$/), text);
 
@@ -243,6 +270,7 @@ export const content = z.strictObject({
   centres: z.array(centre),
   connect,
   strings,
+  glossary: z.array(glossaryEntry).default([]),
 });
 
 /**
@@ -311,4 +339,5 @@ export type Patasala = z.infer<typeof patasala>;
 export type Renovation = z.infer<typeof renovation>;
 export type Centre = z.infer<typeof centre>;
 export type Connect = z.infer<typeof connect>;
+export type GlossaryEntry = z.infer<typeof glossaryEntry>;
 export type Content = z.infer<typeof content>;

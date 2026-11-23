@@ -15,7 +15,7 @@ import { Maximize2 } from 'lucide-react';
 import { LampRule, MantraWeave, StandingLamp } from '../../components/motifs/index.ts';
 import { Media, coverScale, isFilled, mediaMeta } from '../../components/ui/Media.tsx';
 import { label as labelRecipe } from '../../theme/recipes.ts';
-import { chapter, t } from '../content.ts';
+import { chapter, glossed, t } from '../content.ts';
 import { useStore } from '../store.tsx';
 import { Hero, Rise } from '../ui.tsx';
 import { DoorsOpener } from './Doors.tsx';
@@ -56,7 +56,7 @@ function PlainOpener({ props, chapterId }: { props: OpenerProps; chapterId: stri
         </div>
         <h1 className="mt-8 text-display-xl text-ink">{props.headline}</h1>
         <LampRule align="start" className="mt-5 max-w-[460px]" />
-        {props.standfirst && <p className="mt-5 max-w-[560px] text-body-lg text-ink">{props.standfirst}</p>}
+        {props.standfirst && <p className="mt-5 max-w-[560px] text-body-lg text-ink">{glossed(props.standfirst)}</p>}
       </div>
 
       {props.mosaic ? (

@@ -3,14 +3,15 @@
  *
  * A filled slot renders AVIF with a WebP fallback at the size the box needs,
  * over its blur placeholder, cropped around the slot's focal point. An
- * unfilled slot renders the theme's placeholder (an unlit niche) and names
- * what belongs there, so every layout is complete before any photograph is
- * chosen.
+ * unfilled slot renders the theme's placeholder (an unlit niche), so every
+ * layout is complete before any photograph is chosen. With `?debug=1` the
+ * niche also names what belongs there; a visitor never reads that note.
  *
  * A cut-out (an image with transparency) is never cropped or matted: it is
  * shown whole, standing on the foot of a lit niche.
  */
 import manifest from '../../content/assets.manifest.json';
+import { debug } from '../../debug.ts';
 import { Niche } from '../motifs/NichePlaceholder.tsx';
 
 type Variant = { width: number; height: number };
@@ -75,12 +76,15 @@ export function Media({ id, displayWidth = 960, displayHeight, decorative = fals
         data-media-placeholder={id}
         className={`niche-ground flex flex-col items-center justify-center gap-3 overflow-hidden rounded-sm [container-type:size] ${className}`}
       >
-        {/* The unlit niche of the theme, then what belongs here. The drawing
-            scales with the slot and steps aside when the slot is very short. */}
+        {/* The unlit niche of the theme. What belongs here is the curator's
+            note, shown only with ?debug=1. The drawing scales with the slot
+            and steps aside when the slot is very short. */}
         <Niche height="min(40cqh, 168px)" className="max-w-[70cqw] shrink [@container_(max-height:150px)]:hidden" />
-        <span className="line-clamp-3 max-w-[84%] text-center text-body text-ink-muted [@container_(max-height:240px)]:line-clamp-2">
-          {entry.subject}
-        </span>
+        {debug && (
+          <span className="line-clamp-3 max-w-[84%] text-center text-body text-ink-muted [@container_(max-height:240px)]:line-clamp-2">
+            {entry.subject}
+          </span>
+        )}
       </div>
     );
   }

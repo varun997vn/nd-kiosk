@@ -7,9 +7,10 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { ChevronRight, Maximize2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { FlameMark, PlinthFrame } from '../components/motifs/index.ts';
-import { Media, hasMedia, mediaMeta } from '../components/ui/Media.tsx';
+import { Media, isFilled, mediaMeta } from '../components/ui/Media.tsx';
+import { debug } from '../debug.ts';
 import { buttonPrimary, buttonSecondary, label as labelRecipe, sourcePill } from '../theme/recipes.ts';
-import { t } from './content.ts';
+import { glossed, t } from './content.ts';
 import { motionTokens, stagger } from './motion.ts';
 import { beatOfFeature } from './journey.ts';
 import { useStore } from './store.tsx';
@@ -75,8 +76,9 @@ export function Kicker({ children, className = '' }: { children: ReactNode; clas
   );
 }
 
-/** "Book page n": a quiet pill, never a control. */
+/** "Book page n": the source of a fact, for whoever checks the kiosk against the book. Shown only with `?debug=1`. */
 export function PageChip({ page, className = '' }: { page: number; className?: string }) {
+  if (!debug) return null;
   return <span className={`${sourcePill} shrink-0 ${className}`}>{t('label.bookPage', { n: page })}</span>;
 }
 
@@ -84,8 +86,8 @@ export function PageChip({ page, className = '' }: { page: number; className?: s
 export function FactRow({ label, value, className = '' }: { label: string; value: string; className?: string }) {
   return (
     <div className={className}>
-      <p className={labelRecipe}>{label}</p>
-      <p className="text-body text-ink">{value}</p>
+      <p className={labelRecipe}>{glossed(label, 1)}</p>
+      <p className="text-body text-ink">{glossed(value)}</p>
     </div>
   );
 }
@@ -199,7 +201,7 @@ export function Hero({ id, maxWidth, maxHeight, gallery, plinth = true, caption 
   const meta = mediaMeta(id);
   const frame = frameOf(id, round);
   const box = fitBox(id, maxWidth - frame.pad, maxHeight - frame.pad, fallbackAspect);
-  const slots = (gallery?.length ? gallery : [id]).filter(hasMedia);
+  const slots = (gallery?.length ? gallery : [id]).filter(isFilled);
   const picture = (
     <span className={`${frame.className} transition-transform duration-fast ease-standard group-enabled:group-active:scale-[0.99]`}>
       <Media id={id} displayWidth={box.width} displayHeight={box.height} className={`block h-[var(--h)] w-[var(--w)] ${round ? 'rounded-full' : ''}`} />
@@ -343,7 +345,7 @@ export function BeatHeader({ kicker, headline, subtitle, standfirst, count, clas
           )}
           {subtitle && <p className="font-display text-title text-accent-ink">{subtitle}</p>}
         </div>
-        {standfirst && <p className="mt-2 max-w-[820px] text-body-lg text-ink">{standfirst}</p>}
+        {standfirst && <p className="mt-2 max-w-[820px] text-body-lg text-ink">{glossed(standfirst)}</p>}
       </div>
       {children}
     </header>

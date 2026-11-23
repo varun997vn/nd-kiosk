@@ -21,3 +21,6 @@ stats:
 media:
   - gokulam-goshala-cows
 pages: [10]
+flags:
+  - field: stats.0
+    note: p. 10 prints "about 80 cows and calves"; p. 56 prints 82. The owner decided on 2026-11-23 that the kiosk says "about 80" everywhere.

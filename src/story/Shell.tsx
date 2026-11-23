@@ -14,7 +14,7 @@ import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, Contrast, Globe2, Home, 
 import { FLAME_BODY } from '../components/motifs/Flame.tsx';
 import { FlameMark } from '../components/motifs/index.ts';
 import { buttonPrimary, buttonSecondary, label as labelRecipe } from '../theme/recipes.ts';
-import { chapters, t } from './content.ts';
+import { chapters, glossScope, t } from './content.ts';
 import { hasStory } from './detail.ts';
 import { beat as beatOf, nextStep, previousStep, progress } from './journey.ts';
 import { motionTokens } from './motion.ts';
@@ -387,6 +387,8 @@ export function Shell() {
   const { state } = useStore();
   const current = beatOf(state.beatId);
   const overlay = state.overlay;
+  // Each term is explained once on a screen: the beat is one screen, a sheet over it another.
+  glossScope(current.id);
   return (
     <div className="absolute inset-0 overflow-hidden bg-surface" data-beat={current.id} data-template={current.template}>
       <TopBar />

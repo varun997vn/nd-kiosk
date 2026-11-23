@@ -29,6 +29,9 @@ publications:
       - label: Shop
         value: Jafferkhanpet, Chennai
         page: 88
+      - label: Address on the shop's signboard
+        value: 4/11, Nethaji Nagar Main Road, Jafferkhanpet, Chennai 600 083
+        page: 88
       - label: Online
         value: www.madhuramstores.com
         page: 88
@@ -37,7 +40,7 @@ publications:
       - madhuram-stores-signboard
     page: 88
 
-trustsIntro: Your magnanimous contributions may please be sent to our registered trusts
+trustsIntro: Your magnanimous contributions may please be sent to our registered trusts.
 
 # p. 89, in printed order. Tags are the blue notes printed beside or below each name:
 # "(80G exempted)", "(FCRA approved)", "(80G exempted and FCRA approved)".
@@ -147,5 +150,11 @@ flags:
     note: A standalone "(80G exempted)" line on p. 89 sits under the Jankairaman patasala and is assigned to it; confirm it does not belong to this trust.
   - field: contact.address
     note: p. 92 prints "Netaji Nagar Main Road"; p. 90 prints "Nethaji Nagar Main Road" for the same office.
+  - field: publications.madhuram-stores.facts.1
+    note: Read from the signboard in the p. 88 photograph, not from the page's text. The same address as the Central Administrative Office on p. 90.
+  - field: offices.3.address
+    note: p. 90 prints "Kalkare Village"; p. 27 prints "Kalkere Village". Each kept as printed.
+  - field: trusts.Chaitanya Mahaprabhu Nama Bhiksha Kendra.name
+    note: p. 89 prints "Nama Bhiksha"; p. 54 prints "Namabhiksha". Each kept as printed.
   - field: contact.organisation
     note: p. 92 prints no organisation name; taken from the emblem on p. 91.

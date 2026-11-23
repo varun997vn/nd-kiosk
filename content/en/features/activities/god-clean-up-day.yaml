@@ -10,12 +10,13 @@ body:
   - Awareness towards a clean and green environment, with spic and span cleaning of the area chosen, is done by the volunteers.
   - At more than 30 locations with around 1000 selfless volunteers.
 timings:
-  - label: GOD Clean Up Day
+  - label: Conducted on
     hours: 1st Sunday of every November
     page: 67
 stats:
   - value: 30
     label: locations (more than)
+    # the page's own words round the figure are in body[1]
     page: 67
   - value: 1000
     label: selfless volunteers

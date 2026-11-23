@@ -26,6 +26,7 @@ import {
   dateParts,
   feature,
   formatDate,
+  glossed,
   patasalasByFounding,
   renovations,
   t,
@@ -34,6 +35,7 @@ import {
   type Feature,
   type Patasala,
 } from '../content.ts';
+import { workDate } from '../detail.ts';
 import { beatOfFeature } from '../journey.ts';
 import { motionTokens, stagger, STILL } from '../motion.ts';
 import { useRemembered, useStore } from '../store.tsx';
@@ -94,7 +96,7 @@ export function EventStrip({ items }: StripProps) {
         >
           <DateStack date={event.date} />
           <span aria-hidden="true" className="relative block h-4 w-[3px] rounded-full bg-ornament" />
-          <span className="px-2 text-center text-[length:var(--text-label)] leading-snug text-ink">{event.label ?? event.title}</span>
+          <span className="px-2 text-center text-[length:var(--text-label)] leading-snug text-ink">{glossed(event.label ?? event.title, 1)}</span>
         </motion.li>
       ))}
     </ol>
@@ -269,7 +271,7 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
       </div>
 
       {current?.feature && (
-        <div className={`${panel} relative mt-auto mb-5 flex items-center gap-8 p-5`}>
+        <div className={`${panel} relative mt-auto mb-5 flex items-center gap-8 px-5 py-3`}>
           {/* the card belongs to the selected lamp: a notch under it */}
           <span
             aria-hidden="true"
@@ -277,12 +279,12 @@ function EventsTimeline({ props }: { props: TimelineProps }) {
             style={{ left: `${(Math.min(Math.max(selectedX, 40), BAND.width - 40) / BAND.width) * 100}%` }}
           />
           {current.feature.media[0] && (
-            <Media id={current.feature.media[0]} displayWidth={300} className="h-[176px] w-[264px] shrink-0 rounded-sm border-b-2 border-accent" />
+            <Media id={current.feature.media[0]} displayWidth={300} className="h-[132px] w-[198px] shrink-0 rounded-sm border-b-2 border-accent" />
           )}
           <div className="min-w-0 flex-1">
             <p className={labelRecipe}>{formatDate(current.event.date)}</p>
             <h2 className="text-title text-ink">{current.feature.title}</h2>
-            <p className="mt-1 text-body text-ink-muted">{current.event.title}</p>
+            <p className="mt-1 text-body text-ink-muted">{glossed(current.event.title)}</p>
           </div>
           <PageChip page={current.event.page} />
           {beatOfFeature(current.feature.id) && (
@@ -329,13 +331,13 @@ function UnitChart({ patasala, rows, none }: { patasala: Patasala; rows: number;
   );
 }
 
-function Tally({ value, label, approx, large = false }: { value?: number | null; label: string; approx?: boolean; large?: boolean }) {
+function Tally({ value, label, qualifier, large = false }: { value?: number | null; label: string; qualifier?: string; large?: boolean }) {
   if (value === undefined || value === null) return large ? <span className="h-[72px]" /> : null;
   if (large) {
     return (
       <span className="flex h-[72px] flex-col items-center justify-end">
         {/* the book's own qualifier keeps its line, so every numeral shares a baseline */}
-        <span className="h-[22px] text-[length:var(--text-label)] leading-none text-ink-muted">{approx ? t('label.approx') : ''}</span>
+        <span className="h-[22px] text-[length:var(--text-label)] leading-none text-ink-muted">{qualifier ?? ''}</span>
         <span className="flex items-baseline gap-2 whitespace-nowrap">
           <span className="font-display text-headline leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{value}</span>
           <span className="text-body text-ink">{label}</span>
@@ -345,7 +347,7 @@ function Tally({ value, label, approx, large = false }: { value?: number | null;
   }
   return (
     <span className="flex items-baseline gap-2 whitespace-nowrap">
-      {approx && <span className="text-[length:var(--text-label)] text-ink-muted">{t('label.approx')}</span>}
+      {qualifier && <span className="text-[length:var(--text-label)] text-ink-muted">{qualifier}</span>}
       <span className={`font-display leading-none text-accent-ink [font-feature-settings:'lnum','tnum'] ${large ? 'text-headline' : 'text-title'}`}>{value}</span>
       <span className={`${large ? 'text-body text-ink' : 'text-[length:var(--text-label)] text-ink-muted'}`}>{label}</span>
     </span>
@@ -439,7 +441,7 @@ function PatasalaTimeline({ props }: { props: TimelineProps }) {
               </span>
               <UnitChart patasala={school} rows={rows} none={props.noStudents} />
               <span className="mt-1 flex flex-col items-center gap-1">
-                <Tally value={school.students} label={t('label.students')} approx={school.studentsApprox} large />
+                <Tally value={school.students} label={t('label.students')} qualifier={school.studentsQualifier} large />
                 <Tally value={school.adhyapaks} label={t('label.adhyapaks')} />
               </span>
               <ChevronRight size={26} className="absolute right-2 bottom-2 text-accent-ink" aria-hidden="true" />
@@ -537,7 +539,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
       <p className="mt-2 flex items-baseline gap-4" aria-live="polite">
         <span className="min-w-[1.3em] text-right font-display text-display-lg leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{lit}</span>
         <span className="font-display text-title text-ink [font-feature-settings:'lnum','tnum']">
-          {kind ? t('timeline.kindBy', { kind, year: view.lastYear }) : t('timeline.worksBy', { year: view.lastYear })}
+          {kind ? t('timeline.kindBy', { kind: glossed(kind, 1), year: view.lastYear }) : t('timeline.worksBy', { year: view.lastYear })}
         </span>
       </p>
 
@@ -547,7 +549,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
             <div className="mb-1 flex items-center gap-3" data-no-swipe>
               <p className={`${labelRecipe} mr-1`}>{t('timeline.show')}</p>
               <ChipButton pressed={filter === 'primary'} onPress={() => setFilter(filter === 'primary' ? null : 'primary')}>
-                <Lamp /> {props.legend.primary}
+                <Lamp /> {glossed(props.legend.primary, 1)}
               </ChipButton>
               <ChipButton pressed={filter === 'other'} onPress={() => setFilter(filter === 'other' ? null : 'other')}>
                 <Lamp hollow /> {props.legend.other}
@@ -581,7 +583,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
                           <motion.button
                             key={work.id}
                             type="button"
-                            aria-label={`${work.temple}, ${formatDate(work.date, true)}`}
+                            aria-label={`${work.temple}, ${workDate(work)}`}
                             aria-pressed={selected === index}
                             onClick={() => select(index)}
                             className="grid h-16 w-16 place-items-center"
@@ -661,7 +663,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
           <div aria-hidden="true" className="mt-2 h-1 rounded-full bg-surface-sunk">
             <div className="h-full rounded-full bg-accent transition-[width] duration-fast ease-standard" style={{ width: `${((selected + 1) / renovations.length) * 100}%` }} />
           </div>
-          <p className="mt-5 font-display text-headline text-accent-ink [font-feature-settings:'lnum','tnum']">{formatDate(current.date, true)}</p>
+          <p className="mt-5 font-display text-headline text-accent-ink [font-feature-settings:'lnum','tnum']">{workDate(current)}</p>
           <h2 className="mt-2 text-title leading-tight text-ink">{current.temple}</h2>
           {current.place && <p className="mt-2 font-display text-body-lg text-ink-muted">{current.place}</p>}
           {current.work && (
@@ -669,7 +671,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
               <span className="mt-0.5 shrink-0">
                 <Lamp hollow={!isPrimary(current.work)} />
               </span>
-              <span className="pt-1">{current.work}</span>
+              <span className="pt-1">{glossed(current.work)}</span>
             </p>
           )}
           <div className="mt-auto flex items-center justify-between pt-4">

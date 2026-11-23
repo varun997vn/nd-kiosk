@@ -18,7 +18,7 @@ import { ChevronRight } from 'lucide-react';
 import { FlameMark } from '../../components/motifs/index.ts';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
 import { card, label as labelRecipe, panel } from '../../theme/recipes.ts';
-import { dateParts, feature, formatNumber, publication, t, type Fact, type Feature, type Publication } from '../content.ts';
+import { dateParts, feature, formatNumber, glossed, publication, t, type Fact, type Feature, type Publication } from '../content.ts';
 import { useStore } from '../store.tsx';
 import { Chip, ChipButton, FactRow, Hero, Kicker, LinkPlates, PageChip, Rise, fitBox } from '../ui.tsx';
 import { Counters, figuresOf } from './Counters.tsx';
@@ -153,7 +153,7 @@ function buildPanel(
                     {fig.decimals ? fig.value.toFixed(fig.decimals) : formatNumber(fig.value)}
                     {fig.unit && ` ${fig.unit}`}
                   </span>
-                  <span>{fig.label}</span>
+                  <span>{glossed(fig.label)}</span>
                 </span>
                 {spec.note && <span className="mt-1 text-body leading-snug text-ink-muted">{spec.note}</span>}
               </span>
@@ -200,7 +200,7 @@ function buildPanel(
           <div className="flex h-full flex-col justify-center">
             <p className="font-display text-display-xl leading-none text-accent-ink [font-feature-settings:'lnum','tnum']">{p.year}</p>
             {p.month && <p className="font-display text-title text-ink">{[p.day, p.month].filter(Boolean).join(' ')}</p>}
-            <p className="mt-2 text-body text-ink-muted">{spec.label ?? event.title}</p>
+            <p className="mt-2 text-body text-ink-muted">{glossed(spec.label ?? event.title)}</p>
             <PageChip page={event.page} className="mt-3 self-start" />
           </div>
         ),
@@ -315,7 +315,7 @@ function buildPanel(
                 <h2 className="mb-2 text-title leading-tight text-accent-ink">{section.heading}</h2>
                 {section.body.map((p) => (
                   <p key={p} className="mb-2 text-body leading-snug text-ink-muted">
-                    {p}
+                    {glossed(p)}
                   </p>
                 ))}
                 <ul className="flex flex-col gap-1">
@@ -343,14 +343,16 @@ function buildPanel(
           <div className="grid h-full gap-5" style={{ gridTemplateColumns: `repeat(${sections.length}, minmax(0, 1fr))` }}>
             {sections.map((section) => {
               // What the section opens with, as printed; the rest of its list is in the Detail sheet.
-              const lines = [section.body[0], section.items[0]].filter((line): line is string => !!line);
-              const more = section.items.length - 1;
+              // A sentence the page leaves open ("... have been implemented in") is finished by its whole list.
+              const open = !!section.body[0] && !/[.!?]$/.test(section.body[0]) && section.items.length > 0;
+              const lines = (open ? [`${section.body[0]}:`, ...section.items] : [section.body[0], section.items[0]]).filter((line): line is string => !!line);
+              const more = open ? 0 : section.items.length - 1;
               return (
                 <div key={section.heading} className={`${panel} flex flex-col gap-3 px-6 py-6`}>
                   <h2 className="text-title leading-tight text-accent-ink">{section.heading}</h2>
                   {lines.map((line) => (
                     <p key={line} className="text-body leading-snug text-ink">
-                      {line}
+                      {glossed(line)}
                     </p>
                   ))}
                   {more > 0 && <p className="mt-auto pt-2 text-[length:var(--text-label)] text-ink-muted">{t('label.andMore', { n: more })}</p>}
@@ -481,7 +483,8 @@ function MeasureRule({ words, top, height }: { words: string[]; top: number; hei
 export function PlaceBeat({ props, beatId }: { props: PlaceProps; beatId: string; chapterId: string }) {
   const { follow } = useStore();
   const rec = recordOf(props.record);
-  const heroId = props.hero ?? rec.media[0];
+  // A page whose pictures are all still to come is set without one, not round an empty frame.
+  const heroId = [props.hero, ...rec.media].find((id): id is string => !!id && isFilled(id));
   const shape = heroId ? fitBox(heroId, 100, 100) : null;
   const tall = !!shape?.portrait;
   const standfirst = props.standfirst === false ? undefined : (props.standfirst ?? rec.standfirst);
@@ -508,8 +511,8 @@ export function PlaceBeat({ props, beatId }: { props: PlaceProps; beatId: string
       {kicker && <Kicker className="mb-2">{kicker}</Kicker>}
       <h1 className={`text-ink ${branch || rec.title.length > 22 ? 'text-headline' : 'text-display-lg'}`}>{rec.title}</h1>
       {rec.subtitle && <p className="mt-1 font-display text-title text-accent-ink">{rec.subtitle}</p>}
-      {standfirst && <p className="mt-3 max-w-[760px] text-body-lg text-ink">{standfirst}</p>}
-      {lead && <p className="mt-3 max-w-[760px] text-body text-ink-muted">{lead}</p>}
+      {standfirst && <p className="mt-3 max-w-[760px] text-body-lg text-ink">{glossed(standfirst)}</p>}
+      {lead && <p className="mt-3 max-w-[760px] text-body text-ink-muted">{glossed(lead)}</p>}
       {facts.length > 0 && (
         <div className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4">
           {facts.map((fact) => (

@@ -11,6 +11,7 @@ import { motionTokens, stagger } from '../motion.ts';
 import { beatOfFeature } from '../journey.ts';
 import { useStore } from '../store.tsx';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
+import { label as labelRecipe } from '../../theme/recipes.ts';
 import { BeatHeader, PageChip, Plate } from '../ui.tsx';
 import type { GarlandProps } from '../types.ts';
 
@@ -27,6 +28,8 @@ function Bead() {
 
 export function FestivalGarland({ festivals, size, threads }: Props) {
   const m = motionTokens();
+  // A festival's name is a name: it is printed as the book prints it, without a gloss.
+  const names = festivals.map((festival) => festival.name);
   if (size === 'stage') {
     // One long thread across the stage; names alternate above and below so each has room.
     return (
@@ -41,11 +44,11 @@ export function FestivalGarland({ festivals, size, threads }: Props) {
             transition={{ duration: m.base, ease: m.emphasis, delay: stagger(i, 0.12, 1.2) }}
           >
             <div className={`flex h-[114px] w-[190%] flex-col items-center px-2 text-center ${i % 2 === 0 ? 'justify-end' : 'invisible'}`}>
-              {i % 2 === 0 && <BeadText festival={festival} large />}
+              {i % 2 === 0 && <BeadText festival={festival} name={names[i]!} large />}
             </div>
             <Bead />
             <div className={`flex h-[114px] w-[190%] flex-col items-center px-2 text-center ${i % 2 === 1 ? 'justify-start' : 'invisible'}`}>
-              {i % 2 === 1 && <BeadText festival={festival} large />}
+              {i % 2 === 1 && <BeadText festival={festival} name={names[i]!} large />}
             </div>
           </motion.div>
         ))}
@@ -71,7 +74,7 @@ export function FestivalGarland({ festivals, size, threads }: Props) {
               <span className="mt-[11px]">
                 <Bead />
               </span>
-              <BeadText festival={festival} />
+              <BeadText festival={festival} name={names[c * perColumn + i]!} />
             </motion.li>
           ))}
         </ul>
@@ -80,10 +83,10 @@ export function FestivalGarland({ festivals, size, threads }: Props) {
   );
 }
 
-function BeadText({ festival, large = false }: { festival: Festival; large?: boolean }) {
+function BeadText({ festival, name, large = false }: { festival: Festival; name: string; large?: boolean }) {
   return (
     <span className={`flex flex-col ${large ? 'my-3 items-center' : ''}`}>
-      <span className={`${large ? 'text-body-lg' : 'text-body'} leading-tight font-medium text-ink`}>{festival.name}</span>
+      <span className={`${large ? 'text-body-lg' : 'text-body'} leading-tight font-medium text-ink`}>{name}</span>
       {festival.detail && <span className="text-[length:var(--text-label)] leading-snug text-ink-muted">{festival.detail}</span>}
     </span>
   );
@@ -153,6 +156,7 @@ export function GarlandBeat({ props }: { props: GarlandProps }) {
       </div>
 
       {/* the controls of the garland, directly beneath it: the places, then the way to the selected one */}
+      <p className={`${labelRecipe} mb-2`}>{t('garland.choose')}</p>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5" data-no-swipe>
         {places.map((f) => (
           <PlaceChip key={f.id} title={f.title} count={f.festivals.length} selected={f.id === place.id} onPress={() => setSelected(f.id)} />

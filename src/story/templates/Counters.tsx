@@ -5,7 +5,7 @@
  * not rewritten as 150,000.
  */
 import { Globe2 } from 'lucide-react';
-import { feature, figure, formatNumber, proseOf, t, type Figure } from '../content.ts';
+import { feature, figure, formatNumber, glossOf, glossed, proseOf, t, type Figure } from '../content.ts';
 import { useCountUp } from '../motion.ts';
 import { useStore } from '../store.tsx';
 import { label as labelRecipe, panel } from '../../theme/recipes.ts';
@@ -55,8 +55,9 @@ function Counter({ fig, size, playKey, delay, still, rest }: CounterProps) {
         {text}
         {fig.unit && <span className={size === 'stage' ? 'ml-4 text-display-lg' : 'ml-2 text-title'}>{fig.unit}</span>}
       </p>
-      <p className={`mt-1 text-ink ${size === 'stage' ? 'text-body-lg' : 'text-body leading-snug'}`}>{fig.label}</p>
-      {rest && fig.rest && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{fig.rest}</p>}
+      <p className={`mt-1 text-ink ${size === 'stage' ? 'text-body-lg' : 'text-body leading-snug'}`}>{glossed(fig.label)}</p>
+      {rest && fig.rest && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{glossed(fig.rest)}</p>}
+      {fig.unit && fig.whole !== undefined && <p className="mt-0.5 text-[length:var(--text-label)] leading-snug text-ink-muted">{`${glossOf(fig.unit) ?? fig.unit}: ${formatNumber(fig.whole)}`}</p>}
     </div>
   );
 }
@@ -109,7 +110,7 @@ export function CountersBeat({ props, beatId }: { props: CountersProps; beatId: 
         {props.plate && (
           <div className={`${panel} flex items-center justify-between gap-6 px-8 py-5`}>
             <div>
-              <p className={labelRecipe}>{props.plate.label}</p>
+              <p className={labelRecipe}>{glossed(props.plate.label)}</p>
               <p className="font-display text-headline text-ink">{props.plate.value}</p>
             </div>
             {props.plate.page ? <PageChip page={props.plate.page} /> : null}
