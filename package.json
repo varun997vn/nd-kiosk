@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
     "content:build": "node scripts/content/build.ts",
     "content:release": "node scripts/content/build.ts --release",
     "geo:geocode": "node scripts/geo/geocode.mjs",

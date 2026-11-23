@@ -23,6 +23,7 @@ Work through every item and report each as done, failed, or not applicable with 
 **Design and touch**
 - [ ] Tokens only: no literal colours, shadows or easing in the chapter's files.
 - [ ] `node scripts/audit.mjs` passes for this chapter's screens (64 px targets, 18 px text, contrast), in normal and high-contrast modes.
+- [ ] `npm run e2e` passes (ways through the journey, the map's way back, idle, no curator's note or mention of "the book" on any screen). Add a check there for any new door, overlay or wording decision.
 - [ ] No hover-dependent behaviour; every press gives feedback; Back and Home behave as everywhere else.
 - [ ] Reduced motion has been checked.
 

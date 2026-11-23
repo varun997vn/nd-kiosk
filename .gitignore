@@ -53,3 +53,6 @@ kiosk/profile/
 # Geocoder candidates: OpenStreetMap data (ODbL). Regenerate with
 # npm run geo:geocode -- --offline (uses data-src/geo/geocode-cache.json).
 content/centres.candidates.json
+
+# Snapshots written by the Playwright MCP browser
+.playwright-mcp/

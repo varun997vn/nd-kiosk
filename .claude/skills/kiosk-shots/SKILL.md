@@ -17,5 +17,5 @@ description: Build and run the kiosk locally and capture 1920x1080 screenshots o
 Notes:
 
 - The browser is chosen by `scripts/lib/browser.mjs`: `CHROMIUM_PATH` if set, otherwise installed Microsoft Edge on Windows. If launch fails, report the exact error.
-- The app uses a MemoryRouter, so `scripts/shots.mjs` walks the UI by tapping. When you add or rename a screen, extend the walk in that script in the same change, otherwise the new screen is never captured.
+- The app has no URLs of its own: `scripts/shots.mjs` reads the beat list the app publishes on `window.__KIOSK__.beats` and opens each with `?beat=<id>&still=1`, so a new beat is captured without touching the script. Overlays are captured only where the script opens them; add one there when you add an overlay. `?debug=1` shows the book-page chips and the curator's notes on empty picture slots.
 - `shots/` is gitignored. Copy a screenshot into `docs/reviews/` only if a review cites it.
