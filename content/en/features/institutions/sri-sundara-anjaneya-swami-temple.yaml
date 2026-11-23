@@ -9,7 +9,7 @@ place:
   state: Karnataka
 standfirst: An exquisite temple at NRI Layout, Kalkere Village, Bengaluru, with a gold-plated kalasam on an Oriya style vimaanam.
 body:
-  - An exquisite temple for Sri Sundara Anjaneya Swami has been built at NRI Layout, Kalkere Village, Bengaluru. The Kumbhabhishekham was performed on 25th April 2008 by Sri Swamiji.
+  - An exquisite temple for Sri Sundara Anjaneya Swami has been built at NRI Layout, Kalkere Village, Bengaluru. The Kumbhabhishekam was performed on 25th April 2008 by Sri Swamiji.
   - The beautiful gold-plated kalasam mounted on top of the Oriya style vimaanam meets our eye instantly as we enter. The Lord stands here as an embodiment of inexplicable beauty, willing to pour His grace upon all those who have His darshan.
   - Devotees are specifically relieved of navagraha doshams and troubles from evil forces. Hanumanji bestows spiritual progress and answers worldly prayers.
 # p. 28 is headed "Seetha Rama Hall" and describes the patasala and the hall in one
@@ -32,7 +32,7 @@ facts:
   - label: Where
     value: NRI Layout, Kalkere Village, Bengaluru
     page: 27
-  - label: Kumbhabhishekham performed by
+  - label: Kumbhabhishekam performed by
     value: Sri Swamiji, on 25th April 2008
     page: 27
   - label: Vimaanam
@@ -63,8 +63,8 @@ festivals:
   - { name: Pratishta Day, page: 27 }
 events:
   - date: 2008-04-25
-    title: Kumbhabhishekham performed by Sri Swamiji
-    label: Kumbhabhishekham performed
+    title: Kumbhabhishekam performed by Sri Swamiji
+    label: Kumbhabhishekam performed
     page: 27
   - date: 2014-09-24
     title: Seetha Rama Hall inaugurated
@@ -81,4 +81,6 @@ media:
 pages: [26, 27, 28]
 flags:
   - field: events.2023
-    note: p. 27 says "The Kumbhabhishekham was performed on 25th April 2008 by Sri Swamiji" and, in the same paragraph, "The first kumbhabhishekam of the temple was done in 2023". The two statements read as inconsistent (and the word is spelt two ways). Both kept as printed; owner to confirm what the 2023 event was.
+    note: p. 27 says "The Kumbhabhishekham was performed on 25th April 2008 by Sri Swamiji" and, in the same paragraph, "The first kumbhabhishekam of the temple was done in 2023". The two statements read as inconsistent (and the word is spelt two ways; see the flag on body.0). Both statements kept; owner to confirm what the 2023 event was.
+  - field: body.0
+    note: p. 27 prints "The Kumbhabhishekham was performed on 25th April 2008"; the same paragraph prints "kumbhabhishekam" and the table on pp. 50-53 prints "Kumbhabhishekam". The owner chose one spelling on 2026-11-23, "Kumbhabhishekam". The fact label "Kumbhabhishekam performed by" and the 2008 event's title and label follow it.

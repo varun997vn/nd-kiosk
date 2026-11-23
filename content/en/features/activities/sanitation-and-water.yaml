@@ -28,7 +28,7 @@ sections:
     items:
       - Sri Narayana Saras, Madhurapuri Ashram
       - Sri Vrija Pushkarani, Thirunangur
-      - Sri Homa Kulam, Senganur
+      - Sri Homa Kulam, Senganoor
     page: 66
 pages: [66]
 flags:
@@ -37,4 +37,4 @@ flags:
   - field: sections.2.items.1
     note: p. 66 prints "Sriperumpudur"; p. 62 prints "Sriperumbudur". Kept as printed.
   - field: sections.3.items.2
-    note: p. 66 prints both "Senganoor" and "Senganur" for the same village. Kept as printed.
+    note: p. 66 prints "Sri Homa Kulam, Senganur" here and "Senganoor Village" higher on the same page, for the same village. The owner chose one spelling on 2026-11-23, "Senganoor".

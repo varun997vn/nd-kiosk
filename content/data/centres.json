@@ -124,7 +124,7 @@
     "flags": [
       {
         "field": "name",
-        "note": "Bathalagundu is printed twice on p. 76 (rows 7 and 9, either side of Bengaluru). The second row reads \"Uday Nivas, 9/6/24, Ottrai Street, Agraharam\": the same address, shorter. One entry kept, with the fuller first row."
+        "note": "Bathalagundu is printed twice on p. 76 (rows 7 and 9, either side of Bengaluru). The second row reads \"Uday Nivas, 9/6/24, Ottrai Street, Agraharam\": the same address, shorter. The owner confirmed on 2026-11-23 that it is one centre. One entry kept, with the fuller first row."
       },
       {
         "field": "address",
@@ -230,7 +230,7 @@
     "flags": [
       {
         "field": "address",
-        "note": "The name column prints \"Dommasandra\"; the address prints \"Dommsandra\". Also a doubled comma, and no state or PIN code is printed."
+        "note": "The name column prints \"Dommasandra\"; the address prints \"Dommsandra\". Also a doubled comma, and no state or PIN code is printed. Confirmed by the owner on 2026-11-23."
       }
     ]
   },
@@ -542,11 +542,11 @@
     "page": 77
   },
   {
-    "id": "senganoor1",
+    "id": "senganoor",
     "name": "Senganoor",
     "country": "India",
     "state": "Tamil Nadu",
-    "address": "Mahathma Sri Sri Krishnapremi Swamigal theru, Senganoor",
+    "address": "Sri Sri Anna Bhajanai Madam, Mahathma Sri Sri Krishnapremi Swamigal theru, Arch theru, Senganoor main road, PIN:-612504",
     "coords": [
       79.43799,
       11.06982
@@ -558,32 +558,11 @@
     "flags": [
       {
         "field": "name",
-        "note": "Two consecutive rows on p. 78 are both named \"Senganoor\", with different addresses. Both kept (senganoor1, senganoor2); the owner should confirm whether these are two centres and how to tell them apart on screen."
-      }
-    ]
-  },
-  {
-    "id": "senganoor2",
-    "name": "Senganoor",
-    "country": "India",
-    "state": "Tamil Nadu",
-    "address": "sri sri anna bhajanai madam, Arch theru, Senganur main road,, PIN:-612504",
-    "coords": [
-      79.43799,
-      11.06982
-    ],
-    "coordSource": "geocoded",
-    "precision": "locality",
-    "verified": false,
-    "page": 78,
-    "flags": [
-      {
-        "field": "name",
-        "note": "Second of two rows named \"Senganoor\" on p. 78; see senganoor1. The legacy data called this one \"Senganoor Bhajanai Madam\", which is not what the book prints."
+        "note": "p. 78 prints two consecutive rows named \"Senganoor\". The owner decided on 2026-11-23 that they are one centre; the book prints no count of centres. One entry kept (the earlier records senganoor1 and senganoor2, merged)."
       },
       {
         "field": "address",
-        "note": "Printed in lower case (\"sri sri anna bhajanai madam\"), spells the town \"Senganur\" where the name column has \"Senganoor\", and has a doubled comma; kept as printed."
+        "note": "Not as printed. p. 78 prints two address lines, one on each row named \"Senganoor\": \"Mahathma Sri Sri Krishnapremi Swamigal theru, Senganoor\" and \"sri sri anna bhajanai madam, Arch theru, Senganur main road,, PIN:-612504\" (lower case, \"Senganur\" and the doubled comma as printed). The owner decided on 2026-11-23 that they are one centre, \"sri sri anna bhajanai madam\" being its name and the first row's line its street; the address shown joins the two and drops nothing but the repeated town name and the doubled comma: the centre's name (capitalised), the first row's street, then the rest of the second row, with the town spelt \"Senganoor\", the one spelling the owner chose on 2026-11-23."
       }
     ]
   },

@@ -4,13 +4,13 @@ kind: activity
 chapter: activities
 order: 12
 title: Anna Dhaanam
-standfirst: Food is served at three koodams, at Madhurapuri Ashram, Govindapuram and Senganur Village.
+standfirst: Food is served at three koodams, at Madhurapuri Ashram, Govindapuram and Senganoor Village.
 sections:
   - heading: Anna Dhaanam
     items:
       - Sri Sridhara Ayyaval Annadhaanakoodam, Madhurapuri Ashram
       - Sri Premika Jagannatha Prasada Koodam, Chaitanya Kuteeram, Govindapuram
-      - Sri Parvathi Ammal Prasada Koodam, Ambi Illam, Senganur Village
+      - Sri Parvathi Ammal Prasada Koodam, Ambi Illam, Senganoor Village
     page: 68
 media:
   - annadhaanam-serving
@@ -21,8 +21,10 @@ media:
 pages: [68, 69]
 flags:
   - field: sections.0.items.0
-    note: p. 68 prints "Sri Sridhara Ayyaval Annadhaanakoodam"; p. 14 prints "Sri Sridhar Ayyaval Annadaana Scheme". Each kept as printed.
+    note: p. 68 prints "Sri Sridhara Ayyaval Annadhaanakoodam"; p. 14 prints "Sri Sridhar Ayyaval Annadaana Scheme". The owner chose one spelling on 2026-11-23, "Sridhara Ayyaval", shown here as p. 68 prints it and changed on the p. 14 page (sri-kalyanasrinivasa-perumal-temple).
   - field: media
     note: A banner in a p. 69 photograph carries a web address beginning "www.godindia.o", cut off at the photograph's edge. Not shown; owner to say whether the site should be listed.
   - field: standfirst
     note: p. 68 prints only the title and the three names; that food is served there is implied by "Anna Dhaanam" and the photographs, not stated in a sentence.
+  - field: sections.0.items.2
+    note: p. 68 prints "Senganur Village"; most other pages (for example pp. 60, 62, 66, 78) print "Senganoor". The owner chose one spelling on 2026-11-23, "Senganoor". The standfirst follows it.

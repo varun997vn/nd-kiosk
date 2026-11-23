@@ -58,7 +58,7 @@ timings:
     page: 20
 festivals:
   - name: Pratishta Day
-    detail: Purattasi Poornima - Jagadguri Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana
+    detail: Purattasi Poornima - Jagadguru Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana
     page: 20
   - { name: Sri Chaitanya Mahaprabhu Jayanti, page: 20 }
   - { name: Purushothama Month, page: 20 }
@@ -78,7 +78,7 @@ media:
 pages: [19, 20]
 flags:
   - field: festivals.Pratishta Day
-    note: p. 20 prints "Jagadguri Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana"; "Jagadguri" looks like a misprint of "Jagadguru". Kept as printed.
+    note: p. 20 prints "Jagadguri Sri Bhagavannama Bodhendra Saraswati Swamigal Aradhana"; "Jagadguri" looks like a misprint of "Jagadguru". The owner chose one spelling on 2026-11-23, "Jagadguru".
   - field: facts.A tribute to
     note: p. 19 spells the name both "Bodhendra Saraswati Swamigal" and "Bodhendra Saraswathi Swamigal" in the same paragraph. Each kept as printed.
   - field: sections.Sri Premika Jagannatha Prasada Koodam

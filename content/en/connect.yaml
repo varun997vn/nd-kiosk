@@ -102,12 +102,12 @@ links:
 
 # p. 92 (back cover). The page prints no organisation name beside the address; the name
 # is taken from the emblem on p. 91. Page 90 prints the same office as "Central
-# Administrative Office" with the road spelt "Nethaji Nagar Main Road" and only the first
-# phone number. The offices on p. 90 are listed under `offices` below.
+# Administrative Office" with the road spelt "Nethaji Nagar Main Road" (p. 92 prints
+# "Netaji"; the owner chose "Nethaji" on 2026-11-23) and only the first phone number. The offices on p. 90 are listed under `offices` below.
 contact:
   organisation: Global Organisation for Divinity
   address:
-    - Plot No 11, Door No 4/11, Netaji Nagar Main Road
+    - Plot No 11, Door No 4/11, Nethaji Nagar Main Road
     - Jafferkhanpet, Chennai - 600083, India
   phones:
     - "+91-44-24895875"
@@ -137,7 +137,7 @@ offices:
     page: 90
   - name: Veda Vyasa Purana Patasala Trust
     address:
-      - NRI Layout, Kalkare Village,
+      - NRI Layout, Kalkere Village,
       - Ramamurthy Nagar, Horamavu Post,
       - Bengaluru 560043
     phones: ["+91-9845022033", "+91-9241217209"]
@@ -149,12 +149,12 @@ flags:
   - field: trusts.Chaitanya Mahaprabhu Nama Bhiksha Kendra
     note: A standalone "(80G exempted)" line on p. 89 sits under the Jankairaman patasala and is assigned to it; confirm it does not belong to this trust.
   - field: contact.address
-    note: p. 92 prints "Netaji Nagar Main Road"; p. 90 prints "Nethaji Nagar Main Road" for the same office.
+    note: p. 92 prints "Netaji Nagar Main Road"; p. 90 prints "Nethaji Nagar Main Road" for the same office. The owner chose one spelling on 2026-11-23, "Nethaji".
   - field: publications.madhuram-stores.facts.1
     note: Read from the signboard in the p. 88 photograph, not from the page's text. The same address as the Central Administrative Office on p. 90.
   - field: offices.3.address
-    note: p. 90 prints "Kalkare Village"; p. 27 prints "Kalkere Village". Each kept as printed.
+    note: p. 90 prints "Kalkare Village"; p. 27 prints "Kalkere Village". The owner chose one spelling on 2026-11-23, "Kalkere".
   - field: trusts.Chaitanya Mahaprabhu Nama Bhiksha Kendra.name
-    note: p. 89 prints "Nama Bhiksha"; p. 54 prints "Namabhiksha". Each kept as printed.
+    note: p. 89 prints "Nama Bhiksha"; p. 54 prints "Namabhiksha". The owner chose one spelling on 2026-11-23, "Nama Bhiksha", shown here as p. 89 prints it and changed on the p. 54 page (deiva-tamizh-isai-vizha).
   - field: contact.organisation
     note: p. 92 prints no organisation name; taken from the emblem on p. 91.

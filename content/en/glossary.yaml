@@ -4,10 +4,12 @@
 #   "Three Goshalas (cow shelters) are dedicated ...".
 # Titles and names (of places, people, festivals) are never glossed.
 #
-# Two entries are the book's own wording (adhyapaks, Oushadalaya). Every other gloss is the
-# kiosk's wording, written 2026-11-23, and is needsReview (the schema's
-# default) until the owner approves it: then set `source: owner` and
-# `needsReview: false`.
+# Two entries are the book's own wording (adhyapaks, Oushadalaya): `source: pdf`.
+# Every other gloss is the kiosk's wording. The owner approved them on
+# 2026-11-23 (docs/reviews/owner-approval-2026-11-23.md, section 2), with the
+# owner's own words for Theertham, moorthi / moorthis, kirtan and Annadhaanam: they
+# are `source: owner`, `needsReview: false`. A new gloss is needsReview (the
+# schema's default) until the owner approves it.
 
 - match: [adhyapaks]
   gloss: teachers
@@ -15,40 +17,46 @@
   source: pdf
   needsReview: false
 
-- { match: [patasala], gloss: traditional school }
-- { match: [patasalas], gloss: traditional schools }
-- { match: [vidyarthis], gloss: students }
-- { match: [parayanam], gloss: recitation }
-- { match: [Vaidhika Dharma], gloss: the Vedic way of life }
-- { match: [darshan], gloss: seeing the deity }
-- { match: [Ekadasi, Ekadasis], gloss: the 11th day of each lunar fortnight }
-- { match: [Amavasya], gloss: new moon }
-- { match: [Poornima], gloss: full moon }
-- { match: [Pratishta], gloss: consecration }
-- { match: [Kumbhabhishekam, Kumbhabhishekham], gloss: ceremony that consecrates or renews a temple }
-- { match: [Sannidhi], gloss: shrine }
-- { match: [Rajagopuram], gloss: main gateway tower }
-- { match: [Theertham], gloss: sacred tank }
-- { match: [moorthi], gloss: sacred image }
-- { match: [moorthis], gloss: sacred images }
-- { match: [slokas], gloss: verses }
-- { match: [Akhanda], gloss: continuous }
-- { match: [kirtan], gloss: chanting in song }
-- { match: [kirtans], gloss: devotional songs }
-- { match: [bhajan], gloss: devotional singing }
-- { match: [satsang], gloss: spiritual gathering }
-- { match: [satsangs], gloss: spiritual gatherings }
-- { match: [utsavs], gloss: festivals }
-- { match: [Rishis], gloss: sages }
-- { match: [tapas], gloss: austerities }
-- { match: [crores], gloss: 1 crore is 10 million }
-- { match: [lakh], gloss: in figures }
-- { match: [goshala, Pasumadam], gloss: cow shelter }
-- { match: [Goshalas], gloss: cow shelters }
-- { match: [koodam], gloss: hall }
-- { match: [koodams], gloss: halls }
-- { match: [Annadhaanam, Anna Dhaanam], gloss: offering of food }
-- { match: [Nandavanams], gloss: flower gardens }
+- { match: [patasala], gloss: traditional school, source: owner, needsReview: false }
+- { match: [patasalas], gloss: traditional schools, source: owner, needsReview: false }
+- { match: [vidyarthis], gloss: students, source: owner, needsReview: false }
+- { match: [parayanam], gloss: recitation, source: owner, needsReview: false }
+- { match: [Vaidhika Dharma], gloss: the Vedic way of life, source: owner, needsReview: false }
+- { match: [darshan], gloss: seeing the deity, source: owner, needsReview: false }
+- { match: [Ekadasi, Ekadasis], gloss: the 11th day of each lunar fortnight, source: owner, needsReview: false }
+- { match: [Amavasya], gloss: new moon, source: owner, needsReview: false }
+- { match: [Poornima], gloss: full moon, source: owner, needsReview: false }
+- { match: [Pratishta], gloss: consecration, source: owner, needsReview: false }
+- { match: [Kumbhabhishekam, Kumbhabhishekham], gloss: ceremony that consecrates or renews a temple, source: owner, needsReview: false }
+- { match: [Sannidhi], gloss: shrine, source: owner, needsReview: false }
+- { match: [Rajagopuram], gloss: main gateway tower, source: owner, needsReview: false }
+- { match: [Theertham], gloss: sacred place, source: owner, needsReview: false }
+- { match: [moorthi], gloss: sacred idol, source: owner, needsReview: false }
+- { match: [moorthis], gloss: sacred idols, source: owner, needsReview: false }
+- { match: [slokas], gloss: verses, source: owner, needsReview: false }
+- { match: [Akhanda], gloss: continuous, source: owner, needsReview: false }
+- { match: [kirtan], gloss: devotional song, source: owner, needsReview: false }
+- { match: [kirtans], gloss: devotional songs, source: owner, needsReview: false }
+- { match: [bhajan], gloss: devotional singing, source: owner, needsReview: false }
+- { match: [satsang], gloss: spiritual gathering, source: owner, needsReview: false }
+- { match: [satsangs], gloss: spiritual gatherings, source: owner, needsReview: false }
+- { match: [utsavs], gloss: festivals, source: owner, needsReview: false }
+- { match: [Rishis], gloss: sages, source: owner, needsReview: false }
+- { match: [tapas], gloss: austerities, source: owner, needsReview: false }
+- { match: [crores], gloss: 1 crore is 10 million, source: owner, needsReview: false }
+- { match: [lakh], gloss: in figures, source: owner, needsReview: false }
+- { match: [goshala, Pasumadam], gloss: cow shelter, source: owner, needsReview: false }
+- { match: [Goshalas], gloss: cow shelters, source: owner, needsReview: false }
+- { match: [koodam], gloss: hall, source: owner, needsReview: false }
+- { match: [koodams], gloss: halls, source: owner, needsReview: false }
+- { match: [Annadhaanam, Anna Dhaanam], gloss: donation of food, source: owner, needsReview: false }
+- { match: [Nandavanams], gloss: flower gardens, source: owner, needsReview: false }
 # p. 62: "Sri Premika Varadan Oushadalaya - free clinic".
 - { match: [Oushadalaya, Oushadalayam], gloss: clinic, pages: [62], source: pdf, needsReview: false }
-- { match: [Swacch Bhaarat], gloss: Clean India }
+- { match: [Swacch Bhaarat], gloss: Clean India, source: owner, needsReview: false }
+
+# Added after the UX review of 2026-11-23, so a gloss does not split a phrase
+# ("satsang (spiritual gathering) hall") or explain half of a term ("Nama
+# Kirtan (devotional song)"). The kiosk's wording: awaiting the owner.
+- { match: [satsang hall], gloss: hall for spiritual gatherings }
+- { match: [Nama Kirtan], gloss: singing the Divine Name }

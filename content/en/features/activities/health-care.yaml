@@ -28,7 +28,7 @@ facts:
   - label: Premika Varadan Clinic
     value: Maharanyam Village, India
     page: 63
-  - label: Bhagavan Nama Bodhendral Oushadalayam
+  - label: Bhagavan Nama Bodhendral Oushadalaya
     value: Govindapuram, India
     page: 64
   - label: Mahatma Sri Sri Krishnapremi Swamigal Oushadalaya
@@ -68,7 +68,7 @@ flags:
   - field: facts.0.label
     note: The same centre is printed as "Sri Premika Varadan Oushadalaya" (p. 62), "Premika Varadan Clinic" (p. 63 caption) and "Sri Premika Varadan Clinic" (plaque in the p. 63 photograph).
   - field: facts.1.label
-    note: p. 62 prints "Sri Bhagavan Nama Bodhendral Oushadalaya"; the p. 64 caption prints "Bhagavan Nama Bodhendral Oushadalayam".
+    note: p. 62 prints "Sri Bhagavan Nama Bodhendral Oushadalaya"; the p. 64 caption, which this label follows, prints "Bhagavan Nama Bodhendral Oushadalayam". The owner chose one spelling on 2026-11-23, "Oushadalaya".
   - field: facts.3.value
     note: Read from the plaque in a photograph on p. 63, not from the page's text. The book's text gives no opening date for this clinic.
   - field: events.2

@@ -23,7 +23,7 @@ sections:
     page: 14
   - heading: Annadhaanam
     body:
-      - Daily annadhaanam is performed at the temple under Sri Sridhar Ayyaval Annadaana Scheme, to those in need.
+      - Daily annadhaanam is performed at the temple under Sri Sridhara Ayyaval Annadaana Scheme, to those in need.
     page: 14
 facts:
   - label: Consecrated by
@@ -42,7 +42,7 @@ facts:
     value: Narayana Saras / Madhura Teertham
     page: 14
   - label: Annadhaanam
-    value: Daily, under Sri Sridhar Ayyaval Annadaana Scheme, to those in need
+    value: Daily, under Sri Sridhara Ayyaval Annadaana Scheme, to those in need
     page: 14
 timings:
   - label: Darshan
@@ -72,3 +72,7 @@ flags:
     note: The temple is titled "Sri Kalyanasrinivasa Perumal Temple" on p. 13, but the deity and temple are printed "Sri Kalyana Srinivasa Perumal" on pp. 14 and 15. Each is kept as printed on its page.
   - field: facts.Theertham
     note: The heading on p. 14 is spelt "Theertham" while the value beneath it reads "Madhura Teertham". Both kept as printed.
+  - field: sections.Annadhaanam
+    note: p. 14 prints "Sri Sridhar Ayyaval Annadaana Scheme"; p. 68 prints "Sri Sridhara Ayyaval Annadhaanakoodam". The owner chose one spelling on 2026-11-23, "Sridhara Ayyaval".
+  - field: facts.Annadhaanam
+    note: p. 14 prints "Sri Sridhar Ayyaval Annadaana Scheme"; p. 68 prints "Sri Sridhara Ayyaval". The owner chose one spelling on 2026-11-23, "Sridhara Ayyaval".

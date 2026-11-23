@@ -12,7 +12,7 @@ sections:
   - heading: What is provided
     items:
       - Construction of classrooms, upgrades of toilet blocks and so on
-      - Class rooms have been constructed in Panchayat Schools at Mahanyam Village and Senganoor
+      - Class rooms have been constructed in Panchayat Schools at Maharanyam Village and Senganoor
       - Smart Classes have been implemented at Panchayat middle schools in Senganoor Village
       - Support for the salary of school staff under Parent Teacher Association Scheme in village panchayat schools
       - We also sponsor education for children
@@ -31,4 +31,4 @@ media:
 pages: [59, 60]
 flags:
   - field: sections.0.items.1
-    note: p. 60 prints "Mahanyam Village"; elsewhere (pp. 56, 63, 66) the book prints "Maharanyam Village". Kept as printed.
+    note: p. 60 prints "Mahanyam Village"; elsewhere (pp. 56, 63, 66) the book prints "Maharanyam Village". The owner chose one spelling on 2026-11-23, "Maharanyam".
