@@ -10,7 +10,7 @@ Book coverage and clarity pass, 2026-11-23: every page of the book re-read again
 | 0.2 CLAUDE.md, agents, skills, MCP | Done |
 | 0.3 TypeScript, zod, Vitest, Windows browser for scripts | Done (`--legacy-peer-deps` dropped with react-simple-maps in 5.1) |
 | 1.1 PDF extraction | Done (`scripts/assets/extract_pdf.py`) |
-| 1.2 Content schema and migration | Done: 47 features, 7 patasalas, 50 completed works, 57 centres, 13 trusts |
+| 1.2 Content schema and migration | Done: 47 features, 7 patasalas, 50 completed works, 56 centres (the two Senganoor rows of p. 78 are one centre, owner's decision of 2026-11-23), 13 trusts |
 | 1.3 QR codes | Done: all 7 decoded (`content/README.md`) |
 | 1.4 Introduction | Drafted from the PDF only; 3 items await owner review |
 | 1.5 Content verification | First independent pass found no wrong facts; editorial fixes applied (`docs/reviews/content-2026-11-19.md`) |
@@ -28,7 +28,7 @@ Book coverage and clarity pass, 2026-11-23: every page of the book re-read again
 | 5.9 UX review | First round done (`docs/reviews/ux-*`); every P1 and all but two P2s fixed. Deferred: moving Home/Map/Contrast (measure reach on the panel), wider gaps between QR codes (test with phones) |
 | 7.1 Kiosk launcher | Server tested; start and auto-start scripts syntax-checked only (`kiosk/`) |
 | 4.2 Geodata | Done: boundary tests pass; India outline signed off by the owner (2026-11-20) |
-| 4.3 Geocoding | Done: 53 of 57 geocoded (OpenStreetMap), all unverified. Owner to check pins with `npm run geo:review` (start with "Check first": Chitradurga, Hosakote, Kolar, Fiji, Chaitanya Kuteeram). Open: on-screen OpenStreetMap credit; map zoom limit 9.2 vs about 10.8 to split close Chennai centres |
+| 4.3 Geocoding | Done: 52 of 56 geocoded (OpenStreetMap), all unverified. Owner to check pins with `npm run geo:review` (start with "Check first": Chitradurga, Hosakote, Kolar, Fiji, Chaitanya Kuteeram). Open: on-screen OpenStreetMap credit; map zoom limit 9.2 vs about 10.8 to split close Chennai centres |
 | 1.6 Copy marked needsReview | Accepted by the owner as drafted (2026-11-20); flags in `npm run content:build` remain listed for reference |
 | 6.1-6.3 Audio, video, generated art | Last phase, by owner decision: needs audio files, footage and an OpenAI API key from the owner |
 | 7.2-7.3 PWA, soak, release | Not started |

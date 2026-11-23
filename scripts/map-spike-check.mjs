@@ -145,7 +145,7 @@ await shot(page, '01-globe-entrance');
 await page.waitForTimeout(3600);
 await shot(page, '02-globe');
 expect((await regime(page)) === 'globe', 'opens on the globe');
-expect((await page.locator('[data-testid="map-counters"] dd').first().innerText()) === '57', 'the counter has settled on 57');
+expect((await page.locator('[data-testid="map-counters"] dd').first().innerText()) === '56', 'the counter has settled on 56');
 {
   const center = await debug(page, (d) => d.center);
   expect(center[0] > 85 && center[0] < 125, `the home globe rests east of India so the Pacific arcs cross the face (lon ${center[0].toFixed(1)})`);
@@ -183,12 +183,12 @@ await shot(page, '04-fly-in-late');
 await settle(page, 700);
 await shot(page, '05-india');
 expect((await regime(page)) === 'flat', 'India is shown on the flat map');
-expect((await page.locator('[data-testid="map-count"]').innerText()) === '45', 'the panel counts 45 centres in India');
+expect((await page.locator('[data-testid="map-count"]').innerText()) === '44 centres', 'the panel counts 44 centres in India');
 {
   const atIndia = await discs(page);
   const byState = Object.fromEntries(atIndia.filter((c) => c.region).map((c) => [c.region, c.count]));
   expect(
-    atIndia.length === 3 && byState['Tamil Nadu'] === 38 && byState.Karnataka === 6 && byState.Kerala === 1,
+    atIndia.length === 3 && byState['Tamil Nadu'] === 37 && byState.Karnataka === 6 && byState.Kerala === 1,
     `India shows one disc per state, agreeing with the chips (${atIndia.map((c) => `${c.region ?? '?'} ${c.count}`).join(', ')})`,
   );
   const captions = (await debug(page, (d) => d.labels)).filter((l) => l.kind === 'caption').map((l) => l.text);
@@ -225,7 +225,7 @@ await settle(page);
 await page.locator('[data-chip="Tamil Nadu"]').click();
 await settle(page, 600);
 await shot(page, '06-tamil-nadu-directory');
-expect((await page.locator('[data-testid="map-directory"] [data-centre-id]').count()) === 38, 'the directory lists 38 centres in Tamil Nadu');
+expect((await page.locator('[data-testid="map-directory"] [data-centre-id]').count()) === 37, 'the directory lists 37 centres in Tamil Nadu');
 await labelsClean(page, 'Tamil Nadu');
 
 // Select from the directory: the card opens and the lamp is clear of both panels.
@@ -297,21 +297,21 @@ console.log('\nClusters and the co-located pair');
 // limit (Sri Chaitanya Kuteeram, about 7 km away): it then shares the ring. What is asserted is the
 // behaviour: both Senganoor rows stay in one co-located disc, and the ring holds every member.
 if ((await page.locator('[data-testid="map-directory"]').count()) === 0) await page.locator('[data-testid="map-mode"]').click();
-await page.locator('[data-centre-id="mayiladuthurai"]').click();
+await page.locator('[data-centre-id="malaipattu"]').click();
 await settle(page);
 await page.locator('[data-testid="map-card"] button[aria-label="Close"]').click();
 await page.waitForTimeout(400);
 {
   let all = await discs(page);
-  let pair = all.find((c) => c.key.includes('senganoor'));
+  let pair = all.find((c) => c.key.includes('malaipattu'));
   for (let i = 0; i < 4 && pair && !pair.coLocated; i += 1) {
     await page.mouse.click(pair.x, pair.y);
     await settle(page);
     all = await discs(page);
-    pair = all.find((c) => c.key.includes('senganoor'));
+    pair = all.find((c) => c.key.includes('malaipattu'));
   }
-  const senganoors = pair?.key.split('+').filter((id) => id.startsWith('senganoor')).length ?? 0;
-  expect(!!pair && pair.coLocated && senganoors === 2, `the two Senganoor centres remain one co-located disc however far in (${pair?.key})`);
+  const senganoors = pair?.key.split('+').filter((id) => id === 'malaipattu' || id === 'kalyanasrinivasa').length ?? 0;
+  expect(!!pair && pair.coLocated && senganoors === 2, `the two centres stored at one point (Maharanyam) remain one co-located disc however far in (${pair?.key})`);
   await shot(page, '10-co-located-disc');
   await page.mouse.click(pair.x + 8, pair.y + 6);
   await settle(page);
@@ -331,16 +331,16 @@ await page.waitForTimeout(400);
   await settle(page);
 }
 // From the directory, a co-located centre opens its ring by itself.
-await page.locator('[data-centre-id="senganoor1"]').click();
+await page.locator('[data-centre-id="kalyanasrinivasa"]').click();
 await settle(page);
 {
   const fan = await debug(page, (d) => d.fan);
   expect(
-    fan.some((f) => f.id === 'senganoor2') && fan.some((f) => f.id === 'senganoor1') && (await cardCentre(page)) === 'senganoor1',
-    `choosing Senganoor in the directory opens the ring with it selected (${fan.map((f) => f.id).join(', ')})`,
+    fan.some((f) => f.id === 'malaipattu') && fan.some((f) => f.id === 'kalyanasrinivasa') && (await cardCentre(page)) === 'kalyanasrinivasa',
+    `choosing a co-located centre in the directory opens the ring with it selected (${fan.map((f) => f.id).join(', ')})`,
   );
   await shot(page, '13-co-located-from-directory');
-  await labelsClean(page, 'Senganoor from the directory');
+  await labelsClean(page, 'co-located centre from the directory');
 }
 
 /* --- 4. Countries abroad ----------------------------------------------------- */
@@ -518,7 +518,7 @@ expect(
 await page.context().close();
 
 // The tour's centre stop on a co-located centre goes the directory's way: the pair fans out.
-page = await open('&maptour=2500&tourcentre=senganoor1');
+page = await open('&maptour=2500&tourcentre=kalyanasrinivasa');
 await page.waitForSelector('[data-testid="map-scene"][data-touring="true"]', { timeout: 15000 });
 {
   // Wait for the stop itself: the camera has arrived on the forced centre.
@@ -526,12 +526,12 @@ await page.waitForSelector('[data-testid="map-scene"][data-touring="true"]', { t
   for (let i = 0; i < 60; i += 1) {
     await page.waitForTimeout(400);
     fan = await debug(page, (d) => d.fan);
-    if ((await cardCentre(page)) === 'senganoor1' && fan.some((f) => f.id === 'senganoor2') && !(await camera(page)).moving) break;
+    if ((await cardCentre(page)) === 'kalyanasrinivasa' && fan.some((f) => f.id === 'malaipattu') && !(await camera(page)).moving) break;
   }
   await page.waitForTimeout(500);
   await shot(page, '21b-tour-co-located');
   expect(
-    (await cardCentre(page)) === 'senganoor1' && fan.some((f) => f.id === 'senganoor2'),
+    (await cardCentre(page)) === 'kalyanasrinivasa' && fan.some((f) => f.id === 'malaipattu'),
     `the tour selecting a co-located centre fans the pair out (${fan.length} in the ring)`,
   );
 }
@@ -647,7 +647,7 @@ await page.waitForSelector('[data-testid="map-static"] path', { timeout: 15000 }
 await page.waitForTimeout(600);
 await shot(page, '28-fallback-world');
 expect((await page.locator('canvas').count()) === 0, 'no WebGL canvas is created');
-expect((await page.locator('[data-testid="map-counters"] dd').first().innerText()) === '57', 'the still map states its counts outright, with no count-up');
+expect((await page.locator('[data-testid="map-counters"] dd').first().innerText()) === '56', 'the still map states its counts outright, with no count-up');
 await page.locator('[data-spot^="cluster"]').first().click();
 await page.waitForTimeout(700);
 await shot(page, '29-fallback-india');

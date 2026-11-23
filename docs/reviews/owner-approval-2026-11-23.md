@@ -95,3 +95,32 @@ In `docs/reviews/ux-clarity-ch1-4-2026-11-23.md` and `docs/reviews/ux-clarity-ch
 - Glosses are not applied in captions, sheet bullets, the ashram plan's side panel or the map panel. - Fix it.
 - Cards on 3.2 and 4.2 open but carry no chevron; two of four cards on 6.2 open and look the same as the two that do not. - Fix it.
 - Thirty-six picture slots are still empty (photo selection was deferred to task 2.5). They now show a wordless niche; a page whose own pictures are all empty is set without a picture. - Fix it.
+
+## 6. What was done with your answers (2026-11-23, second pass)
+
+**Applied**
+
+- Glosses: your four wordings (Theertham, moorthi / moorthis, kirtan, Annadhaanam) are in; every gloss is now marked approved by you.
+- Section 3 came back without a comment, so its lines are taken as approved. The 80G / FCRA note is the exception: it still waits for someone who knows the registrations.
+- Senganoor: the book prints no count of centres (p. 75 says "Numerous Namadwaars"), so by your rule it is one centre, "Senganoor", with the address "Sri Sri Anna Bhajanai Madam, Mahathma Sri Sri Krishnapremi Swamigal theru, Arch theru, Senganoor main road, PIN:-612504" (both printed rows joined; please say if the address should read differently). The kiosk now counts 56 centres: 44 in India, 37 in Tamil Nadu. The record keeps both printed rows in its flag.
+- Bathalagundu: one centre, recorded as your decision.
+- One spelling each: Senganoor, Maharanyam, Kumbhabhishekam, Kalkere, Nethaji, Nama Bhiksha, Sridhara Ayyaval, Oushadalaya, Jagadguru. Each changed place keeps a flag saying what its page prints.
+- Hyderabad photograph: the foot with the watermark is cut wherever the picture is shown. The stored image files are unchanged.
+- Sri Swamiji's portrait (the cover photograph) is at the top-left corner of every screen: story screens, attract loop, photograph viewer, passcode screen, and at the head of the map's panel.
+- Branch pages: the counter and the way back now name the same total ("Place 9 of 10" beside "All 10 places"; "3 of 11" beside "All 11 activities"; "Place 3 of 9" beside "All 9 places"). The number is the card's place on its index screen. A row of marks beside it shows every card; a ring is one told on the main path, which Next passes over.
+- Map: "44 centres" under "India"; "Centres in each country" / "Centres in each state" over the chips; "37 centres" in the directory; districts read "Chennai District".
+- A centre's sheet says "Namadwaar", gives the book's sentence on what a Namadwaar is (p. 75), then the address. Fiji's says no address is recorded.
+- Glosses now also appear in captions, sheet text and bullets, the ashram plan's side panel and the map panel.
+- Cards that open carry a chevron on 3.2 and 4.2; on 6.2 the two cards that do not open are flat.
+
+**Left as they are, as you said**: questions 4, 5, 6 and 7; the second line under festival names.
+
+**Still open**
+
+1. Question 3, the web address on the p. 69 banner: no answer was given, so it is still not shown.
+2. The 80G / FCRA wording on 7.4.
+3. The 36 empty picture slots: you will fill them later.
+4. Inferred states: you confirmed the list. Only Dommasandra carried a flag about it, and that flag now records your confirmation; the other states are stored without a flag.
+5. Terms still without a gloss (listed at the end of section 2).
+6. Two glosses added after the UX review, for you to approve: "satsang hall (hall for spiritual gatherings)" and "Nama Kirtan (singing the Divine Name)". Without them the brackets split the phrase ("satsang (spiritual gathering) hall") or explained half of the term.
+7. Left from the UX review of this pass: district names on the map can run over the coastline; the portrait is small (68 px) and may need to be larger on the real display.

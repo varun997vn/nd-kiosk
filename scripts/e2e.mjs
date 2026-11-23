@@ -57,7 +57,26 @@ async function open(beat, extra = {}) {
   await page.waitForSelector(`[data-beat="${beat}"]`);
   await page.evaluate(() => document.fonts.ready);
 }
-const waitBeat = (id) => page.waitForSelector(`[data-beat="${id}"]`, { timeout: 8000 }).then(() => true, () => false);
+/** The portrait every screen carries: how many are in sight, where it stands, and whether its picture has loaded. */
+const markNow = () =>
+  page.evaluate(() => {
+    const marks = [...document.querySelectorAll('[data-swamiji-mark]')].filter((el) => {
+      const box = el.getBoundingClientRect();
+      const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return box.width > 0 && !!top && (el.contains(top) || getComputedStyle(el).pointerEvents === 'none');
+    });
+    // a mark that takes no touch cannot be found by a hit test: the last one drawn is the one in sight
+    const el = marks.at(-1);
+    if (!el) return { count: 0 };
+    const box = el.getBoundingClientRect();
+    const img = el.querySelector('img');
+    return { count: marks.length, x: Math.round(box.x), y: Math.round(box.y), size: Math.round(box.width), loaded: !!img && img.complete && img.naturalWidth > 0 };
+  });
+const present = (mark) => mark.count >= 1 && mark.loaded && mark.size === 68;
+const atCorner = (mark) => present(mark) && mark.x === 36 && mark.y === 8;
+/** Spellings the book prints a second way; the owner chose one of each on 2026-11-23. */
+const REPLACED = /Senganur|Mahanyam|Kumbhabhishekham|Kalkare|Netaji|Namabhiksha|Sridhar Ayyaval|Oushadalayam|Jagadguri/;
+const waitBeat =(id) => page.waitForSelector(`[data-beat="${id}"]`, { timeout: 8000 }).then(() => true, () => false);
 const button = (name, exact = false) => page.getByRole('button', { name, exact });
 async function run(name, fn) {
   if (ONLY && !ONLY.includes(name)) return;
@@ -91,6 +110,9 @@ await run('screens', async () => {
       expect(!/\bbook page\b|\b(the|this) book\b|book's/i.test(seen.text), `${where}: the screen mentions "the book"`);
       expect(!/back to back/i.test(seen.text), `${where}: "Back to Back"`);
       expect(!/\bundefined\b|\bNaN\b|\[object /.test(seen.text), `${where}: a raw value is printed`);
+      const mark = await markNow();
+      expect(atCorner(mark), `${where}: the portrait of Sri Swamiji is at the top-left corner (${JSON.stringify(mark)})`);
+      expect(!REPLACED.test(seen.text), `${where}: a spelling the owner set aside is printed: ${seen.text.match(REPLACED)?.[0]}`);
     }
   }
   expect(external.length === 0, `requests left the kiosk: ${[...new Set(external)].slice(0, 3).join(', ')}`);
@@ -188,7 +210,7 @@ await run('doors', async () => {
   await back().click();
   expect(await waitBeat('3.3'), 'the way back from a place on the timeline returns to 3.3');
   // 3.2 and 4.2: a branch page returns to its index.
-  for (const [index, label, card] of [['3.2', /^All \d+ places$/, 'Sri Niketan'], ['4.2', /^All activities$/, 'Anna Dhaanam']]) {
+  for (const [index, label, card] of [['3.2', /^All \d+ places$/, 'Sri Niketan'], ['4.2', /^All \d+ activities$/, 'Anna Dhaanam']]) {
     await open(index);
     await page.locator('main button', { hasText: card }).first().click();
     await page.waitForFunction((id) => document.querySelector('[data-beat]')?.getAttribute('data-beat') !== id, index);
@@ -336,9 +358,66 @@ await run('wording', async () => {
   await page.locator('main ul button', { hasText: 'Fiji' }).click();
   expect(!/Winston Hills/.test(await page.getByRole('dialog').innerText()), 'the Fiji sheet shows no address');
   const tn = await text('5.3');
-  expect(/Krishnapremi Swamigal theru/.test(tn) && /bhajanai madam/.test(tn), '5.3: the two "Senganoor" rows are told apart');
+  expect((tn.match(/Senganoor/g) ?? []).length === 1, '5.3: one centre in Senganoor (the owner decided on 2026-11-23)');
   expect(/Global Organisation for Divinity/i.test(await text('4.7')), '4.7: "GOD" is said in full');
   expect(/Namadwaar centres/i.test(await text('5.1')), '5.1: the figure says "Namadwaar centres"');
+});
+
+/* 10 ---------------------------------------------------------------------- */
+await run('portrait', async () => {
+  // the attract loop (its block drifts a few pixels against burn-in)
+  await page.goto(url({ still: '1' }), { waitUntil: 'networkidle' });
+  let mark = await markNow();
+  expect(present(mark) && Math.abs(mark.x - 36) <= 12 && Math.abs(mark.y - 8) <= 12, `the attract loop carries the portrait (${JSON.stringify(mark)})`);
+  // the photograph viewer covers the top bar and carries its own
+  await open('1.1');
+  await page.getByRole('button', { name: /enlarge/i }).first().click();
+  await page.getByRole('dialog').waitFor();
+  await page.waitForTimeout(600);
+  mark = await markNow();
+  expect(atCorner(mark) && (await page.locator('[role="dialog"] [data-swamiji-mark]').count()) === 1, `the photograph viewer carries the portrait (${JSON.stringify(mark)})`);
+  // a detail sheet leaves the top bar in sight
+  await open('5.3');
+  await page.locator('main ul button').first().click();
+  await page.getByRole('dialog').waitFor();
+  expect(atCorner(await markNow()), 'a detail sheet leaves the portrait in sight');
+  const sheet = await page.getByRole('dialog').innerText();
+  expect(/NAMADWAAR/i.test(sheet) && /is a centre for Nama Kirtan/.test(sheet), "a centre's sheet says the place is a Namadwaar");
+  // the map: the portrait heads the panel
+  await open('5.1');
+  await button('Map', true).click();
+  await page.waitForSelector('[data-testid="map-scene"][data-ready="true"]', { timeout: 30000 });
+  const onMap = await page.locator('[data-testid="map-panel"] [data-swamiji-mark]').boundingBox();
+  expect(!!onMap && onMap.x < 120 && onMap.y < 200 && Math.round(onMap.width) === 68, `the map carries the portrait at the head of its panel (${JSON.stringify(onMap)})`);
+  await page.locator('[data-chip="India"]').click();
+  await page.waitForTimeout(3000);
+  expect((await page.locator('[data-testid="map-count"]').innerText()) === '44 centres', 'the map panel says "44 centres" under India');
+  const panel = await page.locator('[data-testid="map-panel"]').innerText();
+  expect(/centres in each state/i.test(panel), 'the state chips say what they count');
+  // the passcode screen, before the kiosk is unlocked
+  const locked = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const gate = await locked.newPage();
+  await gate.goto(url({ still: '1' }), { waitUntil: 'networkidle' });
+  const box = await gate.locator('[data-swamiji-mark]').boundingBox();
+  expect(!!box && Math.round(box.x) === 36 && Math.round(box.y) === 8 && Math.round(box.width) === 68, `the passcode screen carries the portrait (${JSON.stringify(box)})`);
+  await locked.close();
+});
+
+/* 11 ---------------------------------------------------------------------- */
+await run('counts', async () => {
+  for (const [index, noun] of [['2.3', 'places'], ['3.2', 'places'], ['4.2', 'activities']]) {
+    for (const branch of beats.filter((b) => b.branchOf === index)) {
+      await open(branch.id);
+      const text = (await page.locator('main footer').innerText()).replace(/\s+/g, ' ');
+      const all = text.match(new RegExp(`All (\\d+) ${noun}`, 'i'));
+      const of = text.match(/(\d+) of (\d+)/i);
+      expect(!!all && !!of && all[1] === of[2] && Number(of[1]) <= Number(of[2]), `${branch.id}: the counter and the way back name the same total ("${text}")`);
+    }
+  }
+  await open('3.2');
+  expect((await page.locator('main button svg.lucide-chevron-right').count()) >= 10, '3.2: every card that opens carries a chevron');
+  await open('5.1');
+  expect(/\b56\b/.test(await page.locator('main').innerText()), '5.1 counts 56 centres');
 });
 
 await browser.close();

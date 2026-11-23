@@ -177,8 +177,8 @@ describe('derived counts', () => {
   type Row = { id: string; country: string; coords: number[] };
   const rows = centres as Row[];
 
-  it('lists the 45 Indian and 12 overseas centres printed on pp. 76-79', () => {
-    expect(rows.filter((c) => c.country === 'India')).toHaveLength(45);
+  it('lists 44 Indian and 12 overseas centres (pp. 76-79; the two Senganoor rows are one centre the owner decided)', () => {
+    expect(rows.filter((c) => c.country === 'India')).toHaveLength(44);
     expect(rows.filter((c) => c.country !== 'India')).toHaveLength(12);
     expect(new Set(rows.map((c) => c.id)).size).toBe(rows.length);
   });

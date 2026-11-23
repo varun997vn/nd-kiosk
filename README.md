@@ -19,7 +19,7 @@ the Next plate; the chapter rail on the left reaches any chapter in one touch.
 | 2 **Madhurapuri Ashram** | The land, a tappable plan of the ashram, Bhagavata Bhavanam, Nama Peetam |
 | 3 **Institutions** | Ten temples, ashrams and places of learning, and their dates year by year |
 | 4 **Activities** | Seven patasalas, fifty completed temple works (1998 to 2024), goshalas, health care, villages |
-| 5 **Namadwaars** | 57 centres in 8 countries: counters, directories, and the map |
+| 5 **Namadwaars** | 56 centres in 8 countries: counters, directories, and the map |
 | 6 **The Path of Love** | Bhagavata Dharma, Kalpatharu Day, utsavs, programmes for students |
 | 7 **Join in** | Madhuramurali, Madhuram Stores, the registered trusts, and seven QR codes |
 

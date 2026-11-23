@@ -4,7 +4,7 @@ Templates, navigation and the meaning of **[new]** are in `00-journey.md`. The l
 
 ## The one thing
 
-A Namadwaar is a doorway to the Divine Name, and the book lists fifty-seven of them, in eight countries.
+A Namadwaar is a doorway to the Divine Name, and the kiosk lists fifty-six of them, in eight countries.
 
 (Both numbers are derived from `centres[]`.)
 
@@ -80,7 +80,7 @@ Globe camera, slow turn as in 5.1, lamps breathing out of phase so the globe gli
 - Lamps within 72 px of each other merge into a cluster: a gold disc at least 72 px across with the count. Clusters are recomputed as the camera moves.
 - Tap a cluster: the camera fits its members (`slow`). Repeat until lamps separate.
 - Zoom stops at the level where a town fills the frame. Pins are placed at the locality, not the door, and the map must not suggest otherwise.
-- **Fan-out.** If members still overlap at the zoom limit (several centres share a locality or identical coordinates, such as the two rows named Senganoor), a tap opens them as a ring: each member a 64 px lamp on a circle of 120 px radius around the cluster, joined to the centre by a fine line, each with its name. Tapping a member selects it. Tapping elsewhere closes the ring.
+- **Fan-out.** If members still overlap at the zoom limit (several centres share a locality or identical coordinates, such as Sri Kalyanasrinivasa Perumal Koil and Malaipattu), a tap opens them as a ring: each member a 64 px lamp on a circle of 120 px radius around the cluster, joined to the centre by a fine line, each with its name. Tapping a member selects it. Tapping elsewhere closes the ring.
 - Single lamps are 28 px discs with a 64 px hit area, and carry a name label once fewer than twelve are in view.
 
 ### M4 Centre detail card
@@ -163,7 +163,7 @@ Proposed, not yet declared:
 | Slot | Kind | Aspect | Subject |
 |---|---|---|---|
 | `namadwaar-interior` | photograph | 3:2 | One Namadwaar's sanctum and hall, for the `namadwaar` Detail sheet |
-| `centre-<id>` (57, optional) | photograph | 3:2 | One per centre for the detail card, if the owner wants photographs there |
+| `centre-<id>` (56, optional) | photograph | 3:2 | One per centre for the detail card, if the owner wants photographs there |
 
 ## Infographics
 
@@ -192,7 +192,7 @@ M7, at every stop.
 | R5.2 | Every centre is `coordSource: legacy-approx`, `verified: false`, rounded to 0.1 degree; several coincide. Roadmap 4.3 must finish before this chapter is called done. The fan-out is for true co-location, not for rounding |
 | R5.3 | Centres carry name, address and page only. If the card should show a photograph, phone number, timings or a centre's own link, that data is needed |
 | R5.4 | Fiji has no address (the printed one is Sydney's). The card shows none. Owner to supply |
-| R5.5 | Two rows are both named "Senganoor". They fan out with identical labels; only the address tells them apart, once selected. Owner to say how each should be labelled |
+| R5.5 | Two rows are both named "Senganoor". They fan out with identical labels; only the address tells them apart, once selected. Settled 2026-11-23: the owner decided they are one centre |
 | R5.6 | `centre.institution` is unset on the rows that are also institutions (R3.1). Sri Chaitanya Kuteeram's centre address says Aduthurai where the institution page says Govindapuram (flag) |
 | R5.7 | Some printed addresses are flagged as garbled or cut short (Sivakasi, Mannargudi, Seattle's ZIP code). Shown as printed |
 | R5.8 | [new] copy: counter labels, "Around the globe", hint lines, "Pin placed at the locality", layer names, chip and breadcrumb strings, "All n in …", "Visit this place", "Back to the map" |

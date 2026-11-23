@@ -6,7 +6,7 @@ Conventions used in every storyboard:
 
 - **Field paths** name the content that feeds a thing: `feature(bhagavata-bhavanam).timings`, `renovations[]`, `connect.trusts`.
 - **[new]** marks beat copy that is not a content field word for word. It restates sourced facts, but it must be entered in content with `needsReview: true` by `content-curator` before the beat is built. Nothing marked [new] may be hardcoded.
-- **Derived** numbers (57 centres, 50 works, 7 patasalas, 13 trusts) are always computed from the data arrays at build time, never typed.
+- **Derived** numbers (56 centres, 50 works, 7 patasalas, 13 trusts) are always computed from the data arrays at build time, never typed.
 - Durations name tokens: `fast` (about 150 ms), `base` (about 400 ms), `slow` (about 900 ms). Longer sequences are given in seconds.
 
 ## 1. The frame (1920 x 1080)
@@ -15,7 +15,7 @@ Taken from `docs/moodboards/sanctum-lamplight/screen.png`.
 
 | Region | Box | Holds |
 |---|---|---|
-| Top bar | 0,0 1920x84 | Flame mark + `strings.app.title`; crumb "Chapter n · title"; **Home**, **Map**, **Contrast** plates, always here, always in this order |
+| Top bar | 0,0 1920x84 | The portrait of Sri Swamiji (68 px, round; `SwamijiMark`, on every screen of the kiosk at this corner, owner's request of 2026-11-23) + `strings.app.title`; crumb "Chapter n · title"; **Home**, **Map**, **Contrast** plates, always here, always in this order |
 | Chapter rail | 0,84 348x996 | Seven rows, numeral + `chapters[].title`; the current row is expanded with `chapters[].standfirst`. Each row is at least 96 px tall |
 | Stage | 348,84 1572x996 | The current beat |
 | Foot strip | bottom 96 px of the stage | Left: Previous plate (outline). Centre: beat dots for this chapter + "n of N". Right: **Next** plate (filled brass) labelled with where it goes |
