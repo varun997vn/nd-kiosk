@@ -36,6 +36,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Writes src/content/*.json (gitignored), which the type check imports.
+      - name: Build content
+        run: npm run content:build
+
       - name: Type check
         run: npx tsc --noEmit
 
