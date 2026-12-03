@@ -184,19 +184,17 @@ await run('lightbox', async () => {
 
 /* 4 ----------------------------------------------------------------------- */
 await run('doors', async () => {
-  const back = () => page.locator('footer button[aria-label^="Back to"]').first();
+  // the way back has one place on every screen: the top bar
+  const back = () => page.locator('header button[data-return]').first();
   // 1.2: each fact is a door; the first leads to Madhuvanam and back.
   await open('1.2');
   await page.locator('main ul button').nth(0).click();
   expect(await waitBeat('madhuvanam'), '1.2, first door leads to Madhuvanam');
   await back().click();
   expect(await waitBeat('1.2'), 'the way back from Madhuvanam returns to 1.2');
-  // 2.5: the Gokulam tile.
+  // 2.5: the page is the Nama Peetam's alone; Gokulam is reached from the plan (2.3) and from 4.5.
   await open('2.5');
-  await page.locator('main button', { hasText: 'Gokulam' }).first().click();
-  expect(await waitBeat('gokulam'), '2.5, the Gokulam tile leads to Gokulam');
-  await back().click();
-  expect(await waitBeat('2.5'), 'the way back from Gokulam returns to 2.5');
+  expect(!/Gokulam/i.test(await page.locator('main').innerText()), '2.5 does not mention Gokulam');
   // 4.5: "See also" Gokulam, a jump across chapters.
   await open('4.5');
   await button('Gokulam', true).click();
@@ -210,15 +208,26 @@ await run('doors', async () => {
   await back().click();
   expect(await waitBeat('3.3'), 'the way back from a place on the timeline returns to 3.3');
   // 3.2 and 4.2: a branch page returns to its index.
-  for (const [index, label, card] of [['3.2', /^All \d+ places$/, 'Sri Niketan'], ['4.2', /^All \d+ activities$/, 'Anna Dhaanam']]) {
+  for (const [index, card] of [['3.2', 'Sri Niketan'], ['4.2', 'Anna Dhaanam']]) {
     await open(index);
     await page.locator('main button', { hasText: card }).first().click();
     await page.waitForFunction((id) => document.querySelector('[data-beat]')?.getAttribute('data-beat') !== id, index);
     const words = (await back().innerText()).trim();
-    expect(label.test(words), `a branch page of ${index} has the way back "${words}"`);
+    expect(/^Back( to .+)?$/.test(words), `a branch page of ${index} has the way back "${words}"`);
+    // Previous and the way back stand together: the foot strip is always the walk.
+    expect((await page.locator('footer button', { hasText: 'Previous' }).count()) === 1, `a branch page of ${index} keeps Previous in the foot strip`);
     await back().click();
     expect(await waitBeat(index), `the way back from a branch page returns to ${index}`);
   }
+  // A jump inside a chapter, then a step along the walk: the way back is still there.
+  await open('4.2');
+  await page.locator('main button', { hasText: 'Health Care' }).first().click();
+  expect(await waitBeat('4.6'), '4.2, the Health Care card leads to 4.6');
+  await page.locator('footer button').last().click();
+  expect(await waitBeat('4.7'), 'Next from 4.6 leads to 4.7');
+  await back().click();
+  expect(await waitBeat('4.2'), 'the way back after a jump and a step returns to 4.2');
+  expect((await back().count()) === 0, 'no way back is offered once it has been used');
 });
 
 /* 5 ----------------------------------------------------------------------- */
@@ -407,15 +416,14 @@ await run('portrait', async () => {
 await run('counts', async () => {
   // A branch page is counted among the pages Next walks: 1 of N, 2 of N ... with no number passed over.
   // Its way back names every card of the index, which may be more.
-  for (const [index, noun] of [['2.3', 'places'], ['3.2', 'places'], ['4.2', 'activities']]) {
+  for (const index of ['2.3', '3.2', '4.2']) {
     const walk = beats.filter((b) => b.branchOf === index);
     for (const [n, branch] of walk.entries()) {
       await open(branch.id);
       const text = (await page.locator('main footer').innerText()).replace(/\s+/g, ' ');
-      const all = text.match(new RegExp(`All (\\d+) ${noun}`, 'i'));
       const of = text.match(/(\d+) of (\d+)/i);
       expect(!!of && Number(of[1]) === n + 1 && Number(of[2]) === walk.length, `${branch.id}: the counter runs ${n + 1} of ${walk.length} ("${text}")`);
-      expect(!!all && Number(all[1]) >= walk.length, `${branch.id}: the way back names every card of its index ("${text}")`);
+      expect(/Previous/.test(text), `${branch.id}: the foot strip keeps Previous, which walks back to the index ("${text}")`);
     }
   }
   await open('3.2');

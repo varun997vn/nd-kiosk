@@ -302,7 +302,6 @@ function chapterTwo(): Beat[] {
       id: '2.3',
       chapter: c.id,
       title: section(ashram.id, 3).heading,
-      returnLabel: t('nav.allPlaces', { n: plan.length }),
       template: 'Index',
       props: {
         layout: 'plan',
@@ -321,15 +320,8 @@ function chapterTwo(): Beat[] {
     }),
     place('2.5', c.id, 'nama-peetam', {
       facts: [0, 1],
-      panels: [
-        {
-          kind: 'counters',
-          feature: gokulam.id,
-          stats: [0],
-          note: need(gokulam.facts[0], 'gokulam.facts[0]').value,
-          link: featurePlate(gokulam.id),
-        },
-      ],
+      // The page is the Nama Peetam's alone: its pictures, and the niche where one is still owed.
+      panels: [{ kind: 'gallery', owed: true }],
     }),
     place('madhuvanam', c.id, 'madhuvanam', { facts: [0, 1] }, '2.3'),
     place('gokulam', c.id, 'gokulam', { facts: [0], panels: [{ kind: 'counters', stats: [0] }], links: [featurePlate('animal-welfare')] }, '2.3'),
@@ -402,7 +394,6 @@ function chapterThree(): Beat[] {
       id: '3.2',
       chapter: c.id,
       title: need(copy(c.id, 'from-maharanyam-to-vrindavan').headline, 'copy from-maharanyam-to-vrindavan'),
-      returnLabel: t('nav.allPlaces', { n: institutions.length }),
       template: 'Index',
       props: {
         layout: 'grid',
@@ -522,7 +513,6 @@ function chapterFour(): Beat[] {
       id: '4.2',
       chapter: c.id,
       title: need(copy(c.id, 'at-a-glance').headline, 'copy at-a-glance'),
-      returnLabel: t('nav.allActivities', { n: cards.length }),
       // Its branch pages are activities, not places: "4 of 5", not "Place 4 of 5".
       noun: 'item',
       template: 'Index',
@@ -1025,19 +1015,16 @@ export type Step = {
 
 /**
  * Where Next and a swipe forward lead (storyboard 00, rules 3.1 and 3.3).
- * `cameFrom` is the beat of the return record: a branch page entered from a
- * later beat of its chapter than its Index carries on from there after its
- * last sibling, so a side door never sends the visitor backwards.
+ * After the last branch page it is always the beat that follows their Index,
+ * whichever way the visitor came in: the way back to where they came from is
+ * the trail's, in the top bar.
  */
-export function nextStep(from: Beat, cameFrom?: string): Step {
+export function nextStep(from: Beat): Step {
   if (from.branchOf) {
     const siblings = branchesOf(from.branchOf);
     const next = siblings[siblings.findIndex((b) => b.id === from.id) + 1];
     if (next) return { beatId: next.id, kind: 'place', title: next.title };
-    // After the last sibling: the spine beat that follows the Index, or the one that follows where the visitor came from.
-    const origin = cameFrom ? byId.get(cameFrom) : undefined;
-    const anchor = origin && !origin.branchOf && origin.chapter === from.chapter ? origin.id : from.branchOf;
-    const after = spine[spine.findIndex((b) => b.id === anchor) + 1];
+    const after = spine[spine.findIndex((b) => b.id === from.branchOf) + 1];
     if (after) return { beatId: after.id, kind: after.chapter === from.chapter ? 'beat' : 'chapter', title: after.title };
   } else {
     const next = spine[spine.findIndex((b) => b.id === from.id) + 1];

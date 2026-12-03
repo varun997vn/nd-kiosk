@@ -86,7 +86,8 @@ export type PanelSpec =
   | { kind: 'chips'; section: number; targets?: Record<string, Target> }
   | { kind: 'columns'; sections: number[] }
   | { kind: 'cards'; items: IndexItem[] }
-  | { kind: 'gallery' }
+  /** The record's further photographs as thumbnails. `owed`: as plates that fill the panel, a slot still waiting for its photograph shown as the niche. */
+  | { kind: 'gallery'; owed?: boolean }
   | { kind: 'qr'; links: string[] };
 
 type BeatBase = {
@@ -97,8 +98,6 @@ type BeatBase = {
   title: string;
   /** For a branch page: the Index beat it hangs off. */
   branchOf?: string;
-  /** For an Index with branch pages: the short label of their way back ("All 10 places"), so the plate never truncates. */
-  returnLabel?: string;
   /** For an Index with branch pages: what they are. Only places are counted as "Place n of N". */
   noun?: 'place' | 'item';
 };

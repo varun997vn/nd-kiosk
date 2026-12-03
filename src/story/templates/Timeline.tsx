@@ -485,7 +485,7 @@ function WorksTimeline({ props }: { props: TimelineProps }) {
   const perYear = useMemo(() => years.map((y) => renovations.filter((r) => yearOf(r.date) === y)), [years]);
   const tallest = Math.max(...perYear.map((works) => works.length));
   const [selected, setSelected] = useRemembered('4.4:work', 0);
-  const [filter, setFilter] = useState<'primary' | 'other' | null>(null);
+  const [filter, setFilter] = useRemembered<'primary' | 'other' | null>('4.4:filter', null);
   const [view, setView] = useState({ ratio: 0, thumb: 0.5, firstYear: years[0]!, lastYear: years[0]! });
   const track = useRef<HTMLDivElement | null>(null);
   const rail = useRef<HTMLDivElement>(null);

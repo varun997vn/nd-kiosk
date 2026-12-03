@@ -23,7 +23,7 @@
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { FlameMark } from '../../components/motifs/index.ts';
-import { Media, isFilled } from '../../components/ui/Media.tsx';
+import { Media, isFilled, mediaMeta } from '../../components/ui/Media.tsx';
 import { caption as captionRecipe, card, cardPress, label as labelRecipe, numeral, panel as panelRecipe, thumb, tile } from '../../theme/recipes.ts';
 import { dateParts, feature, formatDate, formatNumber, glossed, publication, t, type Fact, type Feature, type Publication } from '../content.ts';
 import { Body, Column, ROW_CLASS, Slot, Stage, slotBox, type Rows, type Span } from '../layout.tsx';
@@ -475,6 +475,39 @@ function buildPanel(spec: PanelSpec, rec: Rec, beatId: string, follow: (target: 
         ),
       };
     case 'gallery': {
+      if (spec.owed) {
+        // A page that has little to say beyond its standfirst: its further pictures fill the panel, and a
+        // slot whose photograph is still owed stands as the unlit niche, which is read and not touched.
+        const slots = rec.media.slice(1, 4);
+        if (!slots.length) return null;
+        const filled = rec.media.filter(isFilled);
+        return {
+          weight: 1,
+          bare: true,
+          need: 3,
+          node: (
+            <div className="grid h-full min-h-0 auto-cols-fr grid-flow-col gap-gutter">
+              {slots.map((id) => {
+                const meta = mediaMeta(id);
+                if (!meta.filled) return <Media key={id} id={id} className="h-full min-h-0 w-full border border-line" />;
+                // a landscape photograph takes two shares of the row, so it is not cut to an upright
+                const wide = (meta.width ?? 0) > (meta.height ?? 0);
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={t('action.enlargePhoto')}
+                    onClick={() => follow({ to: 'lightbox', media: filled, index: filled.indexOf(id) })}
+                    className={`${thumb} flex min-h-0 shrink ${wide ? 'col-span-2' : ''}`}
+                  >
+                    <Media id={id} displayWidth={wide ? 560 : 270} displayHeight={340} className="h-full w-full rounded-sm" />
+                  </button>
+                );
+              })}
+            </div>
+          ),
+        };
+      }
       const more = rec.media.slice(1).filter(isFilled);
       if (!more.length) return null;
       const all = rec.media.filter(isFilled);

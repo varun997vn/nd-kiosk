@@ -84,9 +84,14 @@ function Grid({ props }: { props: IndexProps }) {
                   </span>
                 )}
                 <span className="relative flex h-plate shrink-0 flex-col p-tile">
-                  <span className="font-display text-body leading-tight font-[560] text-ink">{item.title}</span>
-                  {item.subtitle && <span className={`mt-1 pr-6 leading-snug ${captionRecipe}`}>{item.subtitle}</span>}
-                  {item.figure && <span className="mt-1 pr-6 text-caption leading-snug font-semibold text-accent-ink">{glossed(item.figure, 1)}</span>}
+                  {/* two fixed places on every plate: the title at its head, the second line at its foot */}
+                  <span className="line-clamp-3 font-display text-body leading-tight font-[560] text-ink">{item.title}</span>
+                  {(item.subtitle || item.figure) && (
+                    <span className="mt-auto flex flex-col pr-6">
+                      {item.subtitle && <span className={`leading-snug ${captionRecipe}`}>{item.subtitle}</span>}
+                      {item.figure && <span className="numerals text-caption leading-snug font-semibold text-accent-ink">{glossed(item.figure, 1)}</span>}
+                    </span>
+                  )}
                   {/* the sign that the card opens, where every other card of the kiosk carries it */}
                   {item.target && <ChevronRight size={28} className="absolute right-3 bottom-3 text-accent-ink" aria-hidden="true" />}
                 </span>
@@ -120,13 +125,16 @@ function ColumnBody({ item, many }: { item: IndexItem; many: boolean }) {
         <span className={numeral.panel}>{item.keyPhrase}</span>
       )}
       {item.showTitle !== false && (
-        <span className={`font-display leading-tight font-[560] text-ink ${many ? 'text-title' : 'text-headline'}`}>{item.title}</span>
+        // beside figures the title keeps two lines whatever it runs to, so the figures of every card start level
+        <span className={`font-display leading-tight font-[560] text-ink ${many ? 'text-title' : 'text-headline'} ${item.stats?.length ? 'h-20 shrink-0' : ''}`}>
+          {item.title}
+        </span>
       )}
       {item.stats && item.stats.length > 0 && (
-        // the derived figure is the hero of the card: a large numeral over its noun
-        <span className="flex gap-5">
+        // the derived figures are the hero of the card: one to a row, each row one height, a numeral over its noun
+        <span className="flex shrink-0 flex-col gap-3">
           {item.stats.map((stat) => (
-            <span key={stat.label} className="flex min-w-0 flex-col">
+            <span key={stat.label} className="flex h-32 min-w-0 shrink-0 flex-col">
               <span className={numeral.panel}>{stat.value}</span>
               <span className="mt-1 text-body leading-tight text-ink">{stat.label}</span>
             </span>

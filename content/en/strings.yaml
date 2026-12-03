@@ -158,8 +158,6 @@ label.andMore: and {n} more in Read the story
 # The frame, after the first UX review (2026-11-19).
 nav.contrastStandard: "Contrast: standard"
 nav.contrastHigh: "Contrast: high"
-nav.allPlaces: All {n} places
-nav.allActivities: All {n} activities
 action.touchPhoto: Touch a photograph
 label.leadsTo: Leads to
 label.seeAtWork: See these at work

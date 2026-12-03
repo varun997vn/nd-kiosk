@@ -3,13 +3,12 @@
  * order the book prints them. It is a garland, not a calendar: the content
  * gives no months, so no bead is placed by date.
  */
-import { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { feature, t, type Festival } from '../content.ts';
 import { motionTokens, stagger } from '../motion.ts';
 import { beatOfFeature } from '../journey.ts';
-import { useStore } from '../store.tsx';
+import { useRemembered, useStore } from '../store.tsx';
 import { Media, isFilled } from '../../components/ui/Media.tsx';
 import { label as labelRecipe } from '../../theme/recipes.ts';
 import { Stage } from '../layout.tsx';
@@ -113,7 +112,8 @@ export function GarlandBeat({ props }: { props: GarlandProps }) {
   const { follow } = useStore();
   const m = motionTokens();
   const places = props.features.map(feature).filter((f) => f.festivals.length > 0);
-  const [selected, setSelected] = useState(places[0]?.id);
+  // remembered for the visit: "Back to ..." from a place returns to the garland as it was left
+  const [selected, setSelected] = useRemembered('6.4:place', places[0]?.id);
   const place = places.find((f) => f.id === selected) ?? places[0];
   if (!place) return null;
   const band = props.hero && isFilled(props.hero) ? props.hero : undefined;

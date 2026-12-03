@@ -141,16 +141,71 @@ describe('navigation state', () => {
     expect(initialState('?beat=nonsense').mode).toBe('attract');
   });
 
-  it('keeps a one-slot return record for a jump across chapters, and none along a chapter', () => {
-    const from = initialState('?beat=1.2');
-    const jumped = reducer(from, { type: 'follow', target: { to: 'feature', id: 'madhuvanam' } });
-    expect(jumped.beatId).toBe('madhuvanam');
-    expect(jumped.back).toEqual({ beatId: '1.2', title: beat('1.2').title });
-    expect(reducer(jumped, { type: 'back' }).beatId).toBe('1.2');
+  it('can undo every link of every beat: follow, then back, is where it started', () => {
+    for (const b of beats) {
+      const found = { targets: [] as Target[], details: [] as DetailRef[] };
+      walk(b.props, found);
+      const from = initialState(`?beat=${b.id}`);
+      for (const target of found.targets) {
+        const there = reducer(from, { type: 'follow', target });
+        if (there.beatId === b.id) continue; // a sheet, a photograph, the map: nothing was left
+        expect(there.trail.at(-1), `${b.id} -> ${there.beatId}`).toEqual({ beatId: b.id, title: b.title, sheet: null });
+        expect(reducer(there, { type: 'back' }), `${b.id} -> ${there.beatId} -> back`).toMatchObject({ beatId: b.id, trail: [] });
+      }
+    }
+  });
 
-    const within = reducer(initialState('?beat=3.2'), { type: 'follow', target: { to: 'feature', id: 'sri-niketan' } });
-    expect(within.back).toBeNull();
-    expect(reducer(within, { type: 'back' }).beatId).toBe('3.2');
+  it('unwinds a chain of jumps in reverse order, and keeps the trail along the walk', () => {
+    let state = initialState('?beat=1.2');
+    state = reducer(state, { type: 'follow', target: { to: 'feature', id: 'madhuvanam' } });
+    state = reducer(state, { type: 'next' }); // Gokulam, a sibling
+    expect(state.beatId).toBe('gokulam');
+    state = reducer(state, { type: 'follow', target: { to: 'feature', id: 'animal-welfare' } });
+    expect(state.trail.map((r) => r.beatId)).toEqual(['1.2', 'gokulam']);
+    state = reducer(state, { type: 'next' });
+    state = reducer(state, { type: 'previous' });
+    expect(state.trail.map((r) => r.beatId)).toEqual(['1.2', 'gokulam']);
+    state = reducer(state, { type: 'back' });
+    expect(state.beatId).toBe('gokulam');
+    state = reducer(state, { type: 'back' });
+    expect(state).toMatchObject({ beatId: '1.2', trail: [] });
+    expect(reducer(state, { type: 'back' })).toBe(state);
+  });
+
+  it('records the rail and the dots, uses up an entry the visitor walks back onto, and clears on Home', () => {
+    const railed = reducer(initialState('?beat=4.5'), { type: 'chapter', id: 'join-in' });
+    expect(railed).toMatchObject({ beatId: '7.1', trail: [{ beatId: '4.5' }] });
+    const dotted = reducer(railed, { type: 'goto', beatId: '7.4' });
+    expect(dotted.trail.map((r) => r.beatId)).toEqual(['4.5', '7.1']);
+    // a link that leads to where the visitor came from is the way back, not a new entry
+    expect(reducer(dotted, { type: 'follow', target: { to: 'beat', id: '7.1' } }).trail.map((r) => r.beatId)).toEqual(['4.5']);
+    const walked = reducer(reducer(initialState('?beat=6.2'), { type: 'follow', target: { to: 'beat', id: '6.3' } }), { type: 'previous' });
+    expect(walked).toMatchObject({ beatId: '6.2', trail: [] });
+    expect(reducer(dotted, { type: 'home' })).toMatchObject({ beatId: firstBeat.id, trail: [] });
+    expect(reducer(dotted, { type: 'beginAgain' }).trail).toEqual([]);
+  });
+
+  it('returns to a sheet: from a row of it, and from a photograph enlarged from it', () => {
+    const ref: DetailRef = { kind: 'feature', id: 'kunja-bhavanam' };
+    const sheet = reducer(initialState('?beat=2.3'), { type: 'follow', target: { to: 'detail', ref } });
+    const away = reducer(sheet, { type: 'follow', target: { to: 'beat', id: '3.5' } });
+    expect(away).toMatchObject({ beatId: '3.5', overlay: null });
+    expect(reducer(away, { type: 'back' })).toMatchObject({ beatId: '2.3', overlay: { kind: 'detail', ref } });
+
+    const enlarged = reducer(sheet, { type: 'follow', target: { to: 'lightbox', media: ['nama-peetam'] } });
+    expect(enlarged.overlay?.kind).toBe('lightbox');
+    expect(reducer(enlarged, { type: 'closeOverlay' }).overlay).toEqual({ kind: 'detail', ref });
+    expect(reducer(reducer(sheet, { type: 'closeOverlay' }), { type: 'closeOverlay' }).overlay).toBeNull();
+  });
+
+  it('leads on from the last branch page to the beat after its Index, however it was reached', () => {
+    for (const index of ['2.3', '3.2', '4.2']) {
+      const last = branchesOf(index).at(-1)!;
+      const after = spine[spine.findIndex((b) => b.id === index) + 1]!;
+      expect(nextStep(last).beatId, `after ${last.id}`).toBe(after.id);
+      const sideDoor = reducer(initialState('?beat=6.4'), { type: 'follow', target: { to: 'beat', id: last.id } });
+      expect(reducer(sideDoor, { type: 'next' }).beatId).toBe(after.id);
+    }
   });
 
   it('opens a Detail sheet for a feature that has no page, and the map above everything', () => {
@@ -168,7 +223,7 @@ describe('navigation state', () => {
     let state = reducer(initialState('?beat=5.3'), { type: 'toggleContrast' });
     state = reducer(state, { type: 'openMap' });
     const reset = reducer(state, { type: 'reset' });
-    expect(reset).toMatchObject({ mode: 'attract', beatId: firstBeat.id, overlay: null, map: null, back: null, contrast: false, seen: [] });
+    expect(reset).toMatchObject({ mode: 'attract', beatId: firstBeat.id, overlay: null, map: null, trail: [], contrast: false, seen: [] });
     expect(reset.visit).toBe(state.visit + 1);
   });
 });

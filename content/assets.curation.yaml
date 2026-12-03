@@ -491,6 +491,11 @@
   page: 10
   notes: Used by nama-peetam. 863x1288, portrait.
 
+- id: nama-peetam-second-view
+  subject: A further photograph of the Nama Peetam, to come from the owner
+  page: 10
+  notes: Used by nama-peetam (beat 2.5). Placeholder, the book prints one photograph of the Nama Peetam on p. 10. Needs an original photo; never generated (a real place).
+
 - id: patasalas-gathering-hyderabad-2023
   subject: A large group of adhyapaks and vidyarthis in white under trees, Hyderabad, 5 November 2023
   source: pdf:p039-x269.png

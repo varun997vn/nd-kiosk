@@ -9,9 +9,16 @@ import type { DetailRef, MapView, Target } from './types.ts';
 
 export type Overlay =
   | { kind: 'detail'; ref: DetailRef }
-  | { kind: 'lightbox'; media: string[]; index: number }
-  | { kind: 'qr'; link: string }
+  /** `under`: the sheet a photograph or a code was enlarged from; closing returns to it. */
+  | { kind: 'lightbox'; media: string[]; index: number; under?: DetailRef }
+  | { kind: 'qr'; link: string; under?: DetailRef }
   | null;
+
+/** A place the visitor left by a jump, and the sheet that was open there. */
+export type Return = { beatId: string; title: string; sheet: DetailRef | null };
+
+/** The trail keeps this many places; the oldest is let go first. */
+const TRAIL = 8;
 
 export type State = {
   mode: 'attract' | 'story';
@@ -21,8 +28,12 @@ export type State = {
   overlay: Overlay;
   /** The map scene, above the whole frame. Closing it leaves everything beneath as it was. */
   map: MapRequest | null;
-  /** One-slot return record for a jump across the journey ("Back to Sri Swamiji"). */
-  back: { beatId: string; title: string } | null;
+  /**
+   * The way back: every place left by a jump (a link, a card, a chapter of the
+   * rail, a dot), the latest last. "Back to ..." in the top bar returns to the
+   * last of them. Next and Previous leave it alone; Home and a reset clear it.
+   */
+  trail: Return[];
   /**
    * The thing a jump was aimed at on the beat it landed on: a feature that is
    * told on a shared beat (a programme of the 6.5 gallery) rather than on a
@@ -68,7 +79,7 @@ export function initialState(search = typeof window === 'undefined' ? '' : windo
     direction: 1,
     overlay: null,
     map: null,
-    back: null,
+    trail: [],
     focus: null,
     seen: direct && openerOf(beat(beatId).chapter).id === beatId ? [beat(beatId).chapter] : [],
     contrast: query.get('contrast') === 'high',
@@ -76,8 +87,10 @@ export function initialState(search = typeof window === 'undefined' ? '' : windo
   };
 }
 
-function arrive(state: State, beatId: string, direction: 1 | -1, back: State['back'] = null, focus: State['focus'] = null): State {
+function arrive(state: State, beatId: string, direction: 1 | -1, focus: State['focus'] = null): State {
   const to = beat(beatId);
+  // Standing on the place the trail would return to: that entry has been used.
+  const trail = state.trail.at(-1)?.beatId === beatId ? state.trail.slice(0, -1) : state.trail;
   // A chapter's flame is lit on the rail only once its Opener has been shown.
   const opened = openerOf(to.chapter).id === beatId && !state.seen.includes(to.chapter);
   return {
@@ -86,23 +99,29 @@ function arrive(state: State, beatId: string, direction: 1 | -1, back: State['ba
     beatId,
     direction,
     overlay: null,
-    back,
+    trail,
     focus,
     seen: opened ? [...state.seen, to.chapter] : state.seen,
   };
 }
 
-/** A return record survives a step between sibling branch pages, so the way back stays where it was. */
-function carried(state: State, toId: string | null): State['back'] {
-  const from = beat(state.beatId).branchOf;
-  return state.back && toId && from && beat(toId).branchOf === from ? state.back : null;
+/** The sheet that is open, or that the enlarged photograph was opened from. */
+const sheetOf = (overlay: Overlay): DetailRef | null => (overlay?.kind === 'detail' ? overlay.ref : (overlay?.under ?? null));
+
+/** A move that is not a step along the walk: where it left from goes on the trail, so it can always be undone. */
+function jump(state: State, beatId: string, direction: 1 | -1, focus: State['focus'] = null): State {
+  const here = beat(state.beatId);
+  // A link that leads back to where the visitor came from is the way back itself, not a new place to return from.
+  const returning = state.trail.at(-1)?.beatId === beatId;
+  const trail = returning ? state.trail : [...state.trail, { beatId: here.id, title: here.title, sheet: sheetOf(state.overlay) }].slice(-TRAIL);
+  return arrive({ ...state, trail }, beatId, direction, focus);
 }
 
 export function reducer(state: State, action: Action): State {
   const here = beat(state.beatId);
   switch (action.type) {
     case 'start':
-      return { ...arrive(state, firstBeat.id, 1), map: null };
+      return { ...arrive({ ...state, trail: [] }, firstBeat.id, 1), map: null };
     case 'reset':
       // Everything a visitor changed goes back: overlays, the return record, contrast, the map.
       return { ...initialState(''), visit: state.visit + 1 };
@@ -110,23 +129,30 @@ export function reducer(state: State, action: Action): State {
       // Nothing of the last visit is handed to the next person: flames, contrast, overlays, the return record.
       return arrive({ ...initialState(''), visit: state.visit + 1 }, firstBeat.id, -1);
     case 'home':
-      return { ...arrive(state, firstBeat.id, -1), map: null };
+      // A deliberate start over: nothing to return to.
+      return { ...arrive({ ...state, trail: [] }, firstBeat.id, -1), map: null };
     case 'next': {
-      const step = nextStep(here, state.back?.beatId);
+      const step = nextStep(here);
       if (step.kind === 'home') return reducer(state, { type: 'beginAgain' });
-      return step.beatId ? arrive(state, step.beatId, 1, carried(state, step.beatId)) : state;
+      return step.beatId ? arrive(state, step.beatId, 1) : state;
     }
     case 'previous': {
       const step = previousStep(here);
-      return step.beatId ? arrive(state, step.beatId, -1, carried(state, step.beatId)) : state;
+      return step.beatId ? arrive(state, step.beatId, -1) : state;
     }
-    case 'back':
-      if (state.back && hasBeat(state.back.beatId)) return arrive(state, state.back.beatId, -1);
-      return here.branchOf ? arrive(state, here.branchOf, -1) : state;
+    case 'back': {
+      const last = state.trail.at(-1);
+      if (!last || !hasBeat(last.beatId)) return state;
+      // The place as it was left: with its sheet open, if the jump was made from a sheet.
+      return { ...arrive(state, last.beatId, -1), overlay: last.sheet ? { kind: 'detail', ref: last.sheet } : null };
+    }
     case 'goto':
-      return hasBeat(action.beatId) ? arrive(state, action.beatId, action.beatId < state.beatId ? -1 : 1) : state;
-    case 'chapter':
-      return { ...arrive(state, openerOf(action.id).id, 1), map: null };
+      if (!hasBeat(action.beatId) || action.beatId === state.beatId) return state;
+      return jump(state, action.beatId, action.beatId < state.beatId ? -1 : 1);
+    case 'chapter': {
+      const opener = openerOf(action.id).id;
+      return opener === state.beatId ? { ...state, overlay: null, map: null } : { ...jump(state, opener, 1), map: null };
+    }
     case 'follow': {
       const target = action.target;
       switch (target.to) {
@@ -139,31 +165,31 @@ export function reducer(state: State, action: Action): State {
         }
         case 'beat': {
           if (!hasBeat(target.id) || target.id === state.beatId) return { ...state, overlay: null };
-          const to = beat(target.id);
-          // A branch page reached from its own Index (or from a sibling) already
-          // has its way back. A jump across chapters, or into a branch page from
-          // any other beat, records where it came from: Back returns there, and
-          // Next carries on from there after the last sibling.
-          const jump = to.chapter !== here.chapter || (!!to.branchOf && to.branchOf !== here.id && to.branchOf !== here.branchOf);
-          return arrive(state, target.id, 1, jump ? { beatId: here.id, title: here.title } : null);
+          // Every link records where it was followed from, whatever it leads to.
+          return jump(state, target.id, 1);
         }
         case 'chapter': {
           const opener = openerOf(target.id);
-          return arrive(state, opener.id, 1, opener.chapter !== here.chapter ? { beatId: here.id, title: here.title } : null);
+          return opener.id === state.beatId ? { ...state, overlay: null } : jump(state, opener.id, 1);
         }
         case 'detail':
           return { ...state, overlay: { kind: 'detail', ref: target.ref } };
         case 'lightbox':
-          return target.media.length ? { ...state, overlay: { kind: 'lightbox', media: target.media, index: target.index ?? 0 } } : state;
+          return target.media.length
+            ? { ...state, overlay: { kind: 'lightbox', media: target.media, index: target.index ?? 0, under: sheetOf(state.overlay) ?? undefined } }
+            : state;
         case 'qr':
-          return { ...state, overlay: { kind: 'qr', link: target.link } };
+          return { ...state, overlay: { kind: 'qr', link: target.link, under: sheetOf(state.overlay) ?? undefined } };
         case 'map':
           return { ...state, map: { centreId: target.centreId, view: target.view, returnLabel: target.returnLabel } };
       }
       return state;
     }
-    case 'closeOverlay':
-      return { ...state, overlay: null };
+    case 'closeOverlay': {
+      // A photograph or a code enlarged from a sheet closes back to the sheet.
+      const under = state.overlay && state.overlay.kind !== 'detail' ? state.overlay.under : undefined;
+      return { ...state, overlay: under ? { kind: 'detail', ref: under } : null };
+    }
     case 'lightboxPage':
       return state.overlay?.kind === 'lightbox' ? { ...state, overlay: { ...state.overlay, index: action.index } } : state;
     case 'openMap':

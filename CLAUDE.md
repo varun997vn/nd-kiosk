@@ -19,6 +19,7 @@ The app is the story shell in `src/story/`: `content.ts` (the only module that i
 - `npm run dev` / `npm run build` / `npm run lint` / `npm test` / `npx tsc --noEmit`
 - `node scripts/shots.mjs` screenshots the attract loop, every beat and branch page and one of each overlay into `shots/` (needs a running preview; see the `kiosk-shots` skill)
 - `node scripts/audit.mjs` touch-target, text-size, contrast, QR and offline audit
+- `node scripts/nav-crawl.mjs` presses every control of every beat and fails if a jump has no way back to its source (needs a running preview on 4173)
 - Python 3.12 with PyMuPDF and Pillow is available for `scripts/assets/*.py`. Run Python that reads the PDF or photos with `-I`.
 
 ## Source material (gitignored, never commit)

@@ -42,8 +42,13 @@ import type { Beat, DetailRef } from './types.ts';
 /** The bar's three controls: the outline of every other action, a little closer set. */
 const barButton = `${buttonSecondary} gap-3! px-6! aria-pressed:text-ink`;
 
+/** A name longer than this does not go on the return plate: the plate says "Back" and never shows part of a name. */
+const LONGEST_RETURN = 30;
+
 function TopBar() {
   const { state, dispatch } = useStore();
+  // The way back to where the last jump was made from: one place for it on every screen, shown whenever there is one.
+  const back = state.trail.at(-1);
   return (
     <header className="absolute inset-x-0 top-0 z-20 flex h-topbar items-center gap-7 border-b border-line-strong bg-surface-sunk pr-edge pl-9">
       <p className="flex items-center gap-3.5 font-display text-title font-[560] text-ink">
@@ -53,6 +58,18 @@ function TopBar() {
       </p>
       {/* the rail, 60 px below, says which chapter this is: the bar does not say it again */}
       <nav className="ml-auto flex items-center gap-3.5">
+        {back && (
+          <button
+            type="button"
+            data-return={back.beatId}
+            aria-label={t('nav.backTo', { title: back.title })}
+            className={`${barButton} whitespace-nowrap`}
+            onClick={() => dispatch({ type: 'back' })}
+          >
+            <ArrowLeft size={24} className="shrink-0" aria-hidden="true" />
+            {back.title.length > LONGEST_RETURN ? t('nav.back') : t('nav.backTo', { title: back.title })}
+          </button>
+        )}
         <button type="button" className={barButton} onClick={() => dispatch({ type: 'home' })}>
           <Home size={24} aria-hidden="true" />
           {t('nav.home')}
@@ -142,12 +159,10 @@ function storyOf(current: Beat): DetailRef | null {
   return ref && hasStory(ref) ? ref : null;
 }
 
-/** A name longer than this does not go on a return plate: the plate says "Back" and never shows part of a name. */
-const LONGEST_RETURN = 30;
-
+/** The walk: Previous and Next, always, with the progress between them. The way back from a jump is the top bar's. */
 function Foot({ current }: { current: Beat }) {
-  const { state, dispatch, follow } = useStore();
-  const next = nextStep(current, state.back?.beatId);
+  const { dispatch, follow } = useStore();
+  const next = nextStep(current);
   const previous = previousStep(current);
   const at = progress(current);
   const story = storyOf(current);
@@ -155,36 +170,15 @@ function Foot({ current }: { current: Beat }) {
   // "Place" is the word for a branch page only where the branch pages are places.
   const places = at.branch && beatOf(current.branchOf!).noun !== 'item';
   const nextKicker = last ? null : next.kind === 'chapter' ? t('nav.nextChapter') : next.kind === 'place' && places ? t('nav.nextPlace') : t('nav.next');
-  // A page reached through a side door from another chapter: the way back is the lit plate, Next the outline.
-  const sideDoor = !!state.back && beatOf(state.back.beatId).chapter !== current.chapter;
-  const index = current.branchOf ? beatOf(current.branchOf) : null;
-  const back = state.back
-    ? { label: state.back.title.length > LONGEST_RETURN ? t('nav.back') : t('nav.backTo', { title: state.back.title }), name: state.back.title }
-    : index
-      ? { label: index.returnLabel ?? index.title, name: index.title }
-      : null;
 
   return (
     <footer className="absolute inset-x-0 bottom-0 z-10 grid h-nav grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-edge">
       <div className="flex min-w-0 items-center gap-4">
-        {back ? (
-          // A return plate never truncates: a short label, wrapped to two lines if it must.
-          <button
-            type="button"
-            aria-label={t('nav.backTo', { title: back.name })}
-            className={`${sideDoor ? buttonPrimary : buttonSecondary} max-w-100 min-w-0 px-6! text-left leading-tight! whitespace-normal!`}
-            onClick={() => dispatch({ type: 'back' })}
-          >
+        {previous.beatId && (
+          <button type="button" className={buttonSecondary} onClick={() => dispatch({ type: 'previous' })}>
             <ArrowLeft size={24} className="shrink-0" aria-hidden="true" />
-            <span className="min-w-0 py-1.5">{back.label}</span>
+            {t('nav.previous')}
           </button>
-        ) : (
-          previous.beatId && (
-            <button type="button" className={buttonSecondary} onClick={() => dispatch({ type: 'previous' })}>
-              <ArrowLeft size={24} className="shrink-0" aria-hidden="true" />
-              {t('nav.previous')}
-            </button>
-          )
         )}
         {story && (
           <button type="button" className={`${buttonSecondary} shrink-0`} onClick={() => follow({ to: 'detail', ref: story })}>
@@ -233,7 +227,7 @@ function Foot({ current }: { current: Beat }) {
 
       <div className="flex min-w-0 justify-end">
         {/* On the last beat the lit things are the Name and the code; the way out is an outline. */}
-        <button type="button" className={`${last || sideDoor ? buttonSecondary : buttonPrimary} max-w-140 min-w-0`} onClick={() => dispatch({ type: 'next' })}>
+        <button type="button" className={`${last ? buttonSecondary : buttonPrimary} max-w-140 min-w-0`} onClick={() => dispatch({ type: 'next' })}>
           {last ? (
             <>
               <RotateCcw size={24} className="shrink-0" aria-hidden="true" />
@@ -353,7 +347,7 @@ function Stage({ current, children }: { current: Beat; children?: ReactNode }) {
   const m = motionTokens();
   const swipe = useSwipe(
     // The last beat has nothing after it: the stage follows the finger and springs back, and only the plate begins again.
-    () => nextStep(current, state.back?.beatId).kind !== 'home' && dispatch({ type: 'next' }),
+    () => nextStep(current).kind !== 'home' && dispatch({ type: 'next' }),
     () => dispatch({ type: 'previous' }),
   );
   const direction = state.direction;

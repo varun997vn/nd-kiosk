@@ -75,18 +75,17 @@ In a village outside Chennai there is an ashram where the Mahamantra is chanted 
 - **Hands over.** Next plate: "Nama Peetam".
 - **With placeholders.** The dial, the date and the garland carry it.
 
-### 2.5 Nama Peetam and Gokulam (template: Place, with a Counters panel)
+### 2.5 Nama Peetam (template: Place, with a picture panel)
 
-- **Screen.** The Nama Peetam photograph framed left, tall. Right: title, standfirst. Below right, one wide tile for Gokulam: thumbnail, numeral, label, chevron.
+> Owner, 2026-11-24: Gokulam does not belong on this page; it read as a random mention filling the space. The lower right holds pictures of the Nama Peetam instead, with the niche where a photograph is still owed. Gokulam is reached from the plan (2.3) and from Animal Welfare (4.5).
+- **Screen.** The Nama Peetam photograph framed left, tall. Right: title, standfirst. Below right, the second photograph (`madhurapuri-ashram-nama-peetam-view`) and one placeholder slot (`nama-peetam-second-view`).
 - **Headline.** "Nama Peetam" (`feature(nama-peetam).title`).
 - **Standfirst.** "The 'Nama Peetam', consecrated above crores of Nama written by devotees, greets every visitor at the entrance to the Ashram." (`.standfirst`).
-- **Counters.** "about 80 · cows and calves" (`feature(gokulam).stats[0]`, `approx: true`), with the line "Diagonally opposite the Nama Peetam" (`feature(gokulam).facts[0]`).
-- **Moves.** The numeral counts up to 80 once.
-- **Tappable.** Photograph opens the Lightbox. The Gokulam tile opens the Gokulam branch page.
+- **Tappable.** Each photograph opens the Lightbox. The placeholder is read, not touched.
 - **Hands over.** Next plate: "Next chapter · Institutions". Above it one line [new], cut from `feature(sri-kalyanasrinivasa-perumal-temple).body[0]`: "Adjacent to Madhurapuri Ashram: Sri Kalyanasrinivasa Perumal Temple."
-- **With placeholders.** Standfirst and the counter carry it.
+- **With placeholders.** Standfirst and the two photographs carry it.
 
-### Branch pages (reached from 2.3 and 2.5; "Place n of 2")
+### Branch pages (reached from 2.3; "Place n of 2")
 
 | Page | Template | Content |
 |---|---|---|
